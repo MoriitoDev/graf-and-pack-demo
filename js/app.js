@@ -912,7 +912,7 @@
     if (e.key === 'Escape') {
       if (modalBackdrop && !modalBackdrop.hidden) closeModal();
       else if (drawerBackdrop && !drawerBackdrop.hidden) closeProductDrawer();
-      else if (mobileNav && !mobileNav.hidden) setMobileNavOpen(false);
+      else if (mobileDrawerBackdrop && !mobileDrawerBackdrop.hidden) setMobileNavOpen(false);
     } else if (drawerBackdrop && !drawerBackdrop.hidden && state.activeProduct) {
       const imgs = state.activeProduct.gallery || [];
       if (imgs.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
@@ -922,19 +922,79 @@
     }
   });
 
-  // Mobile Menu
+  // Slide-in Mobile Drawer & Bottom Bar
   const menuToggle = $('#menu-toggle');
-  const mobileNav = $('#mobile-nav');
+  const bottomMenuBtn = $('#bottom-menu-btn');
+  const mobileDrawerBackdrop = $('#mobile-drawer-backdrop');
+  const mobileDrawer = $('#mobile-drawer');
+  const mobileDrawerClose = $('#mobile-drawer-close');
 
   function setMobileNavOpen(isOpen) {
-    if (!menuToggle || !mobileNav) return;
-    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    mobileNav.hidden = !isOpen;
+    if (!mobileDrawerBackdrop || !mobileDrawer) return;
+    if (isOpen) {
+      state.lastFocusedElement = document.activeElement;
+      mobileDrawerBackdrop.hidden = false;
+      lockScroll(true);
+      menuToggle?.setAttribute('aria-expanded', 'true');
+      bottomMenuBtn?.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => {
+        mobileDrawerBackdrop.classList.add('is-open');
+        mobileDrawer.focus();
+      });
+    } else {
+      if (mobileDrawerBackdrop.hidden) return;
+      mobileDrawerBackdrop.classList.remove('is-open');
+      lockScroll(false);
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      bottomMenuBtn?.setAttribute('aria-expanded', 'false');
+      setTimeout(() => {
+        mobileDrawerBackdrop.hidden = true;
+        if (state.lastFocusedElement?.focus) state.lastFocusedElement.focus();
+      }, 240);
+    }
   }
 
   menuToggle?.addEventListener('click', () => {
-    setMobileNavOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    setMobileNavOpen(mobileDrawerBackdrop?.hidden !== false);
   });
+  bottomMenuBtn?.addEventListener('click', () => {
+    setMobileNavOpen(mobileDrawerBackdrop?.hidden !== false);
+  });
+  mobileDrawerClose?.addEventListener('click', () => setMobileNavOpen(false));
+  mobileDrawerBackdrop?.addEventListener('click', (e) => {
+    if (e.target === mobileDrawerBackdrop) setMobileNavOpen(false);
+  });
+
+  // Active Section Spy (highlights current item in mobile drawer & bottom bar)
+  function initActiveSectionSpy() {
+    const sections = ['#inicio', '#catalogo', '#medidas', '#nosotros', '#personalizacion', '#artes-graficas', '#calidad', '#contacto']
+      .map((id) => $(id))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const updateActive = () => {
+      const marker = window.scrollY + Math.min(220, window.innerHeight * 0.32);
+      let currentId = '#inicio';
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) currentId = `#${sec.id}`;
+      }
+      $$('[data-nav-link]').forEach((link) => {
+        const href = link.dataset.navLink;
+        const isBottom = Boolean(link.closest('.mobile-bottom-bar'));
+        let active = href === currentId;
+        // On bottom bar, highlight Catálogo while browsing Catalog/Medidas
+        if (isBottom && href === '#catalogo' && currentId === '#medidas') active = true;
+        if (isBottom && href === '#inicio' && ['#nosotros', '#personalizacion', '#artes-graficas', '#calidad'].includes(currentId)) active = false;
+        link.classList.toggle('is-current', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    updateActive();
+  }
 
   // ==========================================================================
   // Quote Form Prefill, File Handling & Validation
@@ -1196,4 +1256,5 @@
   populateProductSelect();
   updateOpenStatus();
   initScrollReveals();
+  initActiveSectionSpy();
 })();
