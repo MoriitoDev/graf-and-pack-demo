@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Graf & Pack — «Imprenta Editorial & Kraft de Alta Gama»
+   Grafypack — «Imprenta Editorial & Kraft de Alta Gama»
    Alternancia cromática intencional: Galería (#F8F4EC), Blanco puro (#FFFFFF),
    Kraft táctil (#EDE2D0), Negro de imprenta (#0F0E0C), Vermilion (#D02916)
    y planchas offset CMYK reales.
@@ -33,7 +33,7 @@
   --rule-strong: rgba(18, 17, 15, 0.24);
   --rule-dark: rgba(255, 255, 255, 0.14);
 
-  /* Acento principal: Cian CMYK de la franja y el logotipo Graf & Pack */
+  /* Acento principal: Cian CMYK de la franja y el logotipo Grafypack */
   --accent: #006EA3;       /* Contraste > 5.0:1 incluso sobre #E6F5FC y > 5.7:1 con blanco */
   --accent-vivid: #009FE3; /* Cian exacto del logotipo para líneas y detalles gráficos */
   --accent-bright: #4AC5F5; /* Acento cian claro sobre fondos #0F0E0C */

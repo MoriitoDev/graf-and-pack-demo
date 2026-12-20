@@ -1,8 +1,8 @@
-# DESIGN.md — Graf & Pack (Identidad Visual y Sistema de Diseño Web)
+# DESIGN.md — Grafypack (Identidad Visual y Sistema de Diseño Web)
 
 ## 1. Concepto Creativo: *«Taller de Papel & Precisión Gráfica»*
 
-Graf & Pack une dos mundos muy concretos desde 2002 en Mos (Pontevedra):
+Grafypack une dos mundos muy concretos desde 2002 en Mos (Pontevedra):
 1. **La calidez táctil del papel y el cartón** para panaderías, pastelerías, pizzerías y comercios de alimentación (kraft natural, algodón blanco, bolsas con ventana, cajas de roscón y pizza).
 2. **La precisión técnica de las artes gráficas** (medidas exactas en centímetros, fuelle lateral, impresión personalizada, marcas de registro CMYK).
 
@@ -96,7 +96,7 @@ Importada vía Google Fonts (con fallbacks del sistema limpios):
 
 1. **Barra de utilidad + Cabecera fija translúcida**:
    - Franja superior sobria con horario (`Lunes a viernes, de 7:00 a 15:00`), ubicación (`Mos, Pontevedra`), teléfono clicable y email.
-   - Navbar limpia con el logotipo real de Graf & Pack, enlaces directos (`Catálogo`, `Personalización`, `Nosotros`, `Calidad`, `Contacto`), botón de **Artes gráficas (Próximamente)** y CTA principal `Solicitar presupuesto`.
+   - Navbar limpia con el logotipo real de Grafypack, enlaces directos (`Catálogo`, `Personalización`, `Nosotros`, `Calidad`, `Contacto`), botón de **Artes gráficas (Próximamente)** y CTA principal `Solicitar presupuesto`.
 2. **Hero Editorial Asimétrico + Bento Showcase**:
    - Columna izquierda: eyebrow con punto de estado/año (`Desde 2002 · Mos, Pontevedra`), titular contundente, propuesta de valor directa, dos CTAs (`Explorar catálogo`, `Solicitar presupuesto`) y tres métricas limpias.
    - Columna derecha: composición Bento interactiva con fotografías reales de las 4 familias (bolsas de papel, cajas de cartón, discos/bases, bobinas/resmas) que filtran y llevan directamente a cada familia al hacer clic.
@@ -110,7 +110,7 @@ Importada vía Google Fonts (con fallbacks del sistema limpios):
    - Estética inspirada en hoja de imprenta con sutiles marcas de registro CMYK.
    - Proceso visual en 3 pasos, formatos aceptados (`PDF`, `AI`, `EPS`, `JPG`, `PNG`, `WEBP`) y selección visual de productos personalizables.
 6. **Política de Calidad (8 compromisos)**:
-   - Retícula arquitectónica numerada (`01` a `08`) con los 8 compromisos oficiales de la Dirección de Graf & Pack, destacando el cumplimiento de normativa para materiales en contacto con alimentos y la apuesta por envases de papel y cartón.
+   - Retícula arquitectónica numerada (`01` a `08`) con los 8 compromisos oficiales de la Dirección de Grafypack, destacando el cumplimiento de normativa para materiales en contacto con alimentos y la apuesta por envases de papel y cartón.
 7. **Hub de Presupuesto y Contacto + Mapa bajo demanda**:
    - Layout en dos columnas: formulario inteligente (con selector de tipo de consulta, producto de interés, zona visual para adjuntar diseño hasta 8 MB, aviso RGPD de *Guillermo y Gonzalo Soluciones Gráficas, S.L.*, validación y estado de confirmación en demo) a la izquierda; tarjeta de contacto directo (Teléfono, WhatsApp, Email, Dirección, Horario y botón **Mostrar mapa** respetuoso con cookies + enlace *Cómo llegar*) a la derecha.
 8. **Footer Editorial + Modales Legales**:

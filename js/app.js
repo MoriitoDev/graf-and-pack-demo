@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Graf & Pack — Interactividad «Catalogue» (Taste Skill 2.6)
+   Grafypack — Interactividad «Catalogue» (Taste Skill 2.6)
    Datos cargados desde window.GP_CATALOG y window.GP_LEGAL
    ========================================================================== */
 
@@ -1205,7 +1205,7 @@
     const mapCard = $('#map-card');
     const src = mapCard?.dataset.mapSrc;
     if (!src) return;
-    mapCard.innerHTML = `<iframe src="${escapeHtml(src)}" title="Mapa de ubicación de Graf &amp; Pack en Mos, Pontevedra" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    mapCard.innerHTML = `<iframe src="${escapeHtml(src)}" title="Mapa de ubicación de Grafypack en Mos, Pontevedra" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
   });
 
   // Delegated click handler
