@@ -346,9 +346,17 @@ p {
   position: absolute;
   left: 0;
   bottom: -1px;
-  height: 2.5px;
+  height: 3px;
   width: 0%;
-  background: var(--accent-vivid);
+  background: linear-gradient(
+    90deg,
+    var(--cmyk-c) 0% 25%,
+    var(--cmyk-m) 25% 50%,
+    var(--cmyk-y) 50% 75%,
+    var(--cmyk-k) 75% 100%
+  );
+  background-size: 100vw 100%;
+  background-repeat: no-repeat;
   transition: width 0.08s linear;
 }
 
@@ -1182,7 +1190,9 @@ body.no-scroll .mobile-bottom-bar {
   height: 32px;
   border: 0;
   background: none;
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--ink-muted);
   cursor: pointer;
 }
@@ -2271,8 +2281,9 @@ body.no-scroll .mobile-bottom-bar {
 .selection-clear {
   border: 0;
   background: none;
-  font-size: 1.35rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 36px;
   min-height: 36px;
   color: var(--ink-soft);
@@ -2395,9 +2406,12 @@ body.no-scroll .mobile-bottom-bar {
 .file-chip button {
   border: 0;
   background: none;
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 36px;
   min-height: 36px;
+  color: var(--ink-soft);
   cursor: pointer;
 }
 
