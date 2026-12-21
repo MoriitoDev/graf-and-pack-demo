@@ -2546,6 +2546,7 @@ body.no-scroll .mobile-bottom-bar {
   color: #BEB7AA;
 }
 
+.footer-col h3,
 .footer-col h4 {
   font-family: var(--font-body);
   font-size: 0.9rem;

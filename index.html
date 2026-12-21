@@ -1,13 +1,552 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-ES">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grafypack · Bolsas de papel, cajas de cartón y embalajes en Mos (Pontevedra)</title>
-  <meta name="description" content="Grafypack: fabricación y suministro de bolsas de papel, cajas de cartón, discos, bases, resmas y bobinas para panaderías, pastelerías, pizzerías y comercios desde 2002 en Mos, Pontevedra.">
-  <meta name="robots" content="noindex,nofollow">
+  <title>Grafypack | Bolsas de papel y cajas de cartón en Mos, Pontevedra</title>
+  <meta name="description" content="Fabricantes de bolsas de papel kraft y blanco, cajas para pizza, roscón y pastelería, discos, bases y bobinas en Mos (Pontevedra) desde 2002. Stock y personalización con tu logo.">
+  <meta name="keywords" content="bolsas de papel, bolsas kraft, cajas de pizza, cajas de roscón, cajas de pastelería, discos de cartón, bobinas de papel, resmas, embalaje alimentación, bolsas personalizadas, Grafypack, Mos, Vigo, Pontevedra, Galicia">
+  <meta name="author" content="Grafypack · Guillermo y Gonzalo Soluciones Gráficas, S.L.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0F0E0C">
+  <meta name="geo.region" content="ES-PO">
+  <meta name="geo.placename" content="Mos, Pontevedra">
+
+  <link rel="canonical" href="https://moriitodev.github.io/graf-and-pack-demo/">
+  <link rel="alternate" hreflang="es-ES" href="https://moriitodev.github.io/graf-and-pack-demo/">
+  <link rel="alternate" hreflang="x-default" href="https://moriitodev.github.io/graf-and-pack-demo/">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/media/media-000.svg">
+  <link rel="apple-touch-icon" href="assets/media/media-019.jpg">
+
+  <!-- Open Graph / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Grafypack">
+  <meta property="og:url" content="https://moriitodev.github.io/graf-and-pack-demo/">
+  <meta property="og:title" content="Grafypack | Bolsas de papel y cajas de cartón en Mos, Pontevedra">
+  <meta property="og:description" content="Bolsas kraft y blancas, cajas para pizza y pastelería, discos, bases y bobinas para alimentación. Stock habitual y personalización con tu logotipo desde 2002.">
+  <meta property="og:image" content="https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-019.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="933">
+  <meta property="og:image:alt" content="Bolsas de papel kraft y blanco de Grafypack junto a pan y magdalenas">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grafypack | Bolsas de papel y cajas de cartón en Mos, Pontevedra">
+  <meta name="twitter:description" content="Fabricantes de bolsas de papel, cajas de cartón, discos, bases, resmas y bobinas para alimentación desde 2002 en Mos (Pontevedra).">
+  <meta name="twitter:image" content="https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-019.jpg">
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LocalBusiness",
+        "Organization"
+      ],
+      "@id": "https://moriitodev.github.io/graf-and-pack-demo/#organization",
+      "name": "Grafypack",
+      "legalName": "Guillermo y Gonzalo Soluciones Gráficas, S.L.",
+      "description": "Fabricación y suministro de bolsas de papel kraft y blanco, cajas de cartón para pizza, roscón y pastelería, discos, bases, resmas y bobinas en Mos (Pontevedra) desde 2002.",
+      "url": "https://moriitodev.github.io/graf-and-pack-demo/",
+      "logo": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-000.svg",
+      "image": [
+        "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-019.jpg",
+        "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-111.jpg"
+      ],
+      "foundingDate": "2002",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Guillermo Paz Prieto"
+        },
+        {
+          "@type": "Person",
+          "name": "Gonzalo Cariño Vázquez"
+        }
+      ],
+      "taxID": "B36899078",
+      "telephone": "+34986473448",
+      "email": "pedidos@grafypack.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Camiño Serra da Auga, 26",
+        "postalCode": "36416",
+        "addressLocality": "Mos",
+        "addressRegion": "Pontevedra",
+        "addressCountry": "ES"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Pontevedra"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Galicia"
+        },
+        {
+          "@type": "Country",
+          "name": "España"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "07:00",
+          "closes": "15:00"
+        }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+34986473448",
+        "email": "pedidos@grafypack.com",
+        "contactType": "sales",
+        "areaServed": "ES",
+        "availableLanguage": [
+          "Spanish",
+          "Galician"
+        ]
+      },
+      "sameAs": [
+        "https://wa.me/34605203465"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://moriitodev.github.io/graf-and-pack-demo/#website",
+      "url": "https://moriitodev.github.io/graf-and-pack-demo/",
+      "name": "Grafypack",
+      "description": "Bolsas de papel, cajas de cartón y embalajes alimentarios en Mos, Pontevedra.",
+      "inLanguage": "es-ES",
+      "publisher": {
+        "@id": "https://moriitodev.github.io/graf-and-pack-demo/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://moriitodev.github.io/graf-and-pack-demo/#webpage",
+      "url": "https://moriitodev.github.io/graf-and-pack-demo/",
+      "name": "Grafypack | Bolsas de papel y cajas de cartón en Mos, Pontevedra",
+      "description": "Fabricantes de bolsas de papel kraft, cajas para pizza, roscón y pastelería, discos, bases, resmas y bobinas en Mos (Pontevedra) desde 2002.",
+      "inLanguage": "es-ES",
+      "isPartOf": {
+        "@id": "https://moriitodev.github.io/graf-and-pack-demo/#website"
+      },
+      "about": {
+        "@id": "https://moriitodev.github.io/graf-and-pack-demo/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-019.jpg",
+        "width": 1400,
+        "height": 933
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+      "name": "Catálogo de embalajes Grafypack",
+      "numberOfItems": 17,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas de papel kraft marrón lisas",
+            "description": "Bolsa de papel kraft con fuelle para pan, barras y bollería.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-025.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 30,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas de papel blancas lisas",
+            "description": "Bolsa de papel blanco con fuelle, limpia y versátil.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-036.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 30,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas kraft marrón con dibujo genérico",
+            "description": "Papel kraft con un dibujo de panadería listo para usar.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-045.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 30,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas blancas con dibujo genérico",
+            "description": "Papel blanco con un dibujo de panadería listo para usar.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-026.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 30,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas de papel con ventana kraft marrón",
+            "description": "Ventana transparente para que se vea el producto.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-027.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 16,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas de papel con ventana blancas",
+            "description": "Papel blanco con ventana para barras y piezas especiales.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-046.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 16,
+              "availability": "https://schema.org/PreOrder"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas antigrasa",
+            "description": "Para bollería, empanadas y productos con grasa.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-028.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 9,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Product",
+            "name": "Bolsas antihumedad",
+            "description": "Bolsa kraft para fruta, verdura y productos frescos.",
+            "category": "Bolsas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-047.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 6,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Product",
+            "name": "Cajas para pizza y empanada",
+            "description": "En blanco y en kraft, de 24 a 56 cm.",
+            "category": "Cajas de cartón",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-029.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 10,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Product",
+            "name": "Cajas para roscones y roscos",
+            "description": "Cajas altas para roscón, de 28 a 61 cm.",
+            "category": "Cajas de cartón",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-030.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 9,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Product",
+            "name": "Cajas para bica",
+            "description": "Cajas de cartón para bica y bizcochos.",
+            "category": "Cajas de cartón",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-048.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 2,
+              "availability": "https://schema.org/PreOrder"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Product",
+            "name": "Cajas para trenza y brazo",
+            "description": "Cajas alargadas para trenzas y brazos de gitano.",
+            "category": "Cajas de cartón",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-049.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 3,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Product",
+            "name": "Cajas rectangulares",
+            "description": "Cajas de cartón rectangulares para pastelería y obrador.",
+            "category": "Cajas de cartón",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-050.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 5,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Product",
+            "name": "Discos de cartón para pastelería",
+            "description": "Bases redondas para tartas y pasteles, de 28 a 50 cm.",
+            "category": "Discos y bases de cartón",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-024.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 7,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Product",
+            "name": "Bases rectangulares de cartón",
+            "description": "Bases rectangulares para tartas, bandejas y piezas grandes.",
+            "category": "Discos y bases de cartón",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-051.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 9,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Product",
+            "name": "Resmas de papel",
+            "description": "Resmas de 62 × 86 cm y 500 hojas, en blanco, kraft y antigrasa.",
+            "category": "Resmas y bobinas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-037.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 10,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Product",
+            "name": "Bobinas de papel",
+            "description": "Papel blanco, kraft y caña en bobina, en varios anchos.",
+            "category": "Resmas y bobinas de papel",
+            "image": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-031.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Grafypack"
+            },
+            "offers": {
+              "@type": "AggregateOffer",
+              "url": "https://moriitodev.github.io/graf-and-pack-demo/#catalogo",
+              "priceCurrency": "EUR",
+              "offerCount": 10,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Fabricación de bolsas de papel kraft en Grafypack (Mos, Pontevedra)",
+      "description": "Vídeo breve del proceso de fabricación de bolsas de papel kraft en la nave de Grafypack en Mos, Pontevedra.",
+      "thumbnailUrl": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-016.jpg",
+      "contentUrl": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-015.mp4",
+      "uploadDate": "2026-12-15",
+      "inLanguage": "es-ES"
+    }
+  ]
+}
+  </script>
 
   <!-- Fonts: Bricolage Grotesque (display) + Figtree (body/UI) + JetBrains Mono (technical measures) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -258,7 +797,14 @@
         <!-- Split: Active Specimen Preview (left sticky on desktop) + Ruled Index Table (right) -->
         <div class="archive-split">
           <aside class="specimen-stage" id="specimen-stage" aria-label="Vista previa del producto seleccionado">
-            <!-- Populated dynamically by app.js -->
+            <div class="stage-photo">
+              <img id="stage-main-img" src="assets/media/media-025.jpg" alt="Bolsa de papel kraft marrón con barras de pan asomando" width="1400" height="933" decoding="async">
+            </div>
+            <div class="stage-body">
+              <p class="stage-meta">Bolsas de papel · 30 medidas</p>
+              <h3 class="stage-title ts-title">Bolsas de papel kraft marrón lisas</h3>
+              <p class="stage-desc">Bolsa de papel kraft marrón con fuelle lateral, la opción más habitual en panaderías para pan, barras y bollería. Hay medidas estrechas para barras y medidas anchas para hogazas y piezas grandes.</p>
+            </div>
           </aside>
 
           <div class="ledger-column">
@@ -279,7 +825,193 @@
             </div>
 
             <ul class="ledger-list" id="product-list">
-              <!-- Populated dynamically by app.js -->
+              <li class="ledger-row is-active" data-row-id="bolsas-kraft-marron">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-kraft-marron">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-025.jpg" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas de papel kraft marrón lisas</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">30</span>
+                  <span class="row-avail"><span class="is-stock">9 stock</span> · <span class="is-order">21 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bolsas-kraft-blancas">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-kraft-blancas">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-036.jpg" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas de papel blancas lisas</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">30</span>
+                  <span class="row-avail"><span class="is-stock">7 stock</span> · <span class="is-order">23 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bolsas-kraft-marron-impresas">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-kraft-marron-impresas">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-045.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas kraft marrón con dibujo genérico</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">30</span>
+                  <span class="row-avail"><span class="is-stock">9 stock</span> · <span class="is-order">21 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bolsas-kraft-blancas-impresas">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-kraft-blancas-impresas">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-026.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas blancas con dibujo genérico</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">30</span>
+                  <span class="row-avail"><span class="is-stock">7 stock</span> · <span class="is-order">23 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bolsas-ventana-kraft">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-ventana-kraft">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-027.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas de papel con ventana kraft marrón</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">16</span>
+                  <span class="row-avail"><span class="is-stock">5 stock</span> · <span class="is-order">11 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bolsas-ventana-blancas">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-ventana-blancas">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-046.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas de papel con ventana blancas</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">16</span>
+                  <span class="row-avail"><span class="is-order">Bajo pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bolsas-antigrasa">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-antigrasa">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-028.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas antigrasa</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">9</span>
+                  <span class="row-avail"><span class="is-stock">3 stock</span> · <span class="is-order">6 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bolsas-antihumedad">
+                <button type="button" class="ledger-btn" data-select-product="bolsas-antihumedad">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-047.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bolsas antihumedad</span>
+                  </span>
+                  <span class="row-family">Bolsas de papel</span>
+                  <span class="row-count">6</span>
+                  <span class="row-avail"><span class="is-stock">2 stock</span> · <span class="is-order">4 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="cajas-pizza">
+                <button type="button" class="ledger-btn" data-select-product="cajas-pizza">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-029.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Cajas para pizza y empanada</span>
+                  </span>
+                  <span class="row-family">Cajas de cartón</span>
+                  <span class="row-count">10</span>
+                  <span class="row-avail"><span class="is-stock">9 stock</span> · <span class="is-order">1 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="cajas-roscon">
+                <button type="button" class="ledger-btn" data-select-product="cajas-roscon">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-030.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Cajas para roscones y roscos</span>
+                  </span>
+                  <span class="row-family">Cajas de cartón</span>
+                  <span class="row-count">9</span>
+                  <span class="row-avail"><span class="is-stock">6 stock</span> · <span class="is-order">3 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="cajas-bica">
+                <button type="button" class="ledger-btn" data-select-product="cajas-bica">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-048.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Cajas para bica</span>
+                  </span>
+                  <span class="row-family">Cajas de cartón</span>
+                  <span class="row-count">2</span>
+                  <span class="row-avail"><span class="is-order">Bajo pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="cajas-trenza">
+                <button type="button" class="ledger-btn" data-select-product="cajas-trenza">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-049.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Cajas para trenza y brazo</span>
+                  </span>
+                  <span class="row-family">Cajas de cartón</span>
+                  <span class="row-count">3</span>
+                  <span class="row-avail"><span class="is-stock">2 stock</span> · <span class="is-order">1 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="cajas-rectangulares">
+                <button type="button" class="ledger-btn" data-select-product="cajas-rectangulares">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-050.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Cajas rectangulares</span>
+                  </span>
+                  <span class="row-family">Cajas de cartón</span>
+                  <span class="row-count">5</span>
+                  <span class="row-avail"><span class="is-stock">4 stock</span> · <span class="is-order">1 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="discos-carton">
+                <button type="button" class="ledger-btn" data-select-product="discos-carton">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-024.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Discos de cartón para pastelería</span>
+                  </span>
+                  <span class="row-family">Discos y bases de cartón</span>
+                  <span class="row-count">7</span>
+                  <span class="row-avail"><span class="is-stock">5 stock</span> · <span class="is-order">2 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bases-rectangulares">
+                <button type="button" class="ledger-btn" data-select-product="bases-rectangulares">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-051.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bases rectangulares de cartón</span>
+                  </span>
+                  <span class="row-family">Discos y bases de cartón</span>
+                  <span class="row-count">9</span>
+                  <span class="row-avail"><span class="is-stock">5 stock</span> · <span class="is-order">4 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="resmas-papel">
+                <button type="button" class="ledger-btn" data-select-product="resmas-papel">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-037.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Resmas de papel</span>
+                  </span>
+                  <span class="row-family">Resmas y bobinas de papel</span>
+                  <span class="row-count">10</span>
+                  <span class="row-avail"><span class="is-stock">4 stock</span> · <span class="is-order">6 pedido</span></span>
+                </button>
+              </li>
+              <li class="ledger-row" data-row-id="bobinas-papel">
+                <button type="button" class="ledger-btn" data-select-product="bobinas-papel">
+                  <span class="row-ref">
+                    <img class="row-thumb" src="assets/media/media-031.webp" alt="" width="56" height="42" loading="lazy" decoding="async">
+                    <span class="row-name">Bobinas de papel</span>
+                  </span>
+                  <span class="row-family">Resmas y bobinas de papel</span>
+                  <span class="row-count">10</span>
+                  <span class="row-avail"><span class="is-stock">5 stock</span> · <span class="is-order">5 pedido</span></span>
+                </button>
+              </li>
             </ul>
 
             <div class="ledger-empty" id="catalog-empty" hidden>
@@ -709,7 +1441,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Catálogo</h4>
+          <h3>Catálogo</h3>
           <ul>
             <li><button type="button" data-jump-family="bolsas-de-papel">Bolsas de papel</button></li>
             <li><button type="button" data-jump-family="cajas-de-carton">Cajas de cartón</button></li>
@@ -720,7 +1452,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Empresa</h4>
+          <h3>Empresa</h3>
           <ul>
             <li><a href="#medidas">Guía de medidas</a></li>
             <li><a href="#nosotros">Quiénes somos</a></li>
@@ -731,7 +1463,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Contacto</h4>
+          <h3>Contacto</h3>
           <ul class="footer-contact">
             <li><a href="tel:+34986473448">986 473 448</a></li>
             <li><a href="https://wa.me/34605203465" target="_blank" rel="noopener">WhatsApp: 605 203 465</a></li>
@@ -759,7 +1491,7 @@
       <div class="drawer-header">
         <div>
           <p class="drawer-family" id="drawer-family"></p>
-          <h2 id="drawer-title" class="ts-title"></h2>
+          <h2 id="drawer-title" class="ts-title">Ficha de producto</h2>
         </div>
         <button type="button" class="icon-close-btn" id="drawer-close" aria-label="Cerrar ficha de producto">
           <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -789,7 +1521,7 @@
       <div class="modal-header">
         <div>
           <p class="modal-meta" id="modal-eyebrow"></p>
-          <h2 id="modal-title" class="ts-title"></h2>
+          <h2 id="modal-title" class="ts-title">Información</h2>
         </div>
         <button type="button" class="icon-close-btn" id="modal-close" aria-label="Cerrar ventana">
           <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

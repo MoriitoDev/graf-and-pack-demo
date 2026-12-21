@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moriitodev.github.io/graf-and-pack-demo/sitemap.xml

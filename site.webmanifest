@@ -1,0 +1,17 @@
+{
+  "name": "Grafypack · Embalajes y papel",
+  "short_name": "Grafypack",
+  "description": "Bolsas de papel kraft y blanco, cajas de cartón, discos, bases, resmas y bobinas en Mos (Pontevedra).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8F6F2",
+  "theme_color": "#006EA3",
+  "lang": "es-ES",
+  "icons": [
+    {
+      "src": "assets/media/media-000.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

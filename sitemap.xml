@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://moriitodev.github.io/graf-and-pack-demo/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-019.jpg</image:loc>
+      <image:title>Bolsas de papel kraft y blanco Grafypack</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-020.webp</image:loc>
+      <image:title>Cajas de cartón para pizza Grafypack</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-111.jpg</image:loc>
+      <image:title>Instalaciones de Grafypack en Mos (Pontevedra)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://moriitodev.github.io/graf-and-pack-demo/aviso-legal.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://moriitodev.github.io/graf-and-pack-demo/privacidad.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://moriitodev.github.io/graf-and-pack-demo/cookies.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
