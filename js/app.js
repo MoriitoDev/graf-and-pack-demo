@@ -131,24 +131,120 @@
   }
 
   // ==========================================================================
-  // Scroll-activated Compact Header + Progress Bar + Reveal Choreography
+  // Scroll Progress Bar + Sticky Hero Choreography + Adaptive Glass Nav
   // ==========================================================================
-  const compactBar = $('#compact-bar');
   const scrollProgress = $('#scroll-progress');
-  function updateCompactBar() {
-    if (!compactBar) return;
-    const isMobile = window.innerWidth <= 820;
-    const pastHero = window.scrollY > 460;
-    compactBar.classList.toggle('is-visible', isMobile || pastHero);
+  const heroRunway = $('#inicio');
+  const heroSticky = $('#hero-sticky');
+  const heroHeadB = $('#hero-head-b');
+  const glassNav = $('#glass-nav');
+  const darkBands = ['#nosotros', '#artes-graficas', '.site-footer']
+    .map((sel) => $(sel))
+    .filter(Boolean);
+  const statementLines = $$('.statement-line');
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  function updateScrollEffects() {
+    // 1. Reading progress bar (inside #glass-nav)
     if (scrollProgress) {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
       scrollProgress.style.width = `${pct.toFixed(1)}%`;
     }
+
+    // 2. Sticky Illustrated Hero Scroll Cross-Fade (desktop/tablet > 820px)
+    if (heroRunway && heroSticky) {
+      if (!prefersReducedMotion && window.innerWidth > 820) {
+        const rect = heroRunway.getBoundingClientRect();
+        const travel = Math.max(1, heroRunway.offsetHeight - window.innerHeight);
+        const prog = Math.min(1, Math.max(0, -rect.top / travel));
+        heroSticky.style.setProperty('--hero-progress', prog.toFixed(3));
+        heroHeadB?.classList.toggle('is-active', prog > 0.45);
+      } else {
+        heroSticky.style.setProperty('--hero-progress', '0');
+        heroHeadB?.classList.remove('is-active');
+      }
+    }
+
+    // 3. Adaptive Frosted Glass Nav (light/dark depending on section beneath)
+    if (glassNav && darkBands.length) {
+      const isOverDark = darkBands.some((band) => {
+        const r = band.getBoundingClientRect();
+        return r.top < 64 && r.bottom > 56;
+      });
+      glassNav.classList.toggle('is-dark', isOverDark);
+    }
+
+    // 4. Illuminated Progressive Editorial Statement
+    if (statementLines.length) {
+      if (prefersReducedMotion) {
+        statementLines.forEach((line) => line.classList.add('is-lit'));
+      } else {
+        const triggerY = window.innerHeight * 0.72;
+        statementLines.forEach((line, idx) => {
+          const r = line.getBoundingClientRect();
+          line.classList.toggle('is-lit', idx === 0 || r.top < triggerY);
+        });
+      }
+    }
   }
-  window.addEventListener('scroll', updateCompactBar, { passive: true });
-  window.addEventListener('resize', updateCompactBar);
-  updateCompactBar();
+  window.addEventListener('scroll', updateScrollEffects, { passive: true });
+  window.addEventListener('resize', updateScrollEffects);
+  updateScrollEffects();
+
+  // Factory Illustration Hotspots (tap/click toggle + outside click + Escape)
+  function initFactoryHotspots() {
+    const spots = $$('.zone-spot');
+    if (!spots.length) return;
+
+    spots.forEach((spot) => {
+      spot.addEventListener('click', (e) => {
+        // Let clicks on links inside an open tooltip navigate normally
+        if (e.target.closest('a, button')) {
+          spots.forEach((s) => {
+            s.classList.remove('is-open');
+            s.setAttribute('aria-expanded', 'false');
+          });
+          return;
+        }
+        e.stopPropagation();
+        const wasOpen = spot.classList.contains('is-open');
+        spots.forEach((s) => {
+          s.classList.remove('is-open');
+          s.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          spot.classList.add('is-open');
+          spot.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      spot.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target.closest('a, button')) return;
+          e.preventDefault();
+          const willOpen = !spot.classList.contains('is-open');
+          spots.forEach((s) => {
+            s.classList.remove('is-open');
+            s.setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            spot.classList.add('is-open');
+            spot.setAttribute('aria-expanded', 'true');
+          }
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.zone-spot')) {
+        spots.forEach((s) => {
+          s.classList.remove('is-open');
+          s.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  }
 
   function initScrollReveals() {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -887,6 +983,12 @@
       if (modalBackdrop && !modalBackdrop.hidden) closeModal();
       else if (drawerBackdrop && !drawerBackdrop.hidden) closeProductDrawer();
       else if (mobileDrawerBackdrop && !mobileDrawerBackdrop.hidden) setMobileNavOpen(false);
+      else {
+        $$('.zone-spot.is-open').forEach((s) => {
+          s.classList.remove('is-open');
+          s.setAttribute('aria-expanded', 'false');
+        });
+      }
     } else if (drawerBackdrop && !drawerBackdrop.hidden && state.activeProduct) {
       const imgs = state.activeProduct.gallery || [];
       if (imgs.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
@@ -939,9 +1041,9 @@
     if (e.target === mobileDrawerBackdrop) setMobileNavOpen(false);
   });
 
-  // Active Section Spy (highlights current item in mobile drawer & bottom bar)
+  // Active Section Spy (highlights current item in glass pill nav, mobile drawer & bottom bar)
   function initActiveSectionSpy() {
-    const sections = ['#inicio', '#catalogo', '#medidas', '#nosotros', '#personalizacion', '#artes-graficas', '#calidad', '#contacto']
+    const sections = ['#inicio', '#catalogo-peek', '#catalogo', '#medidas', '#nosotros', '#personalizacion', '#artes-graficas', '#calidad', '#contacto']
       .map((id) => $(id))
       .filter(Boolean);
     if (!sections.length) return;
@@ -955,10 +1057,19 @@
       $$('[data-nav-link]').forEach((link) => {
         const href = link.dataset.navLink;
         const isBottom = Boolean(link.closest('.mobile-bottom-bar'));
+        const isGlass = Boolean(link.closest('.glass-nav'));
         let active = href === currentId;
-        // On bottom bar, highlight Catálogo while browsing Catalog/Medidas
-        if (isBottom && href === '#catalogo' && currentId === '#medidas') active = true;
-        if (isBottom && href === '#inicio' && ['#nosotros', '#personalizacion', '#artes-graficas', '#calidad'].includes(currentId)) active = false;
+
+        if (isGlass) {
+          if (href === '#catalogo' && currentId === '#catalogo-peek') active = true;
+          if (href === '#nosotros' && ['#personalizacion', '#artes-graficas'].includes(currentId)) active = true;
+          if (href === '#calidad' && currentId === '#contacto') active = false;
+        }
+        if (isBottom) {
+          if (href === '#catalogo' && ['#catalogo-peek', '#medidas'].includes(currentId)) active = true;
+          if (href === '#inicio' && ['#catalogo-peek', '#nosotros', '#personalizacion', '#artes-graficas', '#calidad'].includes(currentId)) active = false;
+        }
+
         link.classList.toggle('is-current', active);
         if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
@@ -1238,31 +1349,6 @@
     obs.observe(video);
   }
 
-  // Subtle 3D Pointer Tilt on Opening Plates (desktop fine pointers only)
-  function initPlateTilt() {
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const isFinePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
-    if (prefersReduced || !isFinePointer) return;
-
-    $$('[data-tilt-plate]').forEach((plate) => {
-      const media = $('.plate-media', plate);
-      if (!media) return;
-
-      plate.addEventListener('pointermove', (e) => {
-        const rect = media.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rx = (-y * 4.5).toFixed(2);
-        const ry = (x * 4.5).toFixed(2);
-        media.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-      });
-
-      plate.addEventListener('pointerleave', () => {
-        media.style.transform = '';
-      });
-    });
-  }
-
   // Boot
   renderFamilyTabs();
   renderCatalogue();
@@ -1272,6 +1358,6 @@
   updateOpenStatus();
   initScrollReveals();
   initActiveSectionSpy();
+  initFactoryHotspots();
   initFactoryVideoAutoplay();
-  initPlateTilt();
 })();

@@ -8,7 +8,7 @@
   <meta name="keywords" content="bolsas de papel, bolsas kraft, cajas de pizza, cajas de roscón, cajas de pastelería, discos de cartón, bobinas de papel, resmas, embalaje alimentación, bolsas personalizadas, Grafypack, Mos, Vigo, Pontevedra, Galicia">
   <meta name="author" content="Grafypack · Guillermo y Gonzalo Soluciones Gráficas, S.L.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#0F0E0C">
+  <meta name="theme-color" content="#1B1613">
   <meta name="geo.region" content="ES-PO">
   <meta name="geo.placename" content="Mos, Pontevedra">
 
@@ -54,6 +54,7 @@
       "url": "https://moriitodev.github.io/graf-and-pack-demo/",
       "logo": "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-000.svg",
       "image": [
+        "https://moriitodev.github.io/graf-and-pack-demo/assets/media/landing_img.webp",
         "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-019.jpg",
         "https://moriitodev.github.io/graf-and-pack-demo/assets/media/media-111.jpg"
       ],
@@ -548,42 +549,39 @@
 }
   </script>
 
-  <!-- Fonts: Bricolage Grotesque (display) + Figtree (body/UI) + JetBrains Mono (technical measures) -->
+  <!-- Fonts: Geist (display) + Figtree (body/UI) + JetBrains Mono (technical measures) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body id="inicio">
-  <!-- Signature 3px CMYK Press Registration Top Rule -->
+<body>
+  <!-- Signature 4px Kraft → Caramel → Pine → Espresso Bar -->
   <div class="cmyk-rule-top" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- Compact Sticky Mobile/Scroll Header -->
-  <header class="compact-bar" id="compact-bar" aria-label="Navegación rápida">
-    <div class="wrap compact-bar-inner">
-      <a class="compact-brand" href="#inicio" aria-label="Grafypack · Ir al inicio">
-        <img src="assets/media/media-000.svg" width="258" height="113" alt="Grafypack">
-      </a>
-      <nav class="compact-nav" aria-label="Secciones">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#medidas">Medidas</a>
-        <a href="#nosotros">Fabricación</a>
-        <a href="#personalizacion">Personalización</a>
-        <a href="#calidad">Calidad</a>
-        <a href="#contacto" class="nav-cta">Pedir presupuesto</a>
-      </nav>
-      <a href="tel:+34986473448" class="header-call-btn" aria-label="Llamar al 986 473 448">
-        <!-- Lucide: phone -->
-        <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        <span>986 473 448</span>
-      </a>
+  <!-- Adaptive Floating Frosted Glass Pill Navigation (Single top bar) -->
+  <nav class="glass-nav" id="glass-nav" aria-label="Navegación principal">
+    <a href="#inicio" class="nav-logo-badge" aria-label="Grafypack · Inicio">
+      <img src="assets/media/media-000.svg" width="258" height="113" alt="Grafypack">
+    </a>
+    <div class="nav-track">
+      <a href="#inicio" data-nav-link="#inicio" class="is-current">Fábrica</a>
+      <a href="#catalogo" data-nav-link="#catalogo">Catálogo</a>
+      <a href="#medidas" data-nav-link="#medidas">Medidas</a>
+      <a href="#nosotros" data-nav-link="#nosotros">Empresa</a>
+      <a href="#calidad" data-nav-link="#calidad">Calidad</a>
     </div>
+    <a href="#contacto" class="nav-ext" data-preset-tipo="presupuesto">Presupuesto</a>
+    <a href="tel:+34986473448" class="glass-nav-call" aria-label="Llamar al 986 473 448">
+      <!-- Lucide: phone -->
+      <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </a>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  </header>
+  </nav>
 
   <!-- Slide-in Mobile Navigation Drawer (Backdrop + Panel) -->
   <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" hidden>
@@ -684,116 +682,145 @@
   </nav>
 
   <main id="contenido">
-    <!-- SECTION 1 (Purpose): Opening — Elevated Catalogue Spine + Press-Sheet Specimen Spread -->
-    <section class="ts-catalogue opening-section" aria-labelledby="hero-title">
-      <div class="spine-brand">
-        <a href="#inicio" class="spine-logo" aria-label="Grafypack · Inicio">
-          <img src="assets/media/media-000.svg" width="258" height="113" alt="Grafypack · Suministros gráficos y embalajes">
-        </a>
-        <p class="spine-origin">Mos · Desde 2002</p>
-      </div>
+    <!-- SECTION 1 (Opening): Sticky Scroll-Choreographed Illustrated Factory Hero -->
+    <section id="inicio" class="hero-scroll-runway" aria-label="Portada ilustrada de la fábrica Grafypack">
+      <div class="hero-sticky" id="hero-sticky">
+        <div class="hero-veil" aria-hidden="true"></div>
 
-      <div class="spine-head">
-        <h1 id="hero-title" class="title ts-title">Envases de <span class="title-accent">papel y cartón</span></h1>
-        <p class="context">Bolsas kraft, cajas de panadería y papel alimentario. Estándar o impreso con tu marca desde 2002 en Mos, Pontevedra.</p>
-        <div class="opening-actions">
-          <a class="ts-button ts-button-primary" href="#catalogo">Explorar catálogo</a>
-          <a class="text-action" href="#contacto" data-preset-tipo="presupuesto">Solicitar presupuesto</a>
+        <!-- Dual Cross-Fading Sky Headlines -->
+        <div class="hero-head-stack">
+          <div class="hero-head-a">
+            <h1>Bolsas de papel y cajas <span class="kraft-clause">hechas para tu negocio</span></h1>
+            <div class="hero-hint-pill">
+              <span aria-hidden="true">
+                <!-- Lucide: info -->
+                <svg class="info-svg lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </span>
+              <span><span class="hint-desktop">Pasa el ratón por la fábrica · Haz scroll para explorar</span><span class="hint-mobile">Toca los puntos de la fábrica</span></span>
+            </div>
+          </div>
+
+          <div class="hero-head-b" id="hero-head-b">
+            <h2>Desde 2002 fabricando en <span class="kraft-clause">Mos, Pontevedra</span></h2>
+            <a href="#catalogo" class="ts-button hero-scroll-cta">Explorar las 17 líneas →</a>
+          </div>
         </div>
-      </div>
 
-      <nav class="menu spine-menu" aria-label="Índice de la página">
-        <a href="#catalogo">Catálogo <span class="menu-count">17</span></a>
-        <a href="#medidas">Guía de medidas</a>
-        <a href="#nosotros">Fabricación en Mos</a>
-        <a href="#personalizacion">Personalización</a>
-        <a href="#artes-graficas">Artes gráficas</a>
-        <a href="#calidad">Política de calidad</a>
-        <a href="#contacto">Contacto</a>
-        <div class="spine-contact-box">
-          <a class="spine-phone" href="tel:+34986473448">986 473 448</a>
-          <span class="spine-hours" id="spine-hours">Lun–Vie, 7:00 a 15:00</span>
+        <!-- Optimized WebP (431 KB, 2720×1536) + Calm Carton Zone Hotspots -->
+        <div class="artwork-wrap">
+          <img
+            class="hero-art"
+            src="assets/media/landing_img.webp"
+            width="2720"
+            height="1536"
+            alt="Ilustración transversal de la fábrica de Grafypack en Mos: bobinas e impresión personalizada, máquina de bolsas kraft, almacén de cajas de pizza y pastelería, y muelle de carga con furgoneta"
+            fetchpriority="high"
+            decoding="async">
+
+          <!-- Zone 1: Bobinas e impresión -->
+          <div class="zone-spot" data-zone="impresion" tabindex="0" role="button" aria-expanded="false" aria-label="Bobinas e impresión personalizada">
+            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+            <div class="zone-tooltip">
+              <img src="assets/media/media-023.webp" alt="Bobinas de papel kraft y blanco" width="1536" height="1024" loading="lazy" decoding="async">
+              <div class="tip-metric">1–3 tintas</div>
+              <h3>Bobinas e impresión</h3>
+              <p>Personalizamos bolsas, resmas y bobinas con tu logotipo o diseño desde nuestro taller en Mos.</p>
+              <a href="#personalizacion" class="tip-link">Ver personalización →</a>
+            </div>
+          </div>
+
+          <!-- Zone 2: Máquina de bolsas -->
+          <div class="zone-spot" data-zone="maquina" tabindex="0" role="button" aria-expanded="false" aria-label="Fabricación de bolsas de papel">
+            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+            <div class="zone-tooltip">
+              <img src="assets/media/media-025.jpg" alt="Bolsas de papel kraft marrón" width="1400" height="933" loading="lazy" decoding="async">
+              <div class="tip-metric">8 líneas</div>
+              <h3>Fabricación de bolsas</h3>
+              <p>Kraft marrón, blancas, con dibujo, con ventana, antigrasa y antihumedad en más de 160 medidas.</p>
+              <a href="#catalogo" class="tip-link" data-jump-family="bolsas-de-papel">Ver bolsas de papel →</a>
+            </div>
+          </div>
+
+          <!-- Zone 3: Cajas y discos -->
+          <div class="zone-spot" data-zone="embalaje" tabindex="0" role="button" aria-expanded="false" aria-label="Cajas de cartón, discos y bases">
+            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+            <div class="zone-tooltip">
+              <img src="assets/media/media-020.webp" alt="Cajas para pizza blancas" width="1536" height="1024" loading="lazy" decoding="async">
+              <div class="tip-metric">29+ formatos</div>
+              <h3>Cajas, discos y bases</h3>
+              <p>Para pizza, empanada, roscón, bica, trenza, tartas y pastelería artesanal.</p>
+              <a href="#catalogo" class="tip-link" data-jump-family="cajas-de-carton">Ver cajas y bases →</a>
+            </div>
+          </div>
+
+          <!-- Zone 4: Envío desde Mos -->
+          <div class="zone-spot" data-zone="envio" tabindex="0" role="button" aria-expanded="false" aria-label="Envío y atención en Mos">
+            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+            <div class="zone-tooltip">
+              <img src="assets/media/media-111.jpg" alt="Instalaciones de Grafypack en Mos" width="1200" height="900" loading="lazy" decoding="async">
+              <div class="tip-metric">L–V · 7–15h</div>
+              <h3>Nuestra nave en Mos</h3>
+              <p>Camiño Serra da Auga, 26 · 36416 Mos (Pontevedra). Atención directa en el 986 473 448.</p>
+              <a href="#contacto" class="tip-link">Contacto y ubicación →</a>
+            </div>
+          </div>
         </div>
-      </nav>
-
-      <div class="work opening-spread" aria-label="Familias de productos">
-        <button type="button" class="plate plate-lead plate-ambient" data-tilt-plate data-jump-family="bolsas-de-papel">
-          <span class="plate-media">
-            <img src="assets/media/media-019.jpg" width="1400" height="933" alt="Bolsas de papel con dibujo de panadería en kraft y en blanco junto a pan y magdalenas" fetchpriority="high" decoding="async">
-          </span>
-          <span class="plate-caption">
-            <span class="plate-name">Bolsas de papel</span>
-            <span class="plate-meta">8 líneas · Fabricación propia</span>
-          </span>
-        </button>
-
-        <button type="button" class="plate plate-ambient" data-tilt-plate data-jump-family="cajas-de-carton">
-          <span class="plate-media">
-            <img src="assets/media/media-020.webp" width="1536" height="1024" alt="Cajas para pizza de cartón blanco apiladas y una abierta con una pizza" decoding="async">
-          </span>
-          <span class="plate-caption">
-            <span class="plate-name">Cajas de cartón</span>
-            <span class="plate-meta">5 líneas</span>
-          </span>
-        </button>
-
-        <button type="button" class="plate plate-ambient" data-tilt-plate data-jump-family="bolsas-de-papel" data-jump-search="ventana">
-          <span class="plate-media">
-            <img src="assets/media/media-021.jpg" width="1400" height="934" alt="Bolsa de papel kraft con ventana transparente y panecillos rústicos" decoding="async">
-          </span>
-          <span class="plate-caption">
-            <span class="plate-name">Con ventana</span>
-            <span class="plate-meta">Kraft y blanco</span>
-          </span>
-        </button>
-
-        <button type="button" class="plate plate-ambient" data-tilt-plate data-jump-family="discos-y-bases">
-          <span class="plate-media">
-            <img src="assets/media/media-102.webp" width="1199" height="1312" alt="Disco de cartón para pastelería con detalle de su flauta interior ondulada" decoding="async">
-          </span>
-          <span class="plate-caption">
-            <span class="plate-name">Discos y bases</span>
-            <span class="plate-meta">2 líneas</span>
-          </span>
-        </button>
-
-        <button type="button" class="plate plate-ambient" data-tilt-plate data-jump-family="resmas-y-bobinas">
-          <span class="plate-media">
-            <img src="assets/media/media-023.webp" width="1536" height="1024" alt="Bobinas de papel blanco y kraft marrón desenrolladas" decoding="async">
-          </span>
-          <span class="plate-caption">
-            <span class="plate-name">Resmas y bobinas</span>
-            <span class="plate-meta">2 líneas</span>
-          </span>
-        </button>
       </div>
     </section>
 
-    <!-- Full-Bleed Kinetic CMYK Packaging Ticker -->
-    <div class="kinetic-strip" aria-hidden="true">
-      <div class="kinetic-track">
-        <span>Bolsas kraft con fuelle</span><i class="dot-c"></i>
-        <span>Cajas para pizza y empanada</span><i class="dot-m"></i>
-        <span>Bolsas con ventana</span><i class="dot-y"></i>
-        <span>Discos y bases de pastelería</span><i class="dot-k"></i>
-        <span>Cajas para roscón y bica</span><i class="dot-c"></i>
-        <span>Resmas y bobinas de papel</span><i class="dot-m"></i>
-        <span>Bolsas antigrasa y antihumedad</span><i class="dot-y"></i>
-        <span>Impresión personalizada con tu logo</span><i class="dot-k"></i>
-        <span>Fabricación propia en Mos desde 2002</span><i class="dot-c"></i>
-        <span>Bolsas kraft con fuelle</span><i class="dot-m"></i>
-        <span>Cajas para pizza y empanada</span><i class="dot-y"></i>
-        <span>Bolsas con ventana</span><i class="dot-k"></i>
-        <span>Discos y bases de pastelería</span><i class="dot-c"></i>
-        <span>Cajas para roscón y bica</span><i class="dot-m"></i>
-        <span>Resmas y bobinas de papel</span><i class="dot-y"></i>
-        <span>Bolsas antigrasa y antihumedad</span><i class="dot-k"></i>
-        <span>Impresión personalizada con tu logo</span><i class="dot-c"></i>
-        <span>Fabricación propia en Mos desde 2002</span><i class="dot-m"></i>
+    <!-- SECTION 2: Progressive Illuminated Editorial Statement -->
+    <section class="statement-section" aria-label="Nuestra filosofía">
+      <div class="statement-inner">
+        <p class="statement-text" id="statement-text">
+          <span class="statement-line is-lit">Cada barra de pan, cada pizza recién salida</span>
+          <span class="statement-line">y cada tarta artesanal merece un <span class="hl">envase bien hecho.</span></span>
+          <span class="statement-line">Llevamos más de veinte años fabricando papel y cartón desde Mos.</span>
+        </p>
       </div>
-    </div>
+    </section>
 
-    <!-- SECTION 2 (Proof): Pure Bleached Sheet — Specimen Stage + Ruled Catalogue Index -->
+    <!-- SECTION 3: Daylight 4-Family Catalogue Peek -->
+    <section id="catalogo-peek" class="catalog-peek" aria-labelledby="peek-title">
+      <div class="wrap">
+        <div class="peek-head" data-reveal>
+          <h2 id="peek-title" class="ts-title">Cuatro familias listas para tu negocio</h2>
+          <a href="#catalogo" class="text-action text-action-accent">Abrir catálogo completo (17 líneas) →</a>
+        </div>
+
+        <div class="peek-grid" data-reveal>
+          <button type="button" class="peek-card" data-jump-family="bolsas-de-papel">
+            <img src="assets/media/media-019.jpg" width="1400" height="933" alt="Bolsas de papel kraft y blanco" loading="lazy" decoding="async">
+            <div class="peek-card-body">
+              <p>8 líneas</p>
+              <h3>Bolsas de papel</h3>
+            </div>
+          </button>
+          <button type="button" class="peek-card" data-jump-family="cajas-de-carton">
+            <img src="assets/media/media-020.webp" width="1536" height="1024" alt="Cajas para pizza" loading="lazy" decoding="async">
+            <div class="peek-card-body">
+              <p>5 líneas</p>
+              <h3>Cajas de cartón</h3>
+            </div>
+          </button>
+          <button type="button" class="peek-card" data-jump-family="discos-y-bases">
+            <img src="assets/media/media-102.webp" width="1199" height="1312" alt="Discos de cartón para tartas" loading="lazy" decoding="async">
+            <div class="peek-card-body">
+              <p>2 líneas</p>
+              <h3>Discos y bases</h3>
+            </div>
+          </button>
+          <button type="button" class="peek-card" data-jump-family="resmas-y-bobinas">
+            <img src="assets/media/media-023.webp" width="1536" height="1024" alt="Bobinas de papel kraft y blanco" loading="lazy" decoding="async">
+            <div class="peek-card-body">
+              <p>2 líneas</p>
+              <h3>Resmas y bobinas</h3>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 (Proof): Pure Bleached Sheet — Specimen Stage + Ruled Catalogue Index -->
     <section class="section section-white catalogue-index-section" id="catalogo" aria-labelledby="catalog-title">
       <div class="wrap">
         <div class="section-intro intro-split" data-reveal>
@@ -1080,6 +1107,24 @@
     <!-- SECTION 4 (Try): Obsidian Pressroom — Manufacturing Video & Story (Guillermo y Gonzalo) -->
     <section class="section section-ink manufacturing-section" id="nosotros" aria-labelledby="about-title">
       <div class="wrap">
+        <div class="night-metrics" data-reveal aria-label="Cifras clave de Grafypack">
+          <article class="glass-stat-card">
+            <div class="stat-num">2002</div>
+            <h3>Más de dos décadas</h3>
+            <p>Acompañando a panaderías, pastelerías, pizzerías y comercios de alimentación.</p>
+          </article>
+          <article class="glass-stat-card">
+            <div class="stat-num">232</div>
+            <h3>Medidas y opciones</h3>
+            <p>Entre referencias habitualmente en stock y formatos fabricados bajo pedido.</p>
+          </article>
+          <article class="glass-stat-card">
+            <div class="stat-num">CMYK</div>
+            <h3>Impresión propia</h3>
+            <p>Personalización con tu logotipo o diseño para que tu marca viaje en cada bolsa.</p>
+          </article>
+        </div>
+
         <div class="mfg-grid">
           <div class="mfg-film" data-reveal>
             <div class="film-frame">
@@ -1113,18 +1158,10 @@
               <p>Porque, aunque los tiempos cambien, hay algo que sigue siendo fundamental: conocer a nuestros clientes, escuchar sus necesidades y estar ahí cuando nos necesitan.</p>
             </div>
 
-            <dl class="mfg-facts">
-              <div>
-                <dt>Año de fundación</dt>
-                <dd class="fact-big">2002</dd>
-              </div>
-              <div>
-                <dt>Trayectoria</dt>
-                <dd class="fact-big">+20 años</dd>
-              </div>
+            <dl class="mfg-facts mfg-facts-compact">
               <div>
                 <dt>Cómo trabajamos</dt>
-                <dd>Trato cercano, atención personalizada y soluciones prácticas</dd>
+                <dd>Trato cercano, atención personalizada y soluciones prácticas en cada pedido desde Mos.</dd>
               </div>
             </dl>
           </div>
@@ -1169,6 +1206,7 @@
               <img src="assets/media/media-036.jpg" width="1400" height="933" alt="Bolsas de papel blanco con fuelle lisas junto a un cesto de pan" loading="lazy" decoding="async">
             </div>
             <div class="compare-body">
+              <span class="soft-pill">En almacén</span>
               <h3>Estándar o genérico</h3>
               <p>Las medidas habituales en blanco o kraft marrón están en almacén para responder a tu día a día sin esperar tiradas de impresión.</p>
               <a class="text-action" href="#catalogo" data-jump-family="bolsas-de-papel">Ver medidas en catálogo</a>
@@ -1180,6 +1218,7 @@
               <img src="assets/media/media-033.jpg" width="1199" height="1312" alt="Bolsa de papel kraft con dibujo de panadería junto a una barra de pan y magdalenas" loading="lazy" decoding="async">
             </div>
             <div class="compare-body">
+              <span class="soft-pill soft-pill-accent">Bajo pedido · 1–3 tintas</span>
               <h3>Personalizado con tu diseño</h3>
               <p>Impresión bajo pedido con tu logotipo. Puedes adjuntar tu archivo en PDF, AI, EPS, JPG, PNG o WEBP (hasta 8 MB) y te orientamos sobre colores y cantidades.</p>
               <a class="text-action text-action-accent" href="#contacto" data-preset-tipo="presupuesto" data-preset-note="Hola, me interesa personalizar un envase con mi logotipo o diseño.">Consultar personalización</a>
@@ -1459,7 +1498,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#inicio" class="footer-logo" aria-label="Grafypack · Ir al inicio">
-            <img src="assets/media/media-018.svg" width="258" height="113" alt="Grafypack">
+            <img src="assets/media/media-000.svg" width="258" height="113" alt="Grafypack">
           </a>
           <p>Suministros gráficos y embalajes de papel y cartón para panaderías, pastelerías, pizzerías y comercios. Desde 2002 en Mos, Pontevedra.</p>
         </div>
