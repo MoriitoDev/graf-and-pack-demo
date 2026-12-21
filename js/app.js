@@ -192,10 +192,66 @@
   window.addEventListener('resize', updateScrollEffects);
   updateScrollEffects();
 
-  // Factory Illustration Hotspots (tap/click toggle + outside click + Escape)
+  // Factory Illustration Hotspots (desktop tooltips + mobile panoramic inline card)
   function initFactoryHotspots() {
     const spots = $$('.zone-spot');
+    const viewport = $('#artwork-viewport');
+    const pills = $$('.mobile-zone-pill');
+    const mzImg = $('#mz-img');
+    const mzMetric = $('#mz-metric');
+    const mzTitle = $('#mz-title');
+    const mzDesc = $('#mz-desc');
+    const mzLink = $('#mz-link');
     if (!spots.length) return;
+
+    function selectMobileZone(zoneId, shouldScroll = true) {
+      const targetSpot = spots.find((s) => s.dataset.zone === zoneId);
+      if (!targetSpot) return;
+
+      spots.forEach((s) => {
+        const active = s === targetSpot;
+        s.classList.toggle('is-mobile-active', active);
+        s.setAttribute('aria-expanded', active ? 'true' : 'false');
+      });
+
+      pills.forEach((p) => {
+        const active = p.dataset.selectZone === zoneId;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const tip = $('.zone-tooltip', targetSpot);
+      if (tip) {
+        const img = $('img', tip);
+        const metric = $('.tip-metric', tip);
+        const title = $('h3', tip);
+        const desc = $('p', tip);
+        const link = $('.tip-link', tip);
+
+        if (mzImg && img) {
+          mzImg.src = img.getAttribute('src');
+          mzImg.alt = img.getAttribute('alt') || '';
+        }
+        if (mzMetric && metric) mzMetric.textContent = metric.textContent;
+        if (mzTitle && title) mzTitle.textContent = title.textContent;
+        if (mzDesc && desc) mzDesc.textContent = desc.textContent;
+        if (mzLink && link) {
+          mzLink.setAttribute('href', link.getAttribute('href') || '#catalogo');
+          mzLink.textContent = link.textContent;
+          if (link.dataset.jumpFamily) mzLink.dataset.jumpFamily = link.dataset.jumpFamily;
+          else delete mzLink.dataset.jumpFamily;
+        }
+      }
+
+      if (shouldScroll && viewport && window.innerWidth <= 820) {
+        const art = $('.artwork-wrap', viewport);
+        if (art) {
+          const spotCenter = targetSpot.offsetLeft;
+          const targetLeft = Math.max(0, Math.min(art.scrollWidth - viewport.clientWidth, spotCenter - viewport.clientWidth / 2));
+          viewport.scrollTo({ left: targetLeft, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+    }
 
     spots.forEach((spot) => {
       spot.addEventListener('click', (e) => {
@@ -208,6 +264,13 @@
           return;
         }
         e.stopPropagation();
+
+        // On mobile, update the sleek inline card & center the panorama (no giant popup!)
+        if (window.innerWidth <= 820) {
+          selectMobileZone(spot.dataset.zone, true);
+          return;
+        }
+
         const wasOpen = spot.classList.contains('is-open');
         spots.forEach((s) => {
           s.classList.remove('is-open');
@@ -223,6 +286,10 @@
         if (e.key === 'Enter' || e.key === ' ') {
           if (e.target.closest('a, button')) return;
           e.preventDefault();
+          if (window.innerWidth <= 820) {
+            selectMobileZone(spot.dataset.zone, true);
+            return;
+          }
           const willOpen = !spot.classList.contains('is-open');
           spots.forEach((s) => {
             s.classList.remove('is-open');
@@ -233,6 +300,12 @@
             spot.setAttribute('aria-expanded', 'true');
           }
         }
+      });
+    });
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        selectMobileZone(pill.dataset.selectZone, true);
       });
     });
 

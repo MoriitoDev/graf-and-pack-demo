@@ -4704,6 +4704,15 @@ body.no-scroll .mobile-bottom-bar {
   }
 }
 
+/* Panoramic mobile factory viewport + docked inline zone card */
+.artwork-viewport {
+  width: 100%;
+}
+
+.mobile-factory-panel {
+  display: none;
+}
+
 @media (max-width: 820px) {
   .glass-nav {
     top: 12px;
@@ -4726,18 +4735,22 @@ body.no-scroll .mobile-bottom-bar {
 
   .hero-scroll-runway {
     height: auto;
+    padding-bottom: 18px;
   }
 
   .hero-sticky {
     position: relative;
     height: auto;
-    padding-top: 82px;
+    padding-top: 74px;
   }
 
   .hero-head-stack {
-    position: static;
+    position: relative;
+    z-index: 30;
+    left: auto;
+    top: auto;
     transform: none;
-    margin: 0 auto 14px;
+    margin: 0 auto 6px;
     width: min(100% - 28px, 600px);
   }
 
@@ -4752,19 +4765,151 @@ body.no-scroll .mobile-bottom-bar {
     display: none;
   }
 
+  /* Panoramic touch-scrollable factory (large, sharp, legible — trims empty top sky!) */
+  .artwork-viewport {
+    position: relative;
+    z-index: 10;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-top: -138px;
+  }
+
+  .artwork-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
   .artwork-wrap {
+    width: 780px;
+    max-width: none;
     transform: none !important;
   }
 
   .zone-dot {
-    width: 12px;
-    height: 12px;
-    top: 8px;
-    right: 8px;
+    width: 18px;
+    height: 18px;
+    border-width: 3px;
+    top: 10px;
+    right: 10px;
   }
 
+  .zone-spot.is-mobile-active .zone-dot {
+    background: var(--accent-bright);
+    transform: scale(1.22);
+    box-shadow: 0 0 0 5px rgba(227, 168, 87, 0.35), 0 4px 10px rgba(33, 25, 20, 0.45);
+  }
+
+  .zone-spot.is-mobile-active .zone-frame {
+    border-color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* Never show giant overlapping desktop popup on mobile */
   .zone-tooltip {
-    width: 220px;
+    display: none !important;
+  }
+
+  /* Docked selector pills + compact espresso glass card below the panorama */
+  .mobile-factory-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 14px 4px;
+    position: relative;
+    z-index: 25;
+  }
+
+  .mobile-zone-pills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 13px;
+    background: rgba(33, 25, 20, 0.075);
+  }
+
+  .mobile-zone-pill {
+    min-height: 36px;
+    padding: 6px 4px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(33, 25, 20, 0.72);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  .mobile-zone-pill.is-active {
+    background: #FFFFFF;
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(33, 25, 20, 0.12);
+  }
+
+  .mobile-zone-card {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 18px;
+    background: rgba(27, 22, 19, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 34px -20px rgba(27, 22, 19, 0.65);
+    color: #F4EDE4;
+  }
+
+  .mobile-zone-card img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .mobile-zone-copy {
+    min-width: 0;
+  }
+
+  .mz-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    margin-bottom: 3px;
+  }
+
+  .mz-metric {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-bright);
+    white-space: nowrap;
+  }
+
+  .mobile-zone-copy h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.2;
+  }
+
+  .mobile-zone-copy p {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    line-height: 1.38;
+    color: rgba(244, 237, 228, 0.8);
+  }
+
+  .mobile-zone-copy .tip-link {
+    font-size: 0.78rem;
   }
 
   .night-metrics {

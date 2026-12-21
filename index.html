@@ -696,7 +696,7 @@
                 <!-- Lucide: info -->
                 <svg class="info-svg lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
               </span>
-              <span><span class="hint-desktop">Pasa el ratón por la fábrica · Haz scroll para explorar</span><span class="hint-mobile">Toca los puntos de la fábrica</span></span>
+              <span><span class="hint-desktop">Pasa el ratón por la fábrica · Haz scroll para explorar</span><span class="hint-mobile">Desliza la fábrica · Toca un punto</span></span>
             </div>
           </div>
 
@@ -707,61 +707,84 @@
         </div>
 
         <!-- Optimized WebP (431 KB, 2720×1536) + Calm Carton Zone Hotspots -->
-        <div class="artwork-wrap">
-          <img
-            class="hero-art"
-            src="assets/media/landing_img.webp"
-            width="2720"
-            height="1536"
-            alt="Ilustración transversal de la fábrica de Grafypack en Mos: bobinas e impresión personalizada, máquina de bolsas kraft, almacén de cajas de pizza y pastelería, y muelle de carga con furgoneta"
-            fetchpriority="high"
-            decoding="async">
+        <div class="artwork-viewport" id="artwork-viewport">
+          <div class="artwork-wrap">
+            <img
+              class="hero-art"
+              src="assets/media/landing_img.webp"
+              width="2720"
+              height="1536"
+              alt="Ilustración transversal de la fábrica de Grafypack en Mos: bobinas e impresión personalizada, máquina de bolsas kraft, almacén de cajas de pizza y pastelería, y muelle de carga con furgoneta"
+              fetchpriority="high"
+              decoding="async">
 
-          <!-- Zone 1: Bobinas e impresión -->
-          <div class="zone-spot" data-zone="impresion" tabindex="0" role="button" aria-expanded="false" aria-label="Bobinas e impresión personalizada">
-            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
-            <div class="zone-tooltip">
-              <img src="assets/media/media-023.webp" alt="Bobinas de papel kraft y blanco" width="1536" height="1024" loading="lazy" decoding="async">
-              <div class="tip-metric">1–3 tintas</div>
-              <h3>Bobinas e impresión</h3>
-              <p>Personalizamos bolsas, resmas y bobinas con tu logotipo o diseño desde nuestro taller en Mos.</p>
-              <a href="#personalizacion" class="tip-link">Ver personalización →</a>
+            <!-- Zone 1: Bobinas e impresión -->
+            <div class="zone-spot is-mobile-active" data-zone="impresion" tabindex="0" role="button" aria-expanded="false" aria-label="Bobinas e impresión personalizada">
+              <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+              <div class="zone-tooltip">
+                <img src="assets/media/media-023.webp" alt="Bobinas de papel kraft y blanco" width="1536" height="1024" loading="lazy" decoding="async">
+                <div class="tip-metric">1–3 tintas</div>
+                <h3>Bobinas e impresión</h3>
+                <p>Personalizamos bolsas, resmas y bobinas con tu logotipo o diseño desde nuestro taller en Mos.</p>
+                <a href="#personalizacion" class="tip-link">Ver personalización →</a>
+              </div>
+            </div>
+
+            <!-- Zone 2: Máquina de bolsas -->
+            <div class="zone-spot" data-zone="maquina" tabindex="0" role="button" aria-expanded="false" aria-label="Fabricación de bolsas de papel">
+              <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+              <div class="zone-tooltip">
+                <img src="assets/media/media-025.jpg" alt="Bolsas de papel kraft marrón" width="1400" height="933" loading="lazy" decoding="async">
+                <div class="tip-metric">8 líneas</div>
+                <h3>Fabricación de bolsas</h3>
+                <p>Kraft marrón, blancas, con dibujo, con ventana, antigrasa y antihumedad en más de 160 medidas.</p>
+                <a href="#catalogo" class="tip-link" data-jump-family="bolsas-de-papel">Ver bolsas de papel →</a>
+              </div>
+            </div>
+
+            <!-- Zone 3: Cajas y discos -->
+            <div class="zone-spot" data-zone="embalaje" tabindex="0" role="button" aria-expanded="false" aria-label="Cajas de cartón, discos y bases">
+              <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+              <div class="zone-tooltip">
+                <img src="assets/media/media-020.webp" alt="Cajas para pizza blancas" width="1536" height="1024" loading="lazy" decoding="async">
+                <div class="tip-metric">29+ formatos</div>
+                <h3>Cajas, discos y bases</h3>
+                <p>Para pizza, empanada, roscón, bica, trenza, tartas y pastelería artesanal.</p>
+                <a href="#catalogo" class="tip-link" data-jump-family="cajas-de-carton">Ver cajas y bases →</a>
+              </div>
+            </div>
+
+            <!-- Zone 4: Envío desde Mos -->
+            <div class="zone-spot" data-zone="envio" tabindex="0" role="button" aria-expanded="false" aria-label="Envío y atención en Mos">
+              <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+              <div class="zone-tooltip">
+                <img src="assets/media/media-111.jpg" alt="Instalaciones de Grafypack en Mos" width="1200" height="900" loading="lazy" decoding="async">
+                <div class="tip-metric">L–V · 7–15h</div>
+                <h3>Nuestra nave en Mos</h3>
+                <p>Camiño Serra da Auga, 26 · 36416 Mos (Pontevedra). Atención directa en el 986 473 448.</p>
+                <a href="#contacto" class="tip-link">Contacto y ubicación →</a>
+              </div>
             </div>
           </div>
+        </div>
 
-          <!-- Zone 2: Máquina de bolsas -->
-          <div class="zone-spot" data-zone="maquina" tabindex="0" role="button" aria-expanded="false" aria-label="Fabricación de bolsas de papel">
-            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
-            <div class="zone-tooltip">
-              <img src="assets/media/media-025.jpg" alt="Bolsas de papel kraft marrón" width="1400" height="933" loading="lazy" decoding="async">
-              <div class="tip-metric">8 líneas</div>
-              <h3>Fabricación de bolsas</h3>
-              <p>Kraft marrón, blancas, con dibujo, con ventana, antigrasa y antihumedad en más de 160 medidas.</p>
-              <a href="#catalogo" class="tip-link" data-jump-family="bolsas-de-papel">Ver bolsas de papel →</a>
-            </div>
+        <!-- Compact Mobile Zone Selector + Docked Card (replaces giant overlapping popup on <= 820px) -->
+        <div class="mobile-factory-panel" id="mobile-factory-panel" aria-label="Zonas de la fábrica">
+          <div class="mobile-zone-pills" role="tablist" aria-label="Ir a zona de la fábrica">
+            <button type="button" role="tab" class="mobile-zone-pill is-active" data-select-zone="impresion" aria-selected="true">Impresión</button>
+            <button type="button" role="tab" class="mobile-zone-pill" data-select-zone="maquina" aria-selected="false">Bolsas</button>
+            <button type="button" role="tab" class="mobile-zone-pill" data-select-zone="embalaje" aria-selected="false">Cajas</button>
+            <button type="button" role="tab" class="mobile-zone-pill" data-select-zone="envio" aria-selected="false">Envío</button>
           </div>
-
-          <!-- Zone 3: Cajas y discos -->
-          <div class="zone-spot" data-zone="embalaje" tabindex="0" role="button" aria-expanded="false" aria-label="Cajas de cartón, discos y bases">
-            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
-            <div class="zone-tooltip">
-              <img src="assets/media/media-020.webp" alt="Cajas para pizza blancas" width="1536" height="1024" loading="lazy" decoding="async">
-              <div class="tip-metric">29+ formatos</div>
-              <h3>Cajas, discos y bases</h3>
-              <p>Para pizza, empanada, roscón, bica, trenza, tartas y pastelería artesanal.</p>
-              <a href="#catalogo" class="tip-link" data-jump-family="cajas-de-carton">Ver cajas y bases →</a>
-            </div>
-          </div>
-
-          <!-- Zone 4: Envío desde Mos -->
-          <div class="zone-spot" data-zone="envio" tabindex="0" role="button" aria-expanded="false" aria-label="Envío y atención en Mos">
-            <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
-            <div class="zone-tooltip">
-              <img src="assets/media/media-111.jpg" alt="Instalaciones de Grafypack en Mos" width="1200" height="900" loading="lazy" decoding="async">
-              <div class="tip-metric">L–V · 7–15h</div>
-              <h3>Nuestra nave en Mos</h3>
-              <p>Camiño Serra da Auga, 26 · 36416 Mos (Pontevedra). Atención directa en el 986 473 448.</p>
-              <a href="#contacto" class="tip-link">Contacto y ubicación →</a>
+          <div class="mobile-zone-card" id="mobile-zone-card" aria-live="polite">
+            <img id="mz-img" src="assets/media/media-023.webp" alt="Bobinas de papel kraft y blanco" width="76" height="76" decoding="async">
+            <div class="mobile-zone-copy">
+              <div class="mz-head">
+                <span class="mz-metric" id="mz-metric">1–3 tintas</span>
+                <h3 id="mz-title">Bobinas e impresión</h3>
+              </div>
+              <p id="mz-desc">Personalizamos bolsas, resmas y bobinas con tu logotipo o diseño desde nuestro taller en Mos.</p>
+              <a href="#personalizacion" id="mz-link" class="tip-link">Ver personalización →</a>
             </div>
           </div>
         </div>
