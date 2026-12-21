@@ -557,8 +557,6 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Signature 4px Kraft → Caramel → Pine → Espresso Bar -->
-  <div class="cmyk-rule-top" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <!-- Adaptive Floating Frosted Glass Pill Navigation (Single top bar) -->
@@ -574,6 +572,12 @@
       <a href="#calidad" data-nav-link="#calidad">Calidad</a>
     </div>
     <a href="#contacto" class="nav-ext" data-preset-tipo="presupuesto">Presupuesto</a>
+    <button type="button" class="glass-nav-search" id="nav-search-btn" aria-label="Buscar en el catálogo" title="Buscar en el catálogo">
+      <!-- Lucide: search -->
+      <svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+    </button>
     <a href="tel:+34986473448" class="glass-nav-call" aria-label="Llamar al 986 473 448" title="Llamar al 986 473 448">
       <!-- Lucide: phone -->
       <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -605,6 +609,13 @@
           <a href="#contacto" class="ts-button" data-close-mobile data-preset-tipo="presupuesto">Pedir presupuesto</a>
         </div>
 
+        <div class="mobile-drawer-families" aria-label="Saltar a familia de productos">
+          <button type="button" class="mobile-family-chip" data-jump-family="bolsas-de-papel" data-close-mobile>Bolsas</button>
+          <button type="button" class="mobile-family-chip" data-jump-family="cajas-de-carton" data-close-mobile>Cajas</button>
+          <button type="button" class="mobile-family-chip" data-jump-family="discos-y-bases" data-close-mobile>Discos y bases</button>
+          <button type="button" class="mobile-family-chip" data-jump-family="resmas-y-bobinas" data-close-mobile>Resmas y bobinas</button>
+        </div>
+
         <nav class="mobile-drawer-nav" aria-label="Secciones de la página">
           <a href="#inicio" data-nav-link="#inicio" data-close-mobile>
             <span>Inicio</span>
@@ -614,16 +625,16 @@
             <span>Catálogo de productos</span>
             <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </a>
+          <a href="#personalizacion" data-nav-link="#personalizacion" data-close-mobile>
+            <span>Personalización</span>
+            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
           <a href="#medidas" data-nav-link="#medidas" data-close-mobile>
             <span>Guía de medidas</span>
             <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </a>
           <a href="#nosotros" data-nav-link="#nosotros" data-close-mobile>
             <span>Fabricación y empresa</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#personalizacion" data-nav-link="#personalizacion" data-close-mobile>
-            <span>Personalización</span>
             <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </a>
           <a href="#artes-graficas" data-nav-link="#artes-graficas" data-close-mobile>
@@ -643,6 +654,7 @@
         <div class="mobile-drawer-contact">
           <p class="mobile-contact-title">Atención directa en Mos</p>
           <p class="mobile-contact-hours">Lunes a viernes, de 7:00 a 15:00</p>
+          <p class="open-status mobile-drawer-status" id="drawer-open-status" data-open-status></p>
           <div class="mobile-contact-grid">
             <a href="tel:+34986473448" class="mobile-action-btn">
               <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -672,7 +684,7 @@
       <svg class="lucide lucide-layout-grid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
       <span>Catálogo</span>
     </a>
-    <a href="#contacto" data-nav-link="#contacto" class="bottom-cta">
+    <a href="#contacto" data-nav-link="#contacto" data-preset-tipo="presupuesto" class="bottom-cta">
       <svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
       <span>Presupuesto</span>
     </a>
@@ -692,6 +704,7 @@
         <div class="hero-head-stack">
           <div class="hero-head-a">
             <h1>Bolsas de papel y cajas <span class="kraft-clause">hechas para tu negocio</span></h1>
+            <a href="#catalogo" class="ts-button ts-button-primary hero-mobile-cta">Ver catálogo</a>
             <div class="hero-hint-pill">
               <span aria-hidden="true">
                 <!-- Lucide: info -->
@@ -808,6 +821,7 @@
       <div class="wrap">
         <div class="peek-head" data-reveal>
           <h2 id="peek-title" class="ts-title">Cuatro familias listas para tu negocio</h2>
+          <p class="peek-subtitle">Desde 2002 fabricando papel y cartón para panaderías, pastelerías, pizzerías y comercios en Mos.</p>
           <a href="#catalogo" class="text-action text-action-accent">Abrir catálogo completo (17 líneas) →</a>
         </div>
 
@@ -913,6 +927,8 @@
               <span class="col-num">Medidas</span>
               <span class="col-avail">Disponibilidad</span>
             </div>
+
+            <p class="catalog-showing-note" id="catalog-showing-note" hidden>Mostrando 8 más solicitados de 17</p>
 
             <ul class="ledger-list" id="product-list">
               <li class="ledger-row is-active" data-row-id="bolsas-kraft-marron">
@@ -1104,11 +1120,81 @@
               </li>
             </ul>
 
+            <button type="button" class="ts-button catalog-expand-btn" id="catalog-expand-btn" hidden>Ver las 17 líneas (+9)</button>
+
             <div class="ledger-empty" id="catalog-empty" hidden>
               <p>Ninguna referencia coincide con tu búsqueda actual.</p>
               <button type="button" class="ts-button" id="empty-reset">Ver los 17 productos</button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 (Difference): Pure Bleached Sheet — Liso vs. Personalizado (reordenado antes de #medidas) -->
+    <section class="section section-white difference-section" id="personalizacion" aria-labelledby="custom-title">
+      <div class="wrap">
+        <div class="section-intro intro-split" data-reveal>
+          <h2 id="custom-title" class="ts-title">Liso para salir hoy o impreso con tu marca</h2>
+          <p>Trabajamos producto estándar y también personalizamos bolsas, resmas, bobinas y cajas con tu logotipo o diseño a una, dos o tres tintas.</p>
+        </div>
+
+        <div class="cust-tabs" role="tablist" aria-label="Comparar opciones">
+          <button type="button" role="tab" class="cust-tab is-active" data-cust-tab="stock" aria-selected="true">En almacén</button>
+          <button type="button" role="tab" class="cust-tab" data-cust-tab="custom" aria-selected="false">Personalizado · 1–3 tintas</button>
+        </div>
+
+        <div class="comparison-pair" data-reveal>
+          <article class="compare-view compare-plain" data-cust-panel="stock">
+            <div class="compare-img">
+              <img src="assets/media/media-036.jpg" width="1400" height="933" alt="Bolsas de papel blanco con fuelle lisas junto a un cesto de pan" loading="lazy" decoding="async">
+            </div>
+            <div class="compare-body">
+              <span class="soft-pill">En almacén</span>
+              <h3>Estándar o genérico</h3>
+              <p>Las medidas habituales en blanco o kraft marrón están en almacén para responder a tu día a día sin esperar tiradas de impresión.</p>
+              <a class="text-action" href="#catalogo" data-jump-family="bolsas-de-papel">Ver medidas en catálogo</a>
+            </div>
+          </article>
+
+          <article class="compare-view compare-custom" data-cust-panel="custom">
+            <div class="compare-img">
+              <img src="assets/media/media-033.jpg" width="1199" height="1312" alt="Bolsa de papel kraft con dibujo de panadería junto a una barra de pan y magdalenas" loading="lazy" decoding="async">
+            </div>
+            <div class="compare-body">
+              <span class="soft-pill soft-pill-accent">Bajo pedido · 1–3 tintas</span>
+              <h3>Personalizado con tu diseño</h3>
+              <p>Impresión bajo pedido con tu logotipo. Puedes adjuntar tu archivo en PDF, AI, EPS, JPG, PNG o WEBP (hasta 8 MB) y te orientamos sobre colores y cantidades.</p>
+              <a class="text-action text-action-accent" href="#contacto" data-preset-tipo="presupuesto" data-preset-note="Hola, me interesa personalizar un envase con mi logotipo o diseño.">Consultar personalización</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="process-split" data-reveal>
+          <div class="custom-links-col">
+            <div class="carousel-head">
+              <h3>Del boceto a tu envase</h3>
+              <span class="carousel-counter" data-counter-for="custom-links" aria-hidden="true">1/4</span>
+            </div>
+            <p class="custom-links-label">Referencias habituales para impresión con tu marca:</p>
+            <div class="custom-links" id="custom-product-chips">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+          <ol class="process-ledger">
+            <li>
+              <strong>Cuéntanos qué necesitas</strong>
+              <span>Producto, medida aproximada y cantidad estimada para orientarte sobre las opciones.</span>
+            </li>
+            <li>
+              <strong>Envíanos tu logotipo o diseño</strong>
+              <span>Adjúntalo en el formulario en PDF, AI, EPS, JPG, PNG o WEBP (máximo 8 MB).</span>
+            </li>
+            <li>
+              <strong>Te preparamos el presupuesto</strong>
+              <span>Con el material, los colores de impresión y los plazos de entrega confirmados.</span>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -1137,6 +1223,7 @@
               <div class="diagram-readout" id="diagram-readout" aria-live="polite">
                 <!-- Populated dynamically by app.js -->
               </div>
+              <span class="carousel-counter" data-counter-for="diagram-examples" aria-hidden="true"></span>
             </div>
           </div>
         </div>
@@ -1163,6 +1250,7 @@
             <p>Personalización con tu logotipo o diseño para que tu marca viaje en cada bolsa.</p>
           </article>
         </div>
+        <span class="carousel-counter" data-counter-for="night-metrics" aria-hidden="true">1/3</span>
 
         <div class="mfg-grid">
           <div class="mfg-film" data-reveal>
@@ -1190,11 +1278,16 @@
 
             <div class="mfg-prose">
               <p>Detrás de Grafypack están Guillermo Paz Prieto y Gonzalo Cariño Vázquez, dos profesionales que en 2002 pusieron en marcha un proyecto que, con el paso del tiempo, se ha convertido en una empresa con una amplia trayectoria en el sector.</p>
-              <p>Desde sus comienzos, la empresa ha estado vinculada al mundo de las artes gráficas y los suministros para profesionales. Con los años hemos ido evolucionando, ampliando nuestra oferta e incorporando nuevas soluciones para responder a las necesidades de nuestros clientes.</p>
-              <p>Hoy, desde nuestras instalaciones en Mos, Pontevedra, ofrecemos una amplia variedad de productos de embalaje, bolsas de papel, bobinas, artículos de cartón y suministros para las artes gráficas.</p>
-              <p>Sabemos que detrás de cada pedido hay un negocio y personas que necesitan encontrar el producto adecuado. Por eso valoramos el trato cercano, la atención personalizada y la confianza que nuestros clientes depositan en nosotros.</p>
-              <p>Después de más de dos décadas, seguimos trabajando con la misma ilusión por mejorar, adaptarnos y ofrecer soluciones prácticas a quienes confían en nuestra empresa.</p>
-              <p>Porque, aunque los tiempos cambien, hay algo que sigue siendo fundamental: conocer a nuestros clientes, escuchar sus necesidades y estar ahí cuando nos necesitan.</p>
+              <details open data-mobile-collapse class="mobile-collapse mfg-prose-more">
+                <summary class="mobile-collapse-summary">Leer historia completa</summary>
+                <div class="mfg-prose-rest">
+                  <p>Desde sus comienzos, la empresa ha estado vinculada al mundo de las artes gráficas y los suministros para profesionales. Con los años hemos ido evolucionando, ampliando nuestra oferta e incorporando nuevas soluciones para responder a las necesidades de nuestros clientes.</p>
+                  <p>Hoy, desde nuestras instalaciones en Mos, Pontevedra, ofrecemos una amplia variedad de productos de embalaje, bolsas de papel, bobinas, artículos de cartón y suministros para las artes gráficas.</p>
+                  <p>Sabemos que detrás de cada pedido hay un negocio y personas que necesitan encontrar el producto adecuado. Por eso valoramos el trato cercano, la atención personalizada y la confianza que nuestros clientes depositan en nosotros.</p>
+                  <p>Después de más de dos décadas, seguimos trabajando con la misma ilusión por mejorar, adaptarnos y ofrecer soluciones prácticas a quienes confían en nuestra empresa.</p>
+                  <p>Porque, aunque los tiempos cambien, hay algo que sigue siendo fundamental: conocer a nuestros clientes, escuchar sus necesidades y estar ahí cuando nos necesitan.</p>
+                </div>
+              </details>
             </div>
 
             <dl class="mfg-facts mfg-facts-compact">
@@ -1228,66 +1321,6 @@
             <a class="text-action-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cami%C3%B1o%20Serra%20da%20Auga%2C%2026%2C%2036416%20Mos%2C%20Pontevedra" target="_blank" rel="noopener">Cómo llegar</a>
           </figcaption>
         </figure>
-      </div>
-    </section>
-
-    <!-- SECTION 5 (Difference): Pure Bleached Sheet — Liso vs. Personalizado -->
-    <section class="section section-white difference-section" id="personalizacion" aria-labelledby="custom-title">
-      <div class="wrap">
-        <div class="section-intro intro-split" data-reveal>
-          <h2 id="custom-title" class="ts-title">Liso para salir hoy o impreso con tu marca</h2>
-          <p>Trabajamos producto estándar y también personalizamos bolsas, resmas, bobinas y cajas con tu logotipo o diseño a una, dos o tres tintas.</p>
-        </div>
-
-        <div class="comparison-pair" data-reveal>
-          <article class="compare-view compare-plain">
-            <div class="compare-img">
-              <img src="assets/media/media-036.jpg" width="1400" height="933" alt="Bolsas de papel blanco con fuelle lisas junto a un cesto de pan" loading="lazy" decoding="async">
-            </div>
-            <div class="compare-body">
-              <span class="soft-pill">En almacén</span>
-              <h3>Estándar o genérico</h3>
-              <p>Las medidas habituales en blanco o kraft marrón están en almacén para responder a tu día a día sin esperar tiradas de impresión.</p>
-              <a class="text-action" href="#catalogo" data-jump-family="bolsas-de-papel">Ver medidas en catálogo</a>
-            </div>
-          </article>
-
-          <article class="compare-view compare-custom">
-            <div class="compare-img">
-              <img src="assets/media/media-033.jpg" width="1199" height="1312" alt="Bolsa de papel kraft con dibujo de panadería junto a una barra de pan y magdalenas" loading="lazy" decoding="async">
-            </div>
-            <div class="compare-body">
-              <span class="soft-pill soft-pill-accent">Bajo pedido · 1–3 tintas</span>
-              <h3>Personalizado con tu diseño</h3>
-              <p>Impresión bajo pedido con tu logotipo. Puedes adjuntar tu archivo en PDF, AI, EPS, JPG, PNG o WEBP (hasta 8 MB) y te orientamos sobre colores y cantidades.</p>
-              <a class="text-action text-action-accent" href="#contacto" data-preset-tipo="presupuesto" data-preset-note="Hola, me interesa personalizar un envase con mi logotipo o diseño.">Consultar personalización</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="process-split" data-reveal>
-          <div class="custom-links-col">
-            <h3>Del boceto a tu envase</h3>
-            <p class="custom-links-label">Referencias habituales para impresión con tu marca:</p>
-            <div class="custom-links" id="custom-product-chips">
-              <!-- Populated dynamically by app.js -->
-            </div>
-          </div>
-          <ol class="process-ledger">
-            <li>
-              <strong>Cuéntanos qué necesitas</strong>
-              <span>Producto, medida aproximada y cantidad estimada para orientarte sobre las opciones.</span>
-            </li>
-            <li>
-              <strong>Envíanos tu logotipo o diseño</strong>
-              <span>Adjúntalo en el formulario en PDF, AI, EPS, JPG, PNG o WEBP (máximo 8 MB).</span>
-            </li>
-            <li>
-              <strong>Te preparamos el presupuesto</strong>
-              <span>Con el material, los colores de impresión y los plazos de entrega confirmados.</span>
-            </li>
-          </ol>
-        </div>
       </div>
     </section>
 
@@ -1331,45 +1364,50 @@
           <p>La calidad no es solo el producto: también es cómo te atendemos, cómo preparamos tu pedido y cómo respondemos si algo no sale como esperabas.</p>
         </div>
 
-        <dl class="quality-ledger" data-reveal>
-          <div class="q-row">
-            <dt>Escuchar al cliente</dt>
-            <dd>Entender qué vas a envasar para recomendarte el material, el formato y la medida más adecuados.</dd>
-          </div>
-          <div class="q-row">
-            <dt>Cumplir lo acordado</dt>
-            <dd>Entregar el producto, la medida, la cantidad y la impresión confirmados en cada pedido, en el plazo comprometido.</dd>
-          </div>
-          <div class="q-row">
-            <dt>Revisar cada pedido</dt>
-            <dd>Comprobar los pedidos antes de su entrega y responder con rapidez si surge cualquier incidencia.</dd>
-          </div>
-          <div class="q-row">
-            <dt>Materiales adecuados</dt>
-            <dd>Trabajar con papel y cartón adecuados al uso de cada producto y cumplir la normativa aplicable, incluida la de materiales en contacto con alimentos.</dd>
-          </div>
-          <div class="q-row">
-            <dt>Proveedores de confianza</dt>
-            <dd>Trabajar con proveedores que cumplan nuestros requisitos de calidad y de servicio.</dd>
-          </div>
-          <div class="q-row">
-            <dt>Un equipo implicado</dt>
-            <dd>Formar a nuestro equipo y contar con su participación para mejorar cómo trabajamos.</dd>
-          </div>
-          <div class="q-row">
-            <dt>Mejora continua</dt>
-            <dd>Analizar las incidencias, las reclamaciones y las sugerencias de nuestros clientes para mejorar nuestros productos y nuestro servicio.</dd>
-          </div>
-          <div class="q-row">
-            <dt>Respeto por el entorno</dt>
-            <dd>Apostar por los envases de papel y cartón y reducir los residuos que genera nuestra actividad.</dd>
-          </div>
-        </dl>
+        <details open data-mobile-collapse class="mobile-collapse quality-collapse">
+          <summary class="mobile-collapse-summary">Ver los 8 compromisos y firma de dirección</summary>
+          <div class="quality-collapse-body">
+            <dl class="quality-ledger" data-reveal>
+              <div class="q-row">
+                <dt>Escuchar al cliente</dt>
+                <dd>Entender qué vas a envasar para recomendarte el material, el formato y la medida más adecuados.</dd>
+              </div>
+              <div class="q-row">
+                <dt>Cumplir lo acordado</dt>
+                <dd>Entregar el producto, la medida, la cantidad y la impresión confirmados en cada pedido, en el plazo comprometido.</dd>
+              </div>
+              <div class="q-row">
+                <dt>Revisar cada pedido</dt>
+                <dd>Comprobar los pedidos antes de su entrega y responder con rapidez si surge cualquier incidencia.</dd>
+              </div>
+              <div class="q-row">
+                <dt>Materiales adecuados</dt>
+                <dd>Trabajar con papel y cartón adecuados al uso de cada producto y cumplir la normativa aplicable, incluida la de materiales en contacto con alimentos.</dd>
+              </div>
+              <div class="q-row">
+                <dt>Proveedores de confianza</dt>
+                <dd>Trabajar con proveedores que cumplan nuestros requisitos de calidad y de servicio.</dd>
+              </div>
+              <div class="q-row">
+                <dt>Un equipo implicado</dt>
+                <dd>Formar a nuestro equipo y contar con su participación para mejorar cómo trabajamos.</dd>
+              </div>
+              <div class="q-row">
+                <dt>Mejora continua</dt>
+                <dd>Analizar las incidencias, las reclamaciones y las sugerencias de nuestros clientes para mejorar nuestros productos y nuestro servicio.</dd>
+              </div>
+              <div class="q-row">
+                <dt>Respeto por el entorno</dt>
+                <dd>Apostar por los envases de papel y cartón y reducir los residuos que genera nuestra actividad.</dd>
+              </div>
+            </dl>
 
-        <div class="quality-signature" data-reveal>
-          <p>La dirección de Grafypack se compromete a dar a conocer esta política a todo el equipo, a revisarla periódicamente para que siga siendo adecuada y a poner los medios necesarios para cumplirla. <strong>La Dirección de Grafypack</strong> · Camiño Serra da Auga, 26, 36416 Mos (Pontevedra).</p>
-          <a class="ts-button ts-button-on-red" href="#contacto" data-preset-tipo="otros" data-preset-note="Sugerencia o comentario sobre calidad y servicio: ">Enviar sugerencia</a>
-        </div>
+            <div class="quality-signature" data-reveal>
+              <p>La dirección de Grafypack se compromete a dar a conocer esta política a todo el equipo, a revisarla periódicamente para que siga siendo adecuada y a poner los medios necesarios para cumplirla. <strong>La Dirección de Grafypack</strong> · Camiño Serra da Auga, 26, 36416 Mos (Pontevedra).</p>
+              <a class="ts-button ts-button-on-red" href="#contacto" data-preset-tipo="otros" data-preset-note="Sugerencia o comentario sobre calidad y servicio: ">Enviar sugerencia</a>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1381,6 +1419,21 @@
           <p class="contact-lead">Déjanos tu consulta o habla directamente con nuestro equipo en Mos para comprobar disponibilidad o preparar un presupuesto.</p>
 
           <a class="hero-phone-link" href="tel:+34986473448">986 473 448</a>
+
+          <div class="contact-quick-actions" aria-label="Canales de contacto directo">
+            <a href="tel:+34986473448" class="mobile-action-btn">
+              <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Llamar</span>
+            </a>
+            <a href="https://wa.me/34605203465" target="_blank" rel="noopener" class="mobile-action-btn">
+              <svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:pedidos@grafypack.com" class="mobile-action-btn">
+              <svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Correo</span>
+            </a>
+          </div>
 
           <dl class="direct-ledger">
             <div>
@@ -1404,16 +1457,19 @@
             </div>
           </dl>
 
-          <div class="map-box" id="map-card" data-map-src="https://www.google.com/maps?q=Cami%C3%B1o%20Serra%20da%20Auga%2C%2026%2C%2036416%20Mos%2C%20Pontevedra&amp;z=15&amp;output=embed">
-            <div class="map-prompt" id="map-placeholder">
-              <p><strong>Mapa de ubicación.</strong> Lo ofrece Google Maps y solo se carga si lo pides. Al mostrarlo, Google puede usar cookies.</p>
-              <div class="map-actions">
-                <button type="button" class="ts-button" id="load-map-btn">Mostrar mapa</button>
-                <a class="text-action" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cami%C3%B1o%20Serra%20da%20Auga%2C%2026%2C%2036416%20Mos%2C%20Pontevedra" target="_blank" rel="noopener">Cómo llegar</a>
-                <a class="text-action" href="cookies.html">Política de cookies</a>
+          <details open data-mobile-collapse class="mobile-collapse map-collapse">
+            <summary class="mobile-collapse-summary">Ver mapa y cómo llegar</summary>
+            <div class="map-box" id="map-card" data-map-src="https://www.google.com/maps?q=Cami%C3%B1o%20Serra%20da%20Auga%2C%2026%2C%2036416%20Mos%2C%20Pontevedra&amp;z=15&amp;output=embed">
+              <div class="map-prompt" id="map-placeholder">
+                <p><strong>Mapa de ubicación.</strong> Lo ofrece Google Maps y solo se carga si lo pides. Al mostrarlo, Google puede usar cookies.</p>
+                <div class="map-actions">
+                  <button type="button" class="ts-button" id="load-map-btn">Mostrar mapa</button>
+                  <a class="text-action" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cami%C3%B1o%20Serra%20da%20Auga%2C%2026%2C%2036416%20Mos%2C%20Pontevedra" target="_blank" rel="noopener">Cómo llegar</a>
+                  <a class="text-action" href="cookies.html">Política de cookies</a>
+                </div>
               </div>
             </div>
-          </div>
+          </details>
         </aside>
 
         <div class="form-panel">
@@ -1432,24 +1488,17 @@
                 <p class="field-error" id="e-nombre" aria-live="polite"></p>
               </div>
               <div class="field">
-                <label for="f-empresa">Nombre de la empresa</label>
-                <input type="text" id="f-empresa" name="empresa" autocomplete="organization" maxlength="120">
-              </div>
-            </div>
-
-            <div class="field-pair">
-              <div class="field">
                 <label for="f-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
                 <input type="email" id="f-email" name="email" autocomplete="email" required maxlength="160">
                 <p class="field-error" id="e-email" aria-live="polite"></p>
               </div>
-              <div class="field">
-                <label for="f-telefono">Teléfono</label>
-                <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" maxlength="30">
-              </div>
             </div>
 
             <div class="field-pair">
+              <div class="field">
+                <label for="f-telefono">Teléfono <span class="opt">(opcional)</span></label>
+                <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" maxlength="30">
+              </div>
               <div class="field">
                 <label for="f-tipo">Tipo de consulta <span class="req" aria-hidden="true">*</span></label>
                 <select id="f-tipo" name="tipo" required>
@@ -1461,17 +1510,6 @@
                 </select>
                 <p class="field-error" id="e-tipo" aria-live="polite"></p>
               </div>
-              <div class="field">
-                <label for="f-producto">Producto de interés</label>
-                <select id="f-producto" name="producto">
-                  <option value="">Elige un producto</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="f-medida">Medida y/o cantidad <span class="opt">(opcional)</span></label>
-              <input type="text" id="f-medida" name="medida" maxlength="180" placeholder="Por ejemplo: 18 + 8 × 35 cm, 5.000 unidades">
             </div>
 
             <div class="field">
@@ -1480,21 +1518,44 @@
               <p class="field-error" id="e-mensaje" aria-live="polite"></p>
             </div>
 
-            <div class="field">
-              <span class="field-label">Logotipo o diseño <span class="opt">(opcional · PDF, AI, EPS, JPG, PNG o WEBP · hasta 8 MB)</span></span>
-              <label class="dropzone" id="dropzone" for="f-archivo">
-                <input type="file" id="f-archivo" name="archivo" accept=".pdf,.ai,.eps,.jpg,.jpeg,.png,.webp" class="sr-only">
-                <span><strong>Adjuntar archivo</strong> o arrastrarlo aquí</span>
-              </label>
-              <div class="file-chip" id="file-chip" hidden>
-                <span id="file-chip-name"></span>
-                <span class="file-size" id="file-chip-size"></span>
-                <button type="button" id="file-remove" aria-label="Quitar archivo">
-                  <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                </button>
+            <details open data-mobile-collapse id="contacto-extras" class="mobile-collapse form-extras">
+              <summary class="mobile-collapse-summary">Añadir empresa, producto, medida o logo (opcional)</summary>
+              <div class="form-extras-body">
+                <div class="field-pair">
+                  <div class="field">
+                    <label for="f-empresa">Nombre de la empresa</label>
+                    <input type="text" id="f-empresa" name="empresa" autocomplete="organization" maxlength="120">
+                  </div>
+                  <div class="field">
+                    <label for="f-producto">Producto de interés</label>
+                    <select id="f-producto" name="producto">
+                      <option value="">Elige un producto</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-medida">Medida y/o cantidad <span class="opt">(opcional)</span></label>
+                  <input type="text" id="f-medida" name="medida" maxlength="180" placeholder="Por ejemplo: 18 + 8 × 35 cm, 5.000 unidades">
+                </div>
+
+                <div class="field">
+                  <span class="field-label">Logotipo o diseño <span class="opt">(opcional · PDF, AI, EPS, JPG, PNG o WEBP · hasta 8 MB)</span></span>
+                  <label class="dropzone" id="dropzone" for="f-archivo">
+                    <input type="file" id="f-archivo" name="archivo" accept=".pdf,.ai,.eps,.jpg,.jpeg,.png,.webp" class="sr-only">
+                    <span><strong>Adjuntar archivo</strong> o arrastrarlo aquí</span>
+                  </label>
+                  <div class="file-chip" id="file-chip" hidden>
+                    <span id="file-chip-name"></span>
+                    <span class="file-size" id="file-chip-size"></span>
+                    <button type="button" id="file-remove" aria-label="Quitar archivo">
+                      <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                  </div>
+                  <p class="field-error" id="e-archivo" aria-live="polite"></p>
+                </div>
               </div>
-              <p class="field-error" id="e-archivo" aria-live="polite"></p>
-            </div>
+            </details>
 
             <div class="field field-check">
               <label class="checkbox-label" for="f-privacidad">
@@ -1542,8 +1603,8 @@
           <p>Suministros gráficos y embalajes de papel y cartón para panaderías, pastelerías, pizzerías y comercios. Desde 2002 en Mos, Pontevedra.</p>
         </div>
 
-        <div class="footer-col">
-          <h3>Catálogo</h3>
+        <details open data-mobile-collapse class="footer-col footer-collapse">
+          <summary class="footer-collapse-summary"><h3>Catálogo</h3></summary>
           <ul>
             <li><button type="button" data-jump-family="bolsas-de-papel">Bolsas de papel</button></li>
             <li><button type="button" data-jump-family="cajas-de-carton">Cajas de cartón</button></li>
@@ -1551,21 +1612,21 @@
             <li><button type="button" data-jump-family="resmas-y-bobinas">Resmas y bobinas de papel</button></li>
             <li><button type="button" data-open-artes>Artes gráficas (Próximamente)</button></li>
           </ul>
-        </div>
+        </details>
 
-        <div class="footer-col">
-          <h3>Empresa</h3>
+        <details open data-mobile-collapse class="footer-col footer-collapse">
+          <summary class="footer-collapse-summary"><h3>Empresa</h3></summary>
           <ul>
+            <li><a href="#personalizacion">Personalización</a></li>
             <li><a href="#medidas">Guía de medidas</a></li>
             <li><a href="#nosotros">Quiénes somos</a></li>
-            <li><a href="#personalizacion">Personalización</a></li>
             <li><a href="#calidad">Política de calidad</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
-        </div>
+        </details>
 
-        <div class="footer-col">
-          <h3>Contacto</h3>
+        <details open data-mobile-collapse class="footer-col footer-collapse">
+          <summary class="footer-collapse-summary"><h3>Contacto</h3></summary>
           <ul class="footer-contact">
             <li><a href="tel:+34986473448">986 473 448</a></li>
             <li><a href="https://wa.me/34605203465" target="_blank" rel="noopener">WhatsApp: 605 203 465</a></li>
@@ -1573,7 +1634,7 @@
             <li>Camiño Serra da Auga, 26<br>36416 Mos, Pontevedra, España</li>
             <li>Lunes a viernes, de 7:00 a 15:00</li>
           </ul>
-        </div>
+        </details>
       </div>
 
       <div class="footer-bottom">

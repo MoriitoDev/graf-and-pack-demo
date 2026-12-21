@@ -785,11 +785,11 @@ window.GP_CATALOG = {
       "measureHint": "Medidas en centímetros: largo × ancho × alto. Indícanos la que necesitas al pedir tu presupuesto.",
       "diagram": "caja",
       "stockSizes": [
-        "45 × 16 × 9trenza",
-        "50 × 16 × 9trenza"
+        "45 × 16 × 9 (trenza)",
+        "50 × 16 × 9 (trenza)"
       ],
       "orderSizes": [
-        "58 × 21 × 10brazo"
+        "58 × 21 × 10 (brazo)"
       ],
       "allSizes": [],
       "totalMeasures": 3,

@@ -6,34 +6,42 @@ Grafypack une dos mundos concretos desde 2002 en Mos (Pontevedra):
 1. **La calidez táctil del papel kraft y el cartón** para panaderías, pastelerías, pizzerías y comercios de alimentación (kraft natural, blanco, bolsas con ventana, cajas de roscón y pizza).
 2. **La precisión editorial y técnica de las artes gráficas** (medidas exactas en centímetros, fuelle lateral, impresión personalizada a 1–3 tintas, marcas CMYK en la sección de artes gráficas).
 
-La página abre con una **ilustración transversal de la fábrica** en tonos cálidos que se funde con un cielo color papel crema, acompañada de una **barra flotante translúcida adaptativa** (*light/dark*), puntos de inspección tranquilos con tarjetas de vidrio espresso y un recorrido que alterna papel claro, arena kraft, blanco puro y espresso oscuro con matriz de puntos ámbar.
+La página abre con una **ilustración transversal de la fábrica** en tonos cálidos que se funde con un cielo color papel crema, seguida de una secuencia de bandas de **papel mate con textura de fibra orgánica SVG** (`--paper-grain-svg` y `--paper-grain-dark-svg`) separadas por **costuras de papel rasgado** (`assets/media/paper-edge.svg`), sin *glassmorphism* ni retículas *dot-matrix*.
 
 ---
 
-## 2. Sistema de Color (Paleta Kraft, Espresso & Papel Cálido)
+## 2. Sistema de Color y Superficies (Papel Mate, Kraft & Espresso)
 
-### Superficies y Papel (Fondos)
+### Superficies y Papel (Fondos con grano SVG)
 | Token | Hex | Uso |
 | :--- | :--- | :--- |
-| `--paper` | `#FBF7F1` | Cielo inferior del hero, declaración iluminada, política de calidad y páginas legales. |
-| `--paper-white` | `#FFFFFF` | Catálogo interactivo de 17 líneas, personalización y hoja elevada del formulario. |
-| `--paper-kraft` | `#F0E8DB` | Guía de medidas, fondo de familias y columna de contacto. |
-| `--obsidian` | `#1B1613` | Sala de fabricación/vídeo con matriz de puntos ámbar, artes gráficas, firma de dirección y footer. |
+| `--paper` | `#FBF7F1` | Cielo inferior del hero, `#personalizacion`, `#calidad`, barras móviles y páginas legales. Grano `--paper-grain-svg`. |
+| `--paper-white` | `#FFFFFF` | `#catalogo`, tarjetas de comparación, pasos de proceso, compromisos y hoja del formulario. Grano `--paper-grain-svg`. |
+| `--paper-kraft` | `#F0E8DB` | `#catalogo-peek`, `#medidas` y banda de `#contacto`. Grano `--paper-grain-svg`. |
+| `--obsidian` | `#1B1613` | `#nosotros`, `#artes-graficas`, `.diagram-blueprint`, `.quality-signature` y barra en modo oscuro. Grano `--paper-grain-dark-svg`. |
+| `--obsidian-soft` | `#261F1A` | Tarjetas mate sobre fondo oscuro (cifras, historia, lema, instalaciones). |
 | `--blueprint` | `#1B1613` | Plano técnico interactivo de medidas con trazos ámbar `#E3A857`. |
+| Footer | `#14100D` | Pie de página editorial con grano `--paper-grain-dark-svg`. |
 
 ### Tintas y Acentos
 | Token | Hex | Uso |
 | :--- | :--- | :--- |
-| `--ink` | `#211914` | Títulos y texto principal. |
+| `--ink` | `#211914` | Títulos, texto principal y botones primarios. |
 | `--ink-soft` | `#57483D` | Párrafos y descripciones. |
 | `--ink-muted` | `#6A584A` | Metadatos y etiquetas técnicas (contraste WCAG AA). |
-| `--accent` | `#734C29` | Enlaces y textos de acento sobre fondos claros (WCAG AA >= 6.7:1). |
-| `--accent-btn` | `#8F6238` | Botones primarios, puntos de la fábrica y barra superior (> 5.1:1 con blanco). |
+| `--accent` | `#734C29` | Enlaces y textos de acento sobre fondos claros (WCAG AA ≥ 6.7:1). |
+| `--accent-btn` | `#8F6238` | Botón hover primario, puntos de fábrica e indicadores activos (> 5.1:1 con blanco). |
 | `--accent-deep` | `#7A5636` | Cláusula destacada del titular en el hero y hover de puntos. |
 | `--accent-vivid` | `#B07F4B` | Pestañas activas y filetes. |
 | `--accent-bright` | `#E3A857` | Acentos luminosos sobre fondos oscuros `#1B1613` (iconos, cifras, trazos de plano). |
 | `--stock` | `#1F5B42` | Indicador «Habitualmente en stock». |
 | `--order` | `#8A4F0B` | Indicador «Bajo pedido». |
+
+### Radios, Texturas y Sombras (Escala unificada de 4 niveles)
+- **Radios:** `--r-sm: 8px` · `--r-media: 12px` · `--r-card: 16px` · `--r-pill: 999px` (`--btn-radius` usa `--r-pill`).
+- **Texturas:** `--paper-grain-svg` (papel claro/kraft, `220×220px`, `multiply`) y `--paper-grain-dark-svg` (espresso, `220×220px`, `screen`).
+- **Costuras entre bandas:** `assets/media/paper-edge.svg` (`14px` desktop, `10px` ≤820px, `8px` ≤480px).
+- **Sombras físicas de contacto:** `--shadow-contact`, `--shadow-soft`, `--shadow-lift`, `--shadow-dark` (sin halos ni desenfoques translúcidos).
 
 ### Franja Superior, Inferior y Progreso (4 tonos cálidos)
 `linear-gradient(90deg, #C79A6B 0% 25%, #8F6238 25% 50%, #2F5D46 50% 75%, #211914 75% 100%)`
@@ -46,36 +54,66 @@ La página abre con una **ilustración transversal de la fábrica** en tonos cá
 ## 3. Tipografía
 
 Cargada vía Google Fonts:
-- **Display / Titulares**: `Geist` (`400`, `500`, `600`, `700`) — geométrica, nítida y moderna.
+- **Display / Titulares**: `Geist` (`400`, `500`, `600`, `700`).
 - **Cuerpo / UI**: `Figtree` (`400`, `500`, `600`, `700`).
 - **Técnica / Medidas**: `JetBrains Mono` (`400`, `500`) con `font-variant-numeric: tabular-nums`.
+- **Móvil:** `h2` con `clamp(1.375rem, 5.6vw, 1.85rem)` y **`font-size: 16px`** obligatorio en todos los `input`, `select` y `textarea` para evitar auto-zoom en iOS Safari.
 
 ---
 
-## 4. Arquitectura de Navegación y Secciones
+## 4. Breakpoints Responsive (`css/styles.css`)
 
-1. **Navegación adaptativa (`#glass-nav`)**:
-   - **Escritorio (`> 820px`)**: única barra flotante tipo píldora con efecto vidrio esmerilado que cambia a modo oscuro al cruzar `#nosotros`, `#artes-graficas` y el footer, e incluye barra inferior de progreso de lectura de 4 tonos.
-   - **Móvil (`<= 820px`)**: barra superior mínima (solo logo + botón de llamada) y **único menú móvil** mediante la barra inferior (`Inicio`, `Catálogo`, `Presupuesto`, `Menú`) que abre el cajón lateral deslizable.
-2. **Hero ilustrado con scroll coreografiado (`#inicio`)**:
-   - Ilustración `assets/media/landing_img.webp` (`2720×1536`, 431 KB) integrada con máscara suave en cielo crema.
-   - Titulares cruzados al hacer scroll + 4 puntos discretos kraft (sin anillos pulsantes) con tarjetas de vidrio espresso y enlaces directos a cada sección.
-3. **Declaración editorial iluminada**: 3 líneas que se encienden progresivamente al leer.
-4. **Vista previa de las 4 familias (`#catalogo-peek`)**: accesos rápidos con filtro automático hacia `#catalogo`.
-5. **Catálogo interactivo completo (`#catalogo`)**: 17 líneas, 232 medidas (82 en stock / 150 bajo pedido), pre-renderizado estático para SEO, filtros por familia, «Más solicitados», buscador instantáneo, vista previa lateral y cajón de ficha con galería y selección de medida.
-6. **Guía de medidas (`#medidas`)**: esquemas SVG técnicos en espresso/ámbar con saltos directos al formulario.
-7. **Fabricación e historia en Mos (`#nosotros`)**: 3 tarjetas de vidrio (`2002`, `232`, `CMYK`), vídeo real en autoplay silencioso (`media-015.mp4`), historia de Guillermo y Gonzalo, lema y fotografía de la nave (`media-111.jpg`).
-8. **Liso vs. Personalizado (`#personalizacion`)**: comparativa visual, referencias personalizables y proceso en 3 pasos.
-9. **Artes gráficas (`#artes-graficas`)**: 4 planchas CMYK flotantes y modal informativo.
-10. **Política de calidad (`#calidad`)**: 8 compromisos oficiales y banda de dirección.
-11. **Contacto y presupuesto (`#contacto`)**: teléfono/WhatsApp/correo, horario en vivo (`Europe/Madrid`), mapa Google Maps bajo demanda y formulario validado con adjunto hasta 8 MB.
-12. **Footer editorial + páginas legales independientes**: `aviso-legal.html`, `privacidad.html` y `cookies.html`.
+| Rango | Comportamiento principal |
+| :--- | :--- |
+| **`>= 1024px`** | Barra superior editorial completa con enlaces centrados, split de catálogo con `.specimen-stage` sticky, ambos paneles de `#personalizacion` visibles y todos los `<details data-mobile-collapse>` abiertos. |
+| **`821px–1023px`** | Ajuste específico de tablet para evitar compresión en `#glass-nav` (`.nav-track a`, `.nav-ext` y `.glass-nav-call` a `44px`). |
+| **`<= 820px`** | Modo móvil/pantalla pequeña: top bar compacta auto-ocultable, bottom tab bar fija, patrones de reducción de scroll, acordeones `<details>` colapsados vía JS, `--space: 1.125rem` y `scroll-padding-top: calc(56px + env(safe-area-inset-top, 0px))`. |
+| **`600px–820px`** | `.mobile-bottom-bar` centrada tipo píldora (`max-width: 520px`). |
+| **`<= 480px`** | `--space: 1rem`, costuras `paper-edge.svg` reducidas a `8px`. |
+| **`<= 360px` / `<= 359px`** | `--space: 0.75rem`, `#catalogo-peek` compacto (`gap: 8px`, `h3: 0.88rem`) y etiquetas de `.mobile-bottom-bar` a `11px` (`letter-spacing: -0.02em`) en `<= 359px`. |
+| **`<= 820px` y `max-height: 700px`** | Hero ultra-compacto (panorama `clamp(168px, 28svh, 200px)`, miniatura `56×56px` y `<p>` oculto en `.mobile-zone-card`) para que la tarjeta sea legible en `360×667px`. |
 
 ---
 
-## 5. Accesibilidad, SEO y Rendimiento
+## 5. Arquitectura de Navegación
 
-- Iconografía unificada con SVGs inline oficiales de **Lucide**.
-- Respeto estricto a `prefers-reduced-motion: reduce`.
-- Contraste WCAG AA en textos, botones, planos y tarjetas de vidrio.
-- SEO completo: `index, follow`, canonical, `hreflang`, Open Graph / Twitter Card, JSON-LD (`LocalBusiness`, `Organization`, `WebSite`, `WebPage`, `ItemList` de 17 productos, `VideoObject`, `BreadcrumbList`), `sitemap.xml`, `robots.txt` y `site.webmanifest`.
+1. **Escritorio (`> 820px`) — `#glass-nav`:** barra editorial en papel mate que cambia a modo oscuro (`is-dark`) al cruzar `#nosotros`, `#artes-graficas` y el footer, con `#scroll-progress` inferior de 4 tonos.
+2. **Móvil (`<= 820px`) — Top bar compacta (`#glass-nav`):**
+   - Fija en `top: 0`, altura **`48px + env(safe-area-inset-top)`**, papel mate opaco con grano SVG (`is-dark` en bandas oscuras).
+   - 3 controles (`>= 44×44px`): logo (`#inicio`), **lupa `#nav-search-btn`** (`.glass-nav-search`, hace scroll a `#catalogo` y enfoca `#catalog-search` con `{ preventScroll: true }`) y llamada (`tel:+34986473448`).
+   - `#scroll-progress` de **`2px`** reactivado en el borde inferior.
+   - **Auto-hide (`.is-hidden`)** al bajar (`scrollY > 120`, `delta > +8px`) y reaparición al subir (`delta < -6px`) o cerca del tope (`scrollY < 40`), unificado en un único `rAF` junto al *active section spy* (clamp `scrollY >= 0`, guardia `:focus-within`/`no-scroll`, respeto a `prefers-reduced-motion`).
+3. **Móvil (`<= 820px`) — `.mobile-bottom-bar`:**
+   - **`56px + env(safe-area-inset-bottom)`**, 4 acciones (`>= 48px` de alto): `Inicio` (`#inicio`), `Catálogo` (`#catalogo`), `Presupuesto` (`#contacto` con **`data-preset-tipo="presupuesto"`**) y `Menú` (`#bottom-menu-btn`).
+   - En `#nosotros`, `#personalizacion`, `#artes-graficas` y `#calidad`, el spy marca `#bottom-menu-btn.is-current`.
+4. **Cajón lateral deslizable (`.mobile-drawer`):**
+   - Incluye `safe-area-inset-top`, **focus trap (`Tab`/`Shift+Tab`)** e **`inert`** sobre el fondo al abrirse.
+   - Contiene 2 CTAs principales, **4 chips `.mobile-drawer-families`** (`data-jump-family` + `data-close-mobile` para saltar directo a cualquier familia), lista de enlaces alineada al orden real de la página y estado en vivo **`#drawer-open-status`** (`data-open-status`) sincronizado con `#open-status`.
+
+---
+
+## 6. Orden y Patrones de Reducción de Scroll en Móvil
+
+1. **`#inicio` (Hero ilustrado):** `assets/media/landing_img.webp` (`2720×1536`) con encuadre fluido en móvil (`clamp(190px, 32svh, 252px)` sin márgenes negativos fijos), **único CTA primario** `.hero-mobile-cta` (`"Ver catálogo"`), sin `.hero-hint-pill` en `<= 820px`, 4 tabs + tarjeta compacta de zona (`.mobile-factory-panel`).
+2. **Declaración editorial (`.statement-section`):** visible en escritorio; oculta en `<= 820px` al absorberse su idea principal como subtítulo `.peek-subtitle` en `#catalogo-peek`.
+3. **`#catalogo-peek` (4 familias):** **grid `2×2` compacto** en móvil (`aspect-ratio: 4/3`, sin `.peek-controls`).
+4. **`#catalogo` (17 líneas, 232 medidas: 82 stock / 150 pedido):** las 17 filas `.ledger-row` permanecen en HTML estático para SEO. En `<= 820px`, `.specimen-stage` deja de ser `sticky` (el tap ya abre `#product-drawer` en `<= 1060px`), y `js/app.js` muestra inicialmente los **8 productos `featured: true`** (cubriendo las 4 familias) con `.catalog-showing-note` y botón `.catalog-expand-btn` (`"Ver las 17 líneas (+9)"`). Búsqueda/filtros expanden automáticamente.
+5. **`#personalizacion` (reordenada antes de `#medidas`):** tabs segmentados **`data-cust-tab="stock"` / `"custom"`** en `<= 820px` (ambos `[data-cust-panel]` visibles en escritorio y como fallback sin JS), chips en scroll-snap con contador `.carousel-counter` (`tabular-nums`) y lista de 3 pasos compacta sin cápsulas `01/02/03`.
+6. **`#medidas` (Guía de medidas):** esquemas SVG técnicos en espresso/ámbar; en `<= 820px` se oculta la foto decorativa `.detail-photo` y los chips de ejemplo usan scroll-snap horizontal con contador `data-counter-for="diagram-examples"`.
+7. **`#nosotros` (Fabricación e historia en Mos):** 3 tarjetas mate con sangrado lateral y contador `data-counter-for="night-metrics"`, vídeo real `#factory-video` (`media-015.mp4`, **ratio `9/16` a `max-height: 320px` sin recorte**), párrafo inicial visible + párrafos 2–6 dentro de **`<details open data-mobile-collapse>`** (colapsado vía JS en `<= 820px`), lema y foto de la nave (`media-111.jpg`).
+8. **`#artes-graficas`:** en móvil, las 4 planchas CMYK se compactan en una tira horizontal de `34px` + copy breve + acceso al modal informativo.
+9. **`#calidad`:** los 8 compromisos (sin badges `01..08`) y la firma de dirección viven dentro de **`<details open data-mobile-collapse>`** (colapsado en `<= 820px`, abierto en escritorio y sin JS).
+10. **`#contacto`:** en móvil se priorizan 3 botones directos (`.contact-quick-actions`: Llamar, WhatsApp, Correo), horario en vivo (`#open-status`, `Europe/Madrid`) y mapa bajo demanda en `<details open data-mobile-collapse>`. En `#quote-form` quedan visibles los campos obligatorios + **`Teléfono (opcional)`**, mientras que `empresa`, `producto`, `medida` y `archivo` (hasta 8 MB) se agrupan en **`<details open data-mobile-collapse id="contacto-extras">`**, que se abre automáticamente desde `prefillQuoteForm()` y los presets de `#personalizacion`. Todos los campos y botones de `#contacto` aplican `scroll-margin-bottom: 72px`.
+11. **Footer editorial (`.site-footer`) + páginas legales:** las 3 columnas (`Catálogo`, `Empresa`, `Contacto`) usan `<details open data-mobile-collapse>` en móvil; páginas independientes `aviso-legal.html`, `privacidad.html` y `cookies.html`.
+
+---
+
+## 7. Accesibilidad, SEO y Rendimiento
+
+- Iconografía unificada con SVGs inline de **Lucide**.
+- **Targets táctiles ≥ 44px** en navegación, búsqueda, tabs, chips, botones y acciones de drawer/modal.
+- **`100dvh` / `88dvh`** y `env(safe-area-inset-bottom)` en `.product-drawer`, `.drawer-footer` y `.modal-dialog` / `.modal-footer`.
+- Respeto estricto a `prefers-reduced-motion: reduce` (incluye desactivar transiciones de auto-hide en `#glass-nav`).
+- `mask` de desvanecimiento en carruseles encapsulado en `@supports (animation-timeline: scroll())`.
+- Contadores `.carousel-counter` (`tabular-nums`) gestionados con un único listener `resize` compartido.
+- SEO completo: HTML estático con las 17 referencias, `index, follow`, canonical, `hreflang`, Open Graph / Twitter Card, JSON-LD (`LocalBusiness`, `Organization`, `WebSite`, `WebPage`, `ItemList` de 17 productos, `VideoObject`, `BreadcrumbList`), `sitemap.xml`, `robots.txt` y `site.webmanifest`.

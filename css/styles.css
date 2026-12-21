@@ -519,36 +519,6 @@ p {
   transform: scale(0.98);
 }
 
-.header-call-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 40px;
-  padding-inline: 12px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--paper-white);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.header-call-btn svg {
-  width: 16px;
-  height: 16px;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.header-call-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 /* Slide-in Mobile Drawer */
 .mobile-drawer-backdrop {
   position: fixed;
@@ -3779,7 +3749,6 @@ body.no-scroll .mobile-bottom-bar {
     display: none;
   }
 
-  .header-call-btn,
   .legal-back-pill {
     display: inline-flex;
   }
@@ -3989,16 +3958,6 @@ body.no-scroll .mobile-bottom-bar {
 }
 
 @media (max-width: 420px) {
-  .header-call-btn span {
-    display: none;
-  }
-
-  .header-call-btn {
-    width: 42px;
-    height: 42px;
-    padding-inline: 0;
-  }
-
   .mfg-facts {
     grid-template-columns: 1fr;
   }
@@ -5819,18 +5778,18 @@ body.no-scroll .mobile-bottom-bar {
 }
 
 /* ==========================================================================
-   Desktop Editorial Full-Width Paper Navbar (>= 821px)
-   Transparenta sobre el cielo del hero, papel crema al hacer scroll y
-   modo oscuro sobre las bandas espresso.
+   Desktop Torn-Paper Editorial Navbar (>= 821px)
+   Inspirado en el borde de papel rasgado y el trazo de pincel orgánico
+   de Ardia, adaptado a la paleta crema, kraft y espresso de Grafypack.
    ========================================================================== */
 @media (min-width: 821px) {
   .glass-nav {
-    top: 4px; /* Deja visible la franja .cmyk-rule-top de 4px */
+    top: 0;
     left: 0;
     right: 0;
     width: 100%;
     max-width: none;
-    height: 66px;
+    height: 62px;
     padding: 0 clamp(1.25rem, 3.5vw, 3.5rem);
     gap: 12px;
     border-radius: 0;
@@ -5838,37 +5797,60 @@ body.no-scroll .mobile-bottom-bar {
     filter: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background-color: rgba(247, 242, 233, 0.94);
-    background-image: none;
+    background-color: #FBF7F1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.14  0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    background-blend-mode: multiply;
     border: 0;
-    border-bottom: 1px solid rgba(33, 25, 20, 0.11);
     box-shadow: none;
     justify-content: flex-start;
     isolation: isolate;
-    transition:
-      background-color 0.3s var(--ease),
-      border-color 0.3s var(--ease),
-      backdrop-filter 0.3s var(--ease);
+    transition: background-color 0.28s var(--ease);
   }
 
-  .glass-nav::before,
-  .glass-nav::after {
+  .glass-nav::before {
     content: none;
   }
 
-  /* Integrado en el cielo arena del hero (sin corte horizontal brusco) */
-  .glass-nav.is-at-top:not(.is-dark) {
-    background-color: transparent;
-    border-bottom-color: transparent;
+  /* Borde inferior de papel rasgado (14px, repetido en 1200px sin costuras) */
+  .glass-nav::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: 14px;
+    pointer-events: none;
+    background-color: #FBF7F1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.14  0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    background-blend-mode: multiply;
+    -webkit-mask: url("../assets/media/paper-edge.svg") 0 100% / 1200px 100% repeat-x;
+    mask: url("../assets/media/paper-edge.svg") 0 100% / 1200px 100% repeat-x;
+    scale: 1 -1;
+    transition: background-color 0.28s var(--ease);
   }
 
-  /* Modo oscuro sobre #nosotros, #artes-graficas y footer (misma nitidez tipográfica que en claro) */
+  /* Mantener siempre el papel crema visible arriba (luce el borde rasgado sobre el cielo arena) */
+  .glass-nav.is-at-top:not(.is-dark) {
+    background-color: #FBF7F1;
+  }
+
+  /* Modo oscuro sobre #nosotros, #artes-graficas y footer (cuerpo + borde rasgado en espresso) */
   .glass-nav.is-dark {
     background-color: #1B1613;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.9  0 0 0 0 0.78  0 0 0 0 0.62  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-blend-mode: screen;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border-bottom-color: rgba(255, 255, 255, 0.14);
+    border: 0;
     box-shadow: none;
+  }
+
+  .glass-nav.is-dark::after {
+    background-color: #1B1613;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.9  0 0 0 0 0.78  0 0 0 0 0.62  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-blend-mode: screen;
   }
 
   /* Logotipo estable en tamaño y padding (cero saltos entre claro/oscuro) */
@@ -5881,7 +5863,7 @@ body.no-scroll .mobile-bottom-bar {
     border: 0;
     box-shadow: none;
     transform: none;
-    transition: opacity 0.2s var(--ease), background-color 0.3s var(--ease);
+    transition: opacity 0.2s var(--ease), background-color 0.28s var(--ease);
   }
 
   .nav-logo-badge:hover {
@@ -5895,7 +5877,6 @@ body.no-scroll .mobile-bottom-bar {
     mix-blend-mode: multiply;
   }
 
-  /* Base crema del mismo tamaño exacto sobre secciones oscuras */
   .glass-nav.is-dark .nav-logo-badge {
     background: #FBF7F1;
   }
@@ -5905,12 +5886,12 @@ body.no-scroll .mobile-bottom-bar {
     mix-blend-mode: normal;
   }
 
-  /* Enlaces de texto directamente sobre la barra (sin carril ni píldora) */
+  /* Enlaces centrados con subrayado orgánico de pincelada kraft (estilo Ardia) */
   .nav-track,
   .glass-nav.is-dark .nav-track {
     margin-inline: auto;
     padding: 0;
-    gap: clamp(14px, 1.8vw, 22px);
+    gap: clamp(4px, 0.8vw, 10px);
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -5919,43 +5900,57 @@ body.no-scroll .mobile-bottom-bar {
   .nav-track a,
   .glass-nav.is-dark .nav-track a {
     position: relative;
-    padding: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 clamp(10px, 1.1vw, 15px);
     border: 0;
-    border-radius: 3px;
+    border-radius: 6px;
     background: transparent;
     box-shadow: none;
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     font-weight: 500;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
     color: var(--ink-soft);
-    transition: color 0.2s var(--ease);
+    transition: color 0.16s var(--ease);
   }
 
+  /* Trazo orgánico con borde asimétrico e inclinación de trazo manual */
   .nav-track a::after,
   .glass-nav.is-dark .nav-track a::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 1px;
-    height: 1.5px;
-    background: var(--accent-btn);
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform 0.28s var(--ease);
+    left: 50%;
+    right: auto;
+    bottom: 6px;
+    width: calc(100% - 18px);
+    min-width: 28px;
+    height: 3.5px;
+    border-radius: 55% 45% 60% 40% / 70% 60% 50% 40%;
+    background-color: var(--accent-btn);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45 0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.15  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='120' height='12' filter='url(%23b)'/%3E%3C/svg%3E");
+    background-size: 120px;
+    background-blend-mode: multiply;
+    opacity: 0;
+    transform: translate(-50%) scaleX(0.35) rotate(-1.5deg);
+    transform-origin: center center;
+    transition: opacity 0.18s var(--ease), transform 0.24s var(--ease);
     pointer-events: none;
   }
 
-  .nav-track a:hover {
+  /* Hover en enlace inactivo: trazo suave a media anchura y ligeramente más inclinado */
+  .nav-track a:not(.is-current):hover {
     color: var(--ink);
     background: transparent;
   }
 
-  .nav-track a:hover::after {
-    transform: scaleX(1);
-    transform-origin: left center;
+  .nav-track a:not(.is-current):hover::after {
+    opacity: 0.36;
+    transform: translate(-50%) scaleX(0.72) rotate(-2deg);
   }
 
+  /* Sección activa: trazo completo y firme */
   .nav-track a.is-current {
     background: transparent;
     color: var(--ink);
@@ -5964,37 +5959,55 @@ body.no-scroll .mobile-bottom-bar {
   }
 
   .nav-track a.is-current::after {
-    transform: scaleX(1);
+    opacity: 1;
+    transform: translate(-50%) scaleX(1) rotate(-1.5deg);
   }
 
+  /* Versión oscura de enlaces y trazo ámbar dorado */
   .glass-nav.is-dark .nav-track a {
-    color: rgba(251, 247, 241, 0.88);
-    font-size: 0.88rem;
+    color: rgba(251, 247, 241, 0.86);
+    font-size: 0.92rem;
   }
 
   .glass-nav.is-dark .nav-track a::after {
-    background: var(--accent-bright);
+    background-color: var(--accent-bright);
+    background-blend-mode: soft-light;
   }
 
-  .glass-nav.is-dark .nav-track a:hover,
+  .glass-nav.is-dark .nav-track a:not(.is-current):hover {
+    color: #FBF7F1;
+  }
+
+  .glass-nav.is-dark .nav-track a:not(.is-current):hover::after {
+    opacity: 0.42;
+    transform: translate(-50%) scaleX(0.72) rotate(-2deg);
+  }
+
   .glass-nav.is-dark .nav-track a.is-current {
     color: #FBF7F1;
     background: transparent;
     box-shadow: none;
   }
 
-  /* Botón "Presupuesto" delineado con guiño kraft (radios unificados a 10px) */
+  .glass-nav.is-dark .nav-track a.is-current::after {
+    opacity: 1;
+    transform: translate(-50%) scaleX(1) rotate(-1.5deg);
+  }
+
+  /* Botón píldora "Presupuesto" (ritmo limpio inspirado en Ardia, paleta Grafypack) */
   .nav-ext {
-    padding: 8px 16px;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid rgba(143, 98, 56, 0.44);
-    font-size: 0.86rem;
+    min-height: 36px;
+    padding: 0 17px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FBF7F1;
+    border: 0;
+    font-size: 0.88rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
     box-shadow: none;
     flex-shrink: 0;
-    transition: color 0.24s var(--ease), border-color 0.24s var(--ease);
+    transition: color 0.22s var(--ease), background-color 0.22s var(--ease), transform 0.14s var(--ease);
   }
 
   .nav-ext::before {
@@ -6003,34 +6016,36 @@ body.no-scroll .mobile-bottom-bar {
 
   .nav-ext:hover,
   .nav-ext:focus-visible {
-    border-color: var(--accent-btn);
     color: #FBF7F1;
+  }
+
+  .nav-ext:active {
+    transform: scale(0.96);
   }
 
   .glass-nav.is-dark .nav-ext {
-    background: transparent;
-    color: #FBF7F1;
-    border-color: rgba(251, 247, 241, 0.34);
+    background: #FBF7F1;
+    color: var(--obsidian);
+    border: 0;
   }
 
   .glass-nav.is-dark .nav-ext::before {
-    background: #FBF7F1;
+    background: var(--accent-bright);
   }
 
   .glass-nav.is-dark .nav-ext:hover,
   .glass-nav.is-dark .nav-ext:focus-visible {
-    border-color: #FBF7F1;
     color: var(--obsidian);
   }
 
-  /* Icono de teléfono minimalista a la derecha (muestra número desde 1280px) */
+  /* Teléfono minimalista a la derecha (muestra número desde 1280px) */
   .glass-nav-call {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
     background: transparent;
     color: var(--ink);
     flex-shrink: 0;
@@ -6045,7 +6060,7 @@ body.no-scroll .mobile-bottom-bar {
   }
 
   .glass-nav-call:hover {
-    background: rgba(143, 98, 56, 0.1);
+    background: rgba(143, 98, 56, 0.12);
     color: var(--accent);
   }
 
@@ -6058,16 +6073,21 @@ body.no-scroll .mobile-bottom-bar {
     color: var(--accent-bright);
   }
 
-  /* Barra de progreso pegada a la línea inferior */
+  /* Barra de progreso solo visible al bajar (oculta arriba del todo para dejar el papel limpio) */
   .glass-nav .scroll-progress,
   .glass-nav.is-dark .scroll-progress {
-    bottom: -1px;
+    top: 0;
+    bottom: auto;
     left: 0;
     max-width: 100%;
     height: 2px;
     border-radius: 0;
     background-size: 100vw 100%;
-    opacity: 0.85;
+    opacity: 0.78;
+  }
+
+  .glass-nav.is-at-top .scroll-progress {
+    opacity: 0;
   }
 }
 
@@ -6079,7 +6099,7 @@ body.no-scroll .mobile-bottom-bar {
     top: 50%;
     transform: translate(-50%, -50%);
     margin-inline: 0;
-    gap: clamp(16px, 2.2vw, 28px);
+    gap: clamp(2px, 0.6vw, 10px);
   }
 
   .glass-nav .nav-ext {
@@ -6185,10 +6205,6 @@ body.no-scroll .mobile-bottom-bar {
     scrollbar-color: rgba(33, 25, 20, 0.35) transparent;
     -webkit-overflow-scrolling: touch;
     touch-action: manipulation;
-    mask:
-      linear-gradient(black, black) no-clip subtract,
-      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start, 0px) 100% no-repeat no-clip,
-      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end, 0px) 100% no-repeat no-clip;
   }
 
   @supports (animation-timeline: scroll()) {
@@ -6197,6 +6213,10 @@ body.no-scroll .mobile-bottom-bar {
     .comparison-pair,
     .quality-ledger,
     .custom-links {
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start, 0px) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end, 0px) 100% no-repeat no-clip;
       animation: peek-fade-start linear both, peek-fade-end linear both;
       animation-timeline: scroll(self inline);
       animation-range: 0 1.5rem, calc(100% - 1.5rem) 100%;
@@ -6557,5 +6577,2284 @@ body.no-scroll .mobile-bottom-bar {
   .demo-note {
     font-size: 0.82rem;
     line-height: 1.5;
+  }
+}
+
+
+/* ==========================================================================
+   PAPER CRAFT SYSTEM — Inspired by Ardia's tactile paper aesthetic
+   Adapted to Grafypack's cream, kraft, and espresso palette:
+   - Full pill buttons with crisp tactile press feedback
+   - Hand-drawn tilted brushstroke underlines on links
+   - Whisper-subtle paper grain & fine torn-paper seams between light/dark bands
+   ========================================================================== */
+
+:root {
+  --paper-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.14  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  --brush-noise-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45 0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.15  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='120' height='12' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 1. Tactile Pill Buttons (everywhere, matching #glass-nav .nav-ext) ---------- */
+.ts-button {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(33, 25, 20, 0.22);
+  background: rgba(251, 247, 241, 0.85);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: none;
+  transition: color 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease), transform 0.15s var(--ease);
+}
+
+.ts-button::before {
+  border-radius: inherit;
+  background: var(--ink);
+}
+
+.ts-button:hover,
+.ts-button:focus-visible {
+  border-color: var(--ink);
+  color: #FBF7F1;
+}
+
+.ts-button:active {
+  transform: scale(0.96);
+}
+
+.ts-button-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FBF7F1;
+  box-shadow: 0 10px 22px -14px rgba(33, 25, 20, 0.45);
+}
+
+.ts-button-primary::before {
+  background: var(--accent-btn);
+}
+
+.ts-button-primary:hover,
+.ts-button-primary:focus-visible {
+  border-color: var(--accent-btn);
+  color: #FBF7F1;
+}
+
+.ts-button-light {
+  background: transparent;
+  border-color: rgba(251, 247, 241, 0.65);
+  color: #FBF7F1;
+}
+
+.ts-button-light::before {
+  background: #FBF7F1;
+}
+
+.ts-button-light:hover,
+.ts-button-light:focus-visible {
+  border-color: #FBF7F1;
+  color: var(--obsidian);
+}
+
+.ts-button-on-red {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: var(--obsidian);
+  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.45);
+}
+
+.ts-button-on-red::before {
+  background: #FBF7F1;
+}
+
+.ts-button-on-red:hover,
+.ts-button-on-red:focus-visible {
+  border-color: #FBF7F1;
+  color: var(--obsidian);
+}
+
+.hero-scroll-cta {
+  border-radius: 999px;
+  padding: 0 24px;
+  min-height: 46px;
+}
+
+/* Segmented pills & chips slightly rounder and paper-soft */
+.family-tabs,
+.diagram-tabs {
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.family-tab,
+.diagram-tab {
+  border-radius: 999px;
+  padding: 6px 15px;
+}
+
+.text-toggle {
+  border-radius: 999px;
+}
+
+.custom-link-btn {
+  border-radius: 16px;
+}
+
+/* ---------- 2. Hand-Drawn Brushstroke Underlines on Action & Footer Links ---------- */
+.text-action,
+.text-action-light {
+  position: relative;
+  text-decoration: none;
+}
+
+.text-action::before,
+.text-action-light::before {
+  content: none;
+}
+
+.text-action::after,
+.text-action-light::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 7px;
+  height: 3.5px;
+  border-radius: 55% 45% 60% 40% / 70% 60% 50% 40%;
+  background-color: var(--accent-btn);
+  background-image: var(--brush-noise-svg);
+  background-size: 120px;
+  background-blend-mode: multiply;
+  opacity: 0.34;
+  transform: scaleX(0.96) rotate(-1deg);
+  transform-origin: left center;
+  transition: opacity 0.2s var(--ease), transform 0.26s var(--ease), background-color 0.2s var(--ease);
+  pointer-events: none;
+}
+
+.text-action:hover::after,
+.text-action:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1.02) rotate(-1.6deg);
+}
+
+.text-action-light::after {
+  background-color: var(--accent-bright);
+  background-blend-mode: soft-light;
+  opacity: 0.48;
+}
+
+.text-action-light:hover::after,
+.text-action-light:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1.02) rotate(-1.6deg);
+}
+
+/* Brushstroke hover on direct contact links, footer links & legal links */
+.direct-ledger a::before,
+.legal-nav a::before,
+.legal-nav button::before {
+  content: none;
+}
+
+.direct-ledger a::after,
+.footer-col a::after,
+.footer-col button::after,
+.legal-nav a::after,
+.legal-nav button::after {
+  height: 3px;
+  border-radius: 55% 45% 60% 40% / 70% 60% 50% 40%;
+  background-image: var(--brush-noise-svg);
+  background-size: 120px;
+  opacity: 0;
+  transform: scaleX(0.4) rotate(-1.4deg);
+  transform-origin: center center;
+  transition: opacity 0.18s var(--ease), transform 0.24s var(--ease);
+}
+
+.direct-ledger a::after {
+  background-color: var(--accent-btn);
+  background-blend-mode: multiply;
+  bottom: -2px;
+}
+
+.direct-ledger a:hover::after,
+.direct-ledger a:focus-visible::after {
+  opacity: 0.9;
+  transform: scaleX(1) rotate(-1.6deg);
+}
+
+.footer-col a::after,
+.footer-col button::after,
+.legal-nav a::after,
+.legal-nav button::after {
+  background-color: var(--accent-bright);
+  background-blend-mode: soft-light;
+  bottom: 4px;
+}
+
+.footer-col a:hover::after,
+.footer-col button:hover::after,
+.footer-col a:focus-visible::after,
+.footer-col button:focus-visible::after,
+.legal-nav a:hover::after,
+.legal-nav button:hover::after,
+.legal-nav a:focus-visible::after,
+.legal-nav button:focus-visible::after {
+  opacity: 0.85;
+  transform: scaleX(1) rotate(-1.5deg);
+}
+
+/* ---------- 3. Whisper-Subtle Paper Grain & Torn-Paper Section Seams ---------- */
+.statement-section,
+.catalog-peek,
+.catalogue-index-section,
+.detail-section,
+.difference-section,
+.quality-section,
+.contact-section {
+  background-blend-mode: multiply;
+}
+
+.statement-section {
+  background-image: var(--paper-grain-svg);
+  background-size: 220px 220px;
+}
+
+/* Organic torn-paper edge rising cleanly at the top of major alternating bands */
+.manufacturing-section,
+.difference-section,
+.artes-section,
+.quality-section,
+.site-footer {
+  position: relative;
+}
+
+.manufacturing-section::before,
+.difference-section::before,
+.artes-section::before,
+.quality-section::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -13px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 4;
+  -webkit-mask: url("../assets/media/paper-edge.svg") 0 100% / 1200px 100% repeat-x;
+  mask: url("../assets/media/paper-edge.svg") 0 100% / 1200px 100% repeat-x;
+}
+
+.manufacturing-section::before,
+.artes-section::before {
+  background-color: var(--obsidian);
+}
+
+.difference-section::before,
+.quality-section::before {
+  background-color: var(--paper);
+}
+
+.site-footer::before {
+  background-color: #14100D;
+}
+
+/* Hide the hard flat 4px gradient bar inside footer so the torn espresso paper edge shines */
+.site-footer .cmyk-rule-footer {
+  display: none;
+}
+
+/* Slightly more generous bottom spacing on #medidas / #personalizacion / #calidad / #contacto so seams breathe */
+.detail-section,
+.difference-section,
+.quality-section,
+.contact-section {
+  padding-bottom: clamp(5rem, 9vw, 7.75rem);
+}
+
+/* Mobile polish: slightly gentler seam height & clean horizontal tap targets */
+@media (max-width: 820px) {
+  .manufacturing-section::before,
+  .difference-section::before,
+  .artes-section::before,
+  .quality-section::before,
+  .site-footer::before {
+    top: -9px;
+    height: 10px;
+  }
+
+  .ts-button {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+
+  .family-tabs,
+  .diagram-tabs {
+    border-radius: 16px;
+  }
+
+  .detail-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .detail-photo {
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   PAPER CRAFT UNIFIED LAYER — Sistema editorial táctil unificado
+   Mantiene intacta la paleta de colores de :root (crema, kraft, espresso,
+   ámbar y tintas de estado) y unifica las tres capas previas:
+   - Papel mate con fibra sutil (sin retículas dot-matrix ni degradados glossy)
+   - Hojas con borde fino de tinta y sombras de contacto suaves (sin glassmorphism)
+   - Escala limpia de 4 radios (--r-pill, --r-card, --r-media, --r-sm)
+   - Botones píldora táctiles y subrayado de pincelada orgánica unificado
+   - Costuras de papel rasgado alineadas para index.html e index-mejorado.html
+   - Compatibilidad con el hero simplificado (sin .hero-head-b) y foto en #contacto
+   ========================================================================== */
+
+:root {
+  /* Escala tipográfica y de radios unificada (4 niveles) */
+  --r-sm: 8px;
+  --r-media: 12px;
+  --r-card: 16px;
+  --r-pill: 999px;
+
+  --radius: var(--r-media);
+  --radius-md: var(--r-card);
+  --radius-lg: var(--r-card);
+  --btn-radius: var(--r-pill);
+
+  /* Sombras de contacto físicas (muy sutiles, estilo papel sobre mesa) */
+  --shadow-contact: 0 1px 2px rgba(33, 25, 20, 0.05), 0 4px 12px -8px rgba(33, 25, 20, 0.14);
+  --shadow-soft: 0 2px 6px rgba(33, 25, 20, 0.05), 0 10px 26px -18px rgba(33, 25, 20, 0.22);
+  --shadow-lift: 0 4px 10px rgba(33, 25, 20, 0.06), 0 16px 32px -20px rgba(33, 25, 20, 0.26);
+  --shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.28), 0 14px 32px -20px rgba(0, 0, 0, 0.48);
+
+  /* Superficies sólidas mate (reemplaza cristal translúcido) */
+  --glass-light: var(--paper-white);
+  --glass-light-border: var(--rule);
+  --glass-dark: var(--obsidian-soft);
+  --glass-dark-border: var(--rule-dark);
+
+  /* Grano oscuro sutil idéntico al de la navbar espresso */
+  --paper-grain-dark-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.9  0 0 0 0 0.78  0 0 0 0 0.62  0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 1. Jerarquía tipográfica editorial calmada ---------- */
+h1, h2, h3, h4, .ts-title {
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+
+.section-intro h2,
+.detail-panel h2,
+.mfg-story h2,
+.artes-copy h2,
+.contact-details h2 {
+  font-weight: 500;
+  letter-spacing: -0.032em;
+}
+
+.section-intro p,
+.mfg-prose,
+.detail-lead,
+.contact-lead {
+  line-height: 1.62;
+}
+
+.stage-meta,
+.soft-pill,
+.mz-metric,
+.row-count,
+.swatch-name,
+.ledger-head,
+.direct-ledger dt,
+.mfg-facts dt,
+.legal-updated {
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 2. Superficies de papel mate + textura orgánica unificada ---------- */
+.statement-section,
+.difference-section,
+.quality-section {
+  background-color: var(--paper);
+  background-image: var(--paper-grain-svg);
+  background-size: 220px 220px;
+  background-blend-mode: multiply;
+}
+
+.catalogue-index-section {
+  background-color: var(--paper-white);
+  background-image: var(--paper-grain-svg);
+  background-size: 220px 220px;
+  background-blend-mode: multiply;
+}
+
+.catalog-peek,
+.detail-section,
+.contact-section {
+  background-color: var(--paper-kraft);
+  background-image: var(--paper-grain-svg);
+  background-size: 220px 220px;
+  background-blend-mode: multiply;
+}
+
+/* Elimina retícula dot-matrix en secciones oscuras: grano espresso mate */
+.section-ink,
+.manufacturing-section,
+.section-poster,
+.artes-section {
+  background-color: var(--obsidian);
+  background-image: var(--paper-grain-dark-svg);
+  background-size: 220px 220px;
+  background-blend-mode: screen;
+}
+
+.diagram-blueprint,
+.quality-signature {
+  background-color: var(--obsidian);
+  background-image: var(--paper-grain-dark-svg);
+  background-size: 220px 220px;
+  background-blend-mode: screen;
+  border: 1px solid var(--rule-dark);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-dark);
+}
+
+.site-footer {
+  background-color: #14100D;
+  background-image: var(--paper-grain-dark-svg);
+  background-size: 220px 220px;
+  background-blend-mode: screen;
+}
+
+/* ---------- 3. Costuras de papel rasgado entre bandas alternas ---------- */
+.hero-scroll-runway {
+  z-index: 0;
+}
+
+.section {
+  z-index: 1;
+}
+
+.catalog-peek,
+.catalogue-index-section,
+.detail-section,
+.manufacturing-section,
+.difference-section,
+.artes-section,
+.quality-section,
+.contact-section,
+.site-footer {
+  position: relative;
+}
+
+.catalog-peek::before,
+.catalogue-index-section::before,
+.detail-section::before,
+.manufacturing-section::before,
+.difference-section::before,
+.artes-section::before,
+.quality-section::before,
+.contact-section::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -13px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 4;
+  -webkit-mask: url("../assets/media/paper-edge.svg") 0 100% / 1200px 100% repeat-x;
+  mask: url("../assets/media/paper-edge.svg") 0 100% / 1200px 100% repeat-x;
+}
+
+.catalogue-index-section::before { background-color: var(--paper-white); }
+.catalog-peek::before,
+.detail-section::before,
+.contact-section::before { background-color: var(--paper-kraft); }
+.difference-section::before,
+.quality-section::before { background-color: var(--paper); }
+.manufacturing-section::before,
+.artes-section::before { background-color: var(--obsidian); }
+.site-footer::before { background-color: #14100D; }
+
+/* ---------- 4. Portada (#inicio) compatible con index-mejorado.html ---------- */
+@media (min-width: 821px) {
+  /* Cuando no existe .hero-head-b, el hero es estático, compacto y legible */
+  .hero-scroll-runway:not(:has(.hero-head-b)) {
+    height: auto;
+    min-height: min(92svh, 860px);
+    background-image:
+      var(--paper-grain-svg),
+      radial-gradient(ellipse 80% 50% at 50% 0%, #E0CEB6 0%, transparent 72%),
+      linear-gradient(180deg, #E6D9C7 0%, #EFE6D8 38%, #F6F0E6 74%, var(--paper) 100%);
+    background-size: 220px 220px, 100% 100%, 100% 100%;
+    background-blend-mode: multiply, normal, normal;
+  }
+
+  .hero-scroll-runway:not(:has(.hero-head-b)) .hero-sticky {
+    position: relative;
+    height: auto;
+    min-height: min(92svh, 860px);
+    padding-top: clamp(92px, 11vh, 122px);
+    justify-content: flex-end;
+  }
+
+  .hero-scroll-runway:not(:has(.hero-head-b)) .hero-veil {
+    display: none;
+  }
+
+  .hero-scroll-runway:not(:has(.hero-head-b)) .hero-sticky::after {
+    display: none;
+  }
+
+  .hero-scroll-runway:not(:has(.hero-head-b)) .hero-head-stack {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0 auto clamp(-92px, -6.5vw, -32px);
+    pointer-events: auto;
+  }
+
+  .hero-scroll-runway:not(:has(.hero-head-b)) .hero-head-a {
+    position: static;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-scroll-runway:not(:has(.hero-head-b)) .artwork-wrap {
+    transform: none !important;
+  }
+}
+
+/* Botones de portada: diferencia clara entre primario y secundario */
+.hero-scroll-cta {
+  margin-top: 0;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--r-pill);
+}
+
+.hero-head-a .hero-scroll-cta:not(.ts-button-primary) {
+  background: var(--paper);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-contact);
+}
+
+.hero-head-a .hero-scroll-cta:not(.ts-button-primary):hover,
+.hero-head-a .hero-scroll-cta:not(.ts-button-primary):focus-visible {
+  background: var(--paper-white);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.hero-hint-pill {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-contact);
+}
+
+/* ---------- 5. Botones táctiles sobrios (sin barrido rectangular interno) ---------- */
+.ts-button::before,
+.nav-ext::before,
+.compact-nav .nav-cta::before {
+  content: none;
+  display: none;
+}
+
+.ts-button {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-white);
+  color: var(--ink);
+  box-shadow: none;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    transform 0.14s var(--ease);
+}
+
+.ts-button:hover,
+.ts-button:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.ts-button:active,
+.nav-ext:active {
+  transform: scale(0.97);
+}
+
+.ts-button-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-contact);
+}
+
+.ts-button-primary:hover,
+.ts-button-primary:focus-visible {
+  background: var(--accent-btn);
+  border-color: var(--accent-btn);
+  color: var(--paper-white);
+}
+
+.ts-button-light {
+  background: transparent;
+  border-color: rgba(251, 247, 241, 0.55);
+  color: var(--paper);
+}
+
+.ts-button-light:hover,
+.ts-button-light:focus-visible {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--obsidian);
+}
+
+.ts-button-on-red {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: var(--obsidian);
+  box-shadow: none;
+}
+
+.ts-button-on-red:hover,
+.ts-button-on-red:focus-visible {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--obsidian);
+}
+
+@media (min-width: 821px) {
+  .nav-ext:hover,
+  .nav-ext:focus-visible {
+    background: var(--accent-btn);
+    color: var(--paper);
+  }
+
+  .glass-nav.is-dark .nav-ext:hover,
+  .glass-nav.is-dark .nav-ext:focus-visible {
+    background: var(--accent-bright);
+    color: var(--obsidian);
+  }
+}
+
+/* ---------- 6. Enlaces con trazo de pincelada orgánica coherente ---------- */
+button.inline-link {
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+.inline-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.inline-link::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -2px;
+  height: 3px;
+  border-radius: 55% 45% 60% 40% / 70% 60% 50% 40%;
+  background-color: var(--accent-btn);
+  background-image: var(--brush-noise-svg);
+  background-size: 120px;
+  background-blend-mode: multiply;
+  opacity: 0.35;
+  transform: scaleX(0.98) rotate(-1deg);
+  transition: opacity 0.18s var(--ease), transform 0.24s var(--ease);
+  pointer-events: none;
+}
+
+.inline-link:hover::after,
+.inline-link:focus-visible::after {
+  opacity: 0.95;
+  transform: scaleX(1.02) rotate(-1.5deg);
+}
+
+/* ---------- 7. Hojas planas, bordes de tinta y cero glassmorphism innecesario ---------- */
+.index-toolbar,
+.specimen-stage,
+.detail-photo,
+.contact-details,
+.form-panel,
+.compare-view,
+.custom-links-col,
+.process-ledger li,
+.q-row,
+.peek-card,
+.map-box,
+.modal-dialog {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--r-card);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-contact);
+}
+
+.index-toolbar {
+  background: var(--paper);
+}
+
+.specimen-stage {
+  background: var(--paper);
+}
+
+.ledger-btn {
+  border-radius: var(--r-media);
+  background: var(--paper-white);
+  border: 1px solid var(--rule);
+  box-shadow: none;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.ledger-btn:hover {
+  background: var(--paper);
+  border-color: var(--rule-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-contact);
+}
+
+/* Sin halo SaaS: borde kraft firme + superficie suave */
+.ledger-row.is-active .ledger-btn {
+  background: var(--accent-soft);
+  border-color: var(--accent-btn);
+  box-shadow: none;
+}
+
+/* Tarjetas oscuras mate (sin cristal traslúcido) */
+.glass-stat-card,
+.mfg-story,
+.mfg-motto-band,
+.facility-spread {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--obsidian-soft);
+  border: 1px solid var(--rule-dark);
+  border-radius: var(--r-card);
+  box-shadow: none;
+}
+
+.glass-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(227, 168, 87, 0.34);
+}
+
+.film-frame {
+  border-radius: var(--r-card);
+  border: 1px solid var(--rule-dark);
+  box-shadow: var(--shadow-dark);
+}
+
+.facility-spread {
+  padding: 10px;
+}
+
+.facility-spread img,
+.stage-photo,
+.compare-img,
+.detail-photo img,
+.gallery-main {
+  border-radius: var(--r-media);
+}
+
+.compare-view {
+  background: var(--paper-white);
+  border-bottom: 1px solid var(--rule);
+}
+
+.compare-view:hover,
+.peek-card:hover,
+.q-row:hover,
+.custom-link-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(143, 98, 56, 0.38);
+  box-shadow: var(--shadow-soft);
+}
+
+.custom-links-col {
+  background: var(--paper-kraft);
+}
+
+.custom-link-btn {
+  border-radius: var(--r-media);
+  background: var(--paper-white);
+  border: 1px solid var(--rule);
+  box-shadow: none;
+}
+
+.custom-link-btn img,
+.row-thumb,
+.stage-thumb-btn,
+.thumb-btn,
+.process-ledger li::before {
+  border-radius: var(--r-sm);
+}
+
+.process-ledger li {
+  background: var(--paper-white);
+}
+
+.q-row {
+  background: var(--paper-white);
+  border-left: 1px solid var(--rule);
+}
+
+.q-row:hover {
+  border-left-color: rgba(143, 98, 56, 0.38);
+}
+
+.contact-details {
+  background: var(--paper);
+}
+
+/* Evita caja doble cuando .detail-photo vive dentro de .contact-details */
+.contact-details .detail-photo {
+  margin-bottom: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.contact-details .detail-photo img {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-media);
+}
+
+.contact-details .detail-photo figcaption {
+  padding: 8px 2px 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.form-panel {
+  background: var(--paper-white);
+  border-top: 1px solid var(--rule);
+  box-shadow: var(--shadow-soft);
+}
+
+.map-box {
+  background: var(--paper-white);
+  box-shadow: none;
+}
+
+.selection-bar,
+.rgpd-note,
+.demo-note,
+.dropzone {
+  border-radius: var(--r-media);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  border-radius: var(--r-media);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.search-field input:focus {
+  border-color: var(--accent-btn);
+  background: var(--paper-white);
+  box-shadow: none;
+}
+
+.search-field input {
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-white);
+  box-shadow: none;
+}
+
+.family-tabs,
+.diagram-tabs {
+  background: rgba(33, 25, 20, 0.055);
+  border: 1px solid var(--rule);
+}
+
+.family-tab[aria-selected="true"],
+.diagram-tab[aria-selected="true"] {
+  box-shadow: var(--shadow-contact);
+}
+
+.example-chip-btn {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Tooltips y paneles oscuros sin cristal traslúcido excesivo */
+.zone-tooltip {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--obsidian);
+  border: 1px solid var(--rule-dark);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-dark);
+}
+
+.zone-tooltip img {
+  border-radius: var(--r-sm);
+}
+
+.swatch {
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-dark);
+}
+
+.swatch-k {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--obsidian-soft);
+}
+
+.footer-logo {
+  border-radius: var(--r-media);
+  box-shadow: none;
+}
+
+/* Drawers y modales limpios sobre papel crema/blanco */
+.product-drawer,
+.mobile-drawer {
+  border-radius: var(--r-card) 0 0 var(--r-card);
+}
+
+.modal-dialog {
+  border-radius: var(--r-card);
+}
+
+.icon-close-btn {
+  border-radius: var(--r-media);
+}
+
+/* Calma visual: desactiva animaciones continuas decorativas heredadas */
+.plate-ambient .plate-media img,
+.opening-spread .plate-lead .plate-media img,
+.ink-swatches .swatch {
+  animation: none;
+}
+
+/* ---------- 8. Móvil unificado en papel mate (sin efecto cristal iOS) ---------- */
+@media (max-width: 820px) {
+  .glass-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--paper);
+    background-image: var(--paper-grain-svg);
+    background-size: 220px 220px;
+    background-blend-mode: multiply;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-pill);
+    padding: 5px 6px 5px 10px;
+    box-shadow: var(--shadow-contact);
+  }
+
+  .glass-nav.is-dark {
+    background-color: var(--obsidian);
+    background-image: var(--paper-grain-dark-svg);
+    background-blend-mode: screen;
+    border-color: var(--rule-dark);
+  }
+
+  .nav-logo-badge {
+    border-radius: var(--r-pill);
+    box-shadow: none;
+  }
+
+  .glass-nav-call {
+    border-radius: var(--r-pill);
+  }
+
+  .mobile-bottom-bar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--paper);
+    background-image: var(--paper-grain-svg);
+    background-size: 220px 220px;
+    background-blend-mode: multiply;
+    border-top: 1px solid var(--rule-strong);
+    box-shadow: 0 -2px 10px rgba(33, 25, 20, 0.06);
+  }
+
+  .mobile-zone-pills {
+    border-radius: var(--r-pill);
+    border: 1px solid var(--rule);
+  }
+
+  .mobile-zone-pill {
+    border-radius: var(--r-pill);
+  }
+
+  .mobile-zone-card {
+    background-color: var(--obsidian);
+    background-image: var(--paper-grain-dark-svg);
+    background-size: 220px 220px;
+    background-blend-mode: screen;
+    border: 1px solid var(--rule-dark);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-dark);
+  }
+
+  .mobile-zone-card img {
+    border-radius: var(--r-sm);
+  }
+
+  .specimen-stage {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .product-drawer,
+  .mobile-drawer {
+    border-radius: 0;
+  }
+
+  .catalog-peek::before,
+  .catalogue-index-section::before,
+  .detail-section::before,
+  .manufacturing-section::before,
+  .difference-section::before,
+  .artes-section::before,
+  .quality-section::before,
+  .contact-section::before,
+  .site-footer::before {
+    top: -9px;
+    height: 10px;
+  }
+}
+
+/* ---------- 9. Páginas legales alineadas con el mismo papel ---------- */
+.legal-article {
+  border-radius: var(--r-card);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-contact);
+}
+
+/* ==========================================================================
+   MOBILE & SMALL-SCREEN CONSENSUS LAYER (Fases 1–3)
+   Desktop (>=821px) preservado; fixes puntuales para tablet 821–1023px.
+   Contrato compartido: #nav-search-btn/.glass-nav-search, .glass-nav.is-hidden,
+   .hero-mobile-cta, .mobile-drawer-families, [data-open-status],
+   .catalog-expand-btn, .catalog-showing-note, [data-cust-tab]/[data-cust-panel],
+   details[data-mobile-collapse], #contacto-extras, .carousel-counter.
+   ========================================================================== */
+
+/* Elementos exclusivamente móviles ocultos en desktop por defecto */
+.glass-nav-search,
+.hero-mobile-cta,
+.peek-subtitle,
+.catalog-expand-wrap,
+.catalog-expand-btn,
+.catalog-showing-note,
+.cust-tabs,
+.carousel-counter,
+.contact-quick-actions {
+  display: none;
+}
+
+/* Mantiene el ritmo vertical entre párrafos dentro de <details> en #nosotros */
+.mfg-prose-rest {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Progressive disclosure <details open data-mobile-collapse> en desktop:
+   se muestra como bloque normal sin marcador ni interacción de acordeón */
+@media (min-width: 821px) {
+  details[data-mobile-collapse] > summary {
+    list-style: none;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  details[data-mobile-collapse] > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Oculta labels solo-móvil de los acordeones en desktop (deja summary > h3 del footer) */
+  details.mobile-collapse > summary.mobile-collapse-summary {
+    display: none;
+  }
+
+  /* En desktop, ambos paneles de #personalizacion siempre visibles */
+  .comparison-pair [data-cust-panel][hidden] {
+    display: flex !important;
+  }
+
+  /* En desktop, las 17 filas del catálogo siempre visibles */
+  .ledger-row.is-collapsed-mobile {
+    display: block;
+  }
+}
+
+/* Tablet 821–1023px: corrige compresión de navbar y targets táctiles */
+@media (min-width: 821px) and (max-width: 1023px) {
+  .glass-nav {
+    padding-inline: clamp(0.85rem, 2.2vw, 1.5rem);
+    gap: 6px;
+  }
+
+  .nav-track,
+  .glass-nav.is-dark .nav-track {
+    gap: 2px;
+  }
+
+  .nav-track a,
+  .glass-nav.is-dark .nav-track a {
+    padding: 0 8px;
+    font-size: 0.84rem;
+    min-height: 44px;
+  }
+
+  .nav-ext {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 0.84rem;
+  }
+
+  .glass-nav-call {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Base para acordeones progresivos */
+details[data-mobile-collapse] > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[data-mobile-collapse] > summary {
+  list-style: none;
+}
+
+/* Drawer y modal: altura dinámica dvh y safe-area inferior */
+.product-drawer,
+.mobile-drawer {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.modal-dialog {
+  max-height: 88vh;
+  max-height: 88dvh;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --space: 1.125rem;
+  }
+
+  html {
+    /* Solo barra superior compacta (48px + margen 8px + safe-area) */
+    scroll-padding-top: calc(56px + env(safe-area-inset-top, 0px));
+  }
+
+  /* --- 1. Ritmo vertical y tipografía móvil --- */
+  .section {
+    padding-block: clamp(2rem, 6vw, 2.75rem);
+  }
+
+  .section-intro {
+    margin-bottom: 1.1rem;
+  }
+
+  .section-intro h2,
+  .mfg-story h2,
+  .artes-copy h2,
+  .detail-panel h2,
+  .contact-details h2 {
+    font-size: clamp(1.375rem, 5.6vw, 1.85rem);
+    line-height: 1.1;
+  }
+
+  /* Evita auto-zoom en iOS Safari en TODOS los inputs, selects y textareas */
+  .search-field input,
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  /* Botones pill con padding vertical real (evita recorte en 2 líneas) */
+  .ts-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    line-height: 1.2;
+  }
+
+  /* --- 2. Top bar fija compacta (#glass-nav) + auto-hide + lupa --- */
+  .glass-nav {
+    top: 0;
+    left: 0;
+    right: 0;
+    max-width: none;
+    width: 100%;
+    min-height: calc(48px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 8px 0 12px;
+    gap: 4px;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule-strong);
+    box-shadow: 0 2px 10px rgba(33, 25, 20, 0.06);
+    transform: translateY(0);
+    transition: transform 0.26s var(--ease), background-color 0.28s var(--ease), border-color 0.28s var(--ease);
+  }
+
+  .glass-nav.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .glass-nav.is-dark {
+    border-bottom-color: var(--rule-dark);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  .nav-logo-badge {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 6px;
+    margin-left: -6px;
+    border-radius: var(--r-sm);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .nav-logo-badge img {
+    height: 24px;
+    width: auto;
+    mix-blend-mode: multiply;
+  }
+
+  .glass-nav.is-dark .nav-logo-badge {
+    background: var(--paper);
+    height: 36px;
+    padding: 0 8px;
+    margin-left: 0;
+    position: relative;
+  }
+
+  .glass-nav.is-dark .nav-logo-badge::after {
+    content: "";
+    position: absolute;
+    inset: -4px -2px;
+  }
+
+  .glass-nav.is-dark .nav-logo-badge img {
+    mix-blend-mode: normal;
+  }
+
+  .glass-nav-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .glass-nav-search svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.9;
+  }
+
+  .glass-nav-search:hover,
+  .glass-nav-search:focus-visible {
+    background: rgba(143, 98, 56, 0.12);
+    color: var(--accent);
+  }
+
+  .glass-nav.is-dark .glass-nav-search {
+    color: var(--paper);
+  }
+
+  .glass-nav.is-dark .glass-nav-search:hover,
+  .glass-nav.is-dark .glass-nav-search:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--accent-bright);
+  }
+
+  .glass-nav-call {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .glass-nav-call svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.9;
+  }
+
+  .glass-nav-call:hover,
+  .glass-nav-call:focus-visible {
+    background: rgba(143, 98, 56, 0.12);
+    color: var(--accent);
+  }
+
+  .glass-nav.is-dark .glass-nav-call {
+    color: var(--paper);
+  }
+
+  .glass-nav.is-dark .glass-nav-call:hover,
+  .glass-nav.is-dark .glass-nav-call:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--accent-bright);
+  }
+
+  /* Reactiva #scroll-progress (2px) en móvil */
+  .glass-nav .scroll-progress {
+    display: block;
+    top: auto;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    max-width: 100%;
+    border-radius: 0;
+    background-size: 100vw 100%;
+    opacity: 0.9;
+  }
+
+  .glass-nav.is-at-top .scroll-progress {
+    opacity: 0;
+  }
+
+  /* --- 3. Bottom Tab Bar compacta (56px + safe-area) --- */
+  .mobile-bottom-bar {
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    gap: 2px;
+  }
+
+  .mobile-bottom-bar a,
+  .mobile-bottom-bar button {
+    min-height: 48px;
+    padding: 4px 3px;
+    gap: 2px;
+  }
+
+  .mobile-bottom-bar button.is-current {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .mobile-bottom-bar a span,
+  .mobile-bottom-bar button span {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+
+  .mobile-bottom-bar svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .site-footer {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* --- 4. Mobile Drawer con safe-area, chips de familia y estado en vivo --- */
+  .mobile-drawer-head {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+  }
+
+  .mobile-drawer-body {
+    padding: 14px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+  }
+
+  .mobile-drawer-ctas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mobile-drawer-ctas .ts-button {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+
+  .mobile-drawer-families {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mobile-drawer-families button,
+  .mobile-drawer-families a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--r-media);
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.18;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+  }
+
+  .mobile-drawer-families button:hover,
+  .mobile-drawer-families button:focus-visible,
+  .mobile-drawer-families a:hover,
+  .mobile-drawer-families a:focus-visible {
+    border-color: var(--accent-btn);
+    background: var(--accent-soft);
+  }
+
+  .mobile-drawer-nav a {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 1rem;
+  }
+
+  .mobile-drawer [data-open-status],
+  #drawer-open-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin: 2px 0 10px;
+  }
+
+  .mobile-drawer [data-open-status].is-open,
+  #drawer-open-status.is-open {
+    color: var(--stock);
+    font-weight: 500;
+  }
+
+  .mobile-action-btn {
+    min-height: 52px;
+    padding: 8px 6px;
+  }
+
+  /* --- 5. Hero móvil compacto above-the-fold (#inicio) --- */
+  .hero-scroll-runway {
+    padding-bottom: 14px;
+  }
+
+  .hero-sticky {
+    padding-top: calc(58px + env(safe-area-inset-top, 0px));
+  }
+
+  .hero-head-stack {
+    margin: 0 auto 8px;
+    width: min(100% - (var(--space) * 2), 600px);
+    pointer-events: auto;
+  }
+
+  .hero-head-stack h1 {
+    font-size: clamp(1.625rem, 6.8vw, 2.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-hint-pill {
+    display: none !important;
+  }
+
+  .hero-mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-decoration: none;
+    box-shadow: var(--shadow-contact);
+    transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.14s var(--ease);
+  }
+
+  .hero-mobile-cta:hover,
+  .hero-mobile-cta:focus-visible {
+    background: var(--accent-btn);
+    border-color: var(--accent-btn);
+    color: var(--paper-white);
+  }
+
+  .hero-mobile-cta:active {
+    transform: scale(0.97);
+  }
+
+  /* Viewport panorámico recortado sin margen negativo sobre el titular:
+     align-items: flex-end recorta solo el cielo vacío y mantiene visibles los 4 hotspots */
+  .artwork-viewport {
+    margin-top: 6px;
+    height: clamp(190px, 32svh, 252px);
+    display: flex;
+    align-items: flex-end;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .artwork-wrap {
+    width: clamp(560px, 165vw, 720px);
+    flex-shrink: 0;
+    aspect-ratio: 2720 / 1536;
+  }
+
+  .artwork-wrap img.hero-art {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 42%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 42%, #000 100%);
+  }
+
+  .mobile-factory-panel {
+    margin: 10px var(--space) 4px;
+    gap: 8px;
+  }
+
+  .mobile-zone-pill {
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 0.78rem;
+  }
+
+  .mobile-zone-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .mobile-zone-card img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .mz-metric {
+    font-size: 0.75rem;
+  }
+
+  .mobile-zone-copy p {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+
+  .mobile-zone-copy .tip-link {
+    font-size: 0.8rem;
+    min-height: 36px;
+    align-items: center;
+  }
+
+  /* --- 6. Statement absorbido + #catalogo-peek en grid 2x2 --- */
+  .statement-section {
+    display: none;
+  }
+
+  .catalog-peek {
+    padding-block: 1.75rem 2rem;
+  }
+
+  .peek-head {
+    margin-bottom: 1rem;
+    gap: 6px 16px;
+  }
+
+  .peek-head h2 {
+    font-size: clamp(1.375rem, 5.4vw, 1.75rem);
+  }
+
+  .peek-subtitle {
+    display: block;
+    width: 100%;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .peek-controls {
+    display: none !important;
+  }
+
+  .peek-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-block: 0;
+    mask: none;
+    animation: none;
+  }
+
+  .peek-slide {
+    flex: none;
+    max-width: none;
+    width: auto;
+  }
+
+  .peek-grid .peek-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .peek-card-body {
+    padding: 10px;
+  }
+
+  .peek-card-body p {
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+  }
+
+  .peek-card-body h3 {
+    font-size: clamp(0.9rem, 3.8vw, 1.02rem);
+    line-height: 1.18;
+  }
+
+  /* --- 7. #catalogo: sin sticky, targets >=44px, colapso progresivo a 8 --- */
+  .specimen-stage {
+    position: static;
+    top: auto;
+    z-index: auto;
+  }
+
+  .specimen-stage .stage-meta {
+    font-size: 0.75rem;
+  }
+
+  .specimen-stage .stage-actions .ts-button {
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+
+  .family-tab,
+  .diagram-tab,
+  .text-toggle {
+    min-height: 44px;
+  }
+
+  .search-field input {
+    padding-right: 46px;
+  }
+
+  .search-clear {
+    width: 44px;
+    height: 44px;
+    right: 2px;
+  }
+
+  .ledger-row.is-collapsed-mobile {
+    display: none;
+  }
+
+  .catalog-expand-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .catalog-showing-note {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin: 0;
+    text-align: center;
+  }
+
+  .catalog-expand-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0;
+    padding: 10px 18px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-white);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+  }
+
+  .catalog-expand-btn:hover,
+  .catalog-expand-btn:focus-visible {
+    background: var(--accent-soft);
+    border-color: var(--accent-btn);
+  }
+
+  /* --- 8. #personalizacion: tabs segmentados + limpieza 01/02/03 --- */
+  .cust-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--r-pill);
+    background: rgba(33, 25, 20, 0.065);
+    border: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+
+  .cust-tab {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  .cust-tab[aria-selected="true"] {
+    background: var(--paper-white);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: var(--shadow-contact);
+  }
+
+  .comparison-pair:has([data-cust-panel]) {
+    display: block;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+    mask: none;
+    animation: none;
+  }
+
+  .comparison-pair:has([data-cust-panel]) .compare-view {
+    max-width: none;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .comparison-pair:has([data-cust-panel]) .compare-view:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Alterna panel activo cuando JS añade .is-active (fallback: ambos visibles sin JS) */
+  .comparison-pair:has([data-cust-panel].is-active) [data-cust-panel]:not(.is-active) {
+    display: none;
+  }
+
+  .custom-links-col .custom-links {
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+
+  .process-ledger li {
+    padding: 14px 16px;
+    border-left: 2px solid var(--accent-btn);
+  }
+
+  .process-ledger li::before {
+    position: static;
+    width: auto;
+    height: auto;
+    display: inline-flex;
+    justify-content: flex-start;
+    padding: 0;
+    margin-bottom: 2px;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.75rem;
+  }
+
+  /* --- 9. #medidas: sin foto redundante + chips en fila snap --- */
+  .detail-photo {
+    display: none;
+  }
+
+  .readout-examples {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    gap: 8px;
+    margin-inline: -1.1rem;
+    padding: 2px 1.1rem 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .readout-examples::-webkit-scrollbar {
+    display: none;
+  }
+
+  .readout-examples li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .example-chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    white-space: nowrap;
+  }
+
+  /* --- 10. #nosotros: vídeo 9/16 sin recorte + métricas con bleed --- */
+  .night-metrics {
+    margin-inline: calc(var(--space) * -1);
+    padding-inline: var(--space);
+    scroll-padding-inline: var(--space);
+    margin-bottom: 0.75rem;
+  }
+
+  .film-frame {
+    max-width: 210px;
+    margin-inline: auto;
+    background: #000000;
+  }
+
+  .film-frame video {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 320px;
+    aspect-ratio: 9 / 16;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .mfg-story {
+    padding: 18px 16px;
+  }
+
+  .mfg-prose-rest {
+    gap: 11px;
+  }
+
+  .mfg-motto-band {
+    margin-block: 1.25rem;
+    padding: 18px 16px;
+    font-size: clamp(1.1rem, 4.8vw, 1.45rem);
+  }
+
+  .facility-spread img {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* --- 11. #artes-graficas: tira horizontal CMYK compacta --- */
+  .artes-grid {
+    gap: 14px;
+  }
+
+  .ink-swatches {
+    gap: 6px;
+  }
+
+  .swatch {
+    aspect-ratio: auto;
+    height: 34px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: var(--r-sm);
+    transform: none !important;
+  }
+
+  .swatch-code {
+    font-size: 1rem;
+  }
+
+  .swatch-name {
+    font-size: 0.72rem;
+  }
+
+  /* --- 12. #calidad: limpieza badges 01/02/03 y sangrado --- */
+  .quality-ledger {
+    margin-inline: calc(var(--space) * -1);
+    padding-inline: var(--space);
+    scroll-padding-inline: var(--space);
+  }
+
+  .quality-ledger .q-row {
+    padding: 14px 16px;
+  }
+
+  .q-row::before {
+    display: none;
+  }
+
+  .quality-signature {
+    margin-top: 1rem;
+    padding: 16px;
+  }
+
+  /* --- 13. Contador minimalista tabular-nums para carruseles --- */
+  .carousel-counter {
+    display: block;
+    margin: 4px 0 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+    text-align: right;
+  }
+
+  .section-ink .carousel-counter,
+  .manufacturing-section .carousel-counter,
+  .diagram-blueprint .carousel-counter {
+    color: rgba(244, 237, 228, 0.78);
+  }
+
+  /* --- 14. Acordeones progresivos <details data-mobile-collapse> --- */
+  details[data-mobile-collapse] > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 0;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-top: 1px solid var(--rule);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  details[data-mobile-collapse] > summary::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-right: 1.8px solid currentColor;
+    border-bottom: 1.8px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.22s var(--ease);
+    flex-shrink: 0;
+    margin-right: 4px;
+    opacity: 0.72;
+  }
+
+  details[data-mobile-collapse][open] > summary::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  /* Superficies oscuras (#nosotros y footer) */
+  .section-ink details[data-mobile-collapse] > summary,
+  .site-footer details[data-mobile-collapse] > summary {
+    color: #F4EDE4;
+    border-top-color: var(--rule-dark);
+  }
+
+  .section-ink details[data-mobile-collapse] > summary::after,
+  .site-footer details[data-mobile-collapse] > summary::after {
+    border-color: var(--accent-bright);
+  }
+
+  /* #contacto-extras: pill/bar táctil dentro del formulario */
+  #contacto-extras {
+    margin-block: 2px;
+  }
+
+  #contacto-extras > summary {
+    padding: 10px 14px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-media);
+    background: var(--paper);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  #contacto-extras[open] > summary {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-color: var(--rule);
+  }
+
+  #contacto-extras > .form-extras-body {
+    padding-top: 12px;
+  }
+
+  /* Evita que .mobile-bottom-bar tape inputs o el botón enviar al hacer scroll/foco */
+  #contacto input,
+  #contacto select,
+  #contacto textarea,
+  #contacto button[type="submit"] {
+    scroll-margin-bottom: 72px;
+  }
+
+  /* --- 15. #contacto compacto y accesible --- */
+  .contact-details,
+  .form-panel {
+    padding: 16px;
+  }
+
+  .contact-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 12px 14px;
+  }
+
+  .contact-quick-actions a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 52px;
+    padding: 8px 6px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-media);
+    background: var(--paper-white);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .contact-quick-actions a svg {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+  }
+
+  .rgpd-note,
+  .demo-note {
+    font-size: 0.78rem;
+    padding: 10px 12px;
+  }
+
+  /* --- 16. Footer compacto con acordeones --- */
+  .site-footer .wrap {
+    padding-top: 2rem;
+  }
+
+  .footer-grid {
+    gap: 0;
+    padding-bottom: 1rem;
+  }
+
+  .footer-brand {
+    padding-bottom: 1rem;
+  }
+
+  .footer-col h3 {
+    margin-bottom: 0;
+  }
+
+  details.footer-col[data-mobile-collapse] ul {
+    padding-bottom: 12px;
+    gap: 2px;
+  }
+
+  .footer-bottom {
+    padding-top: 14px;
+    gap: 8px;
+  }
+
+  /* --- 17. Drawers & modales: padding compacto + safe-area inferior --- */
+  .drawer-header {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  }
+
+  .drawer-body {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .drawer-footer {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+
+  .drawer-selection {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .drawer-selection strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .size-chip {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .modal-header,
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Tablet vertical (600–820px): bottom bar centrada tipo píldora */
+@media (min-width: 600px) and (max-width: 820px) {
+  .mobile-bottom-bar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(calc(100% - 24px), 520px);
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-pill);
+    padding: 4px 8px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  body.no-scroll .mobile-bottom-bar {
+    transform: translate(-50%, 140%);
+  }
+}
+
+/* Móviles pequeños (<=480px) */
+@media (max-width: 480px) {
+  :root {
+    --space: 1rem;
+  }
+
+  .catalog-peek::before,
+  .catalogue-index-section::before,
+  .detail-section::before,
+  .manufacturing-section::before,
+  .difference-section::before,
+  .artes-section::before,
+  .quality-section::before,
+  .contact-section::before,
+  .site-footer::before {
+    top: -7px;
+    height: 8px;
+  }
+}
+
+/* Pantallas muy estrechas (<=360px / 320px) */
+@media (max-width: 360px) {
+  :root {
+    --space: 0.75rem;
+  }
+
+  .peek-grid {
+    gap: 8px;
+  }
+
+  .peek-card-body {
+    padding: 8px;
+  }
+
+  .peek-card-body h3 {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .mobile-bottom-bar a,
+  .mobile-bottom-bar button {
+    padding-inline: 2px;
+  }
+
+  .mobile-bottom-bar a span,
+  .mobile-bottom-bar button span {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Pantallas bajas (<=700px de alto, ej. 360×667) */
+@media (max-width: 820px) and (max-height: 700px) {
+  .artwork-viewport {
+    height: clamp(168px, 28svh, 200px);
+  }
+
+  .mobile-zone-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    padding: 8px 10px;
+  }
+
+  .mobile-zone-card img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .mobile-zone-copy p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-nav.is-hidden {
+    transition: none;
   }
 }
