@@ -574,11 +574,12 @@
       <a href="#calidad" data-nav-link="#calidad">Calidad</a>
     </div>
     <a href="#contacto" class="nav-ext" data-preset-tipo="presupuesto">Presupuesto</a>
-    <a href="tel:+34986473448" class="glass-nav-call" aria-label="Llamar al 986 473 448">
+    <a href="tel:+34986473448" class="glass-nav-call" aria-label="Llamar al 986 473 448" title="Llamar al 986 473 448">
       <!-- Lucide: phone -->
       <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
       </svg>
+      <span class="nav-call-label">986 473 448</span>
     </a>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </nav>
@@ -803,42 +804,57 @@
     </section>
 
     <!-- SECTION 3: Daylight 4-Family Catalogue Peek -->
-    <section id="catalogo-peek" class="catalog-peek" aria-labelledby="peek-title">
+    <section id="catalogo-peek" class="catalog-peek" aria-labelledby="peek-title" aria-roledescription="carousel" aria-label="Cuatro familias de productos">
       <div class="wrap">
         <div class="peek-head" data-reveal>
           <h2 id="peek-title" class="ts-title">Cuatro familias listas para tu negocio</h2>
           <a href="#catalogo" class="text-action text-action-accent">Abrir catálogo completo (17 líneas) →</a>
         </div>
 
-        <div class="peek-grid" data-reveal>
-          <button type="button" class="peek-card" data-jump-family="bolsas-de-papel">
-            <img src="assets/media/media-019.jpg" width="1400" height="933" alt="Bolsas de papel kraft y blanco" loading="lazy" decoding="async">
-            <div class="peek-card-body">
-              <p>8 líneas</p>
-              <h3>Bolsas de papel</h3>
-            </div>
-          </button>
-          <button type="button" class="peek-card" data-jump-family="cajas-de-carton">
-            <img src="assets/media/media-020.webp" width="1536" height="1024" alt="Cajas para pizza" loading="lazy" decoding="async">
-            <div class="peek-card-body">
-              <p>5 líneas</p>
-              <h3>Cajas de cartón</h3>
-            </div>
-          </button>
-          <button type="button" class="peek-card" data-jump-family="discos-y-bases">
-            <img src="assets/media/media-102.webp" width="1199" height="1312" alt="Discos de cartón para tartas" loading="lazy" decoding="async">
-            <div class="peek-card-body">
-              <p>2 líneas</p>
-              <h3>Discos y bases</h3>
-            </div>
-          </button>
-          <button type="button" class="peek-card" data-jump-family="resmas-y-bobinas">
-            <img src="assets/media/media-023.webp" width="1536" height="1024" alt="Bobinas de papel kraft y blanco" loading="lazy" decoding="async">
-            <div class="peek-card-body">
-              <p>2 líneas</p>
-              <h3>Resmas y bobinas</h3>
-            </div>
-          </button>
+        <div class="peek-grid" id="peek-track" tabindex="0" role="group" aria-label="Familias de productos. En móvil se desplazan horizontalmente" data-reveal>
+          <div class="peek-slide" role="group" aria-roledescription="slide" aria-label="1 de 4: Bolsas de papel" data-marker-name="Ir a Bolsas de papel">
+            <button type="button" class="peek-card" data-jump-family="bolsas-de-papel">
+              <img src="assets/media/media-019.jpg" width="1400" height="933" alt="Bolsas de papel kraft y blanco" loading="lazy" decoding="async">
+              <div class="peek-card-body">
+                <p>8 líneas</p>
+                <h3>Bolsas de papel</h3>
+              </div>
+            </button>
+          </div>
+          <div class="peek-slide" role="group" aria-roledescription="slide" aria-label="2 de 4: Cajas de cartón" data-marker-name="Ir a Cajas de cartón">
+            <button type="button" class="peek-card" data-jump-family="cajas-de-carton">
+              <img src="assets/media/media-020.webp" width="1536" height="1024" alt="Cajas para pizza" loading="lazy" decoding="async">
+              <div class="peek-card-body">
+                <p>5 líneas</p>
+                <h3>Cajas de cartón</h3>
+              </div>
+            </button>
+          </div>
+          <div class="peek-slide" role="group" aria-roledescription="slide" aria-label="3 de 4: Discos y bases" data-marker-name="Ir a Discos y bases">
+            <button type="button" class="peek-card" data-jump-family="discos-y-bases">
+              <img src="assets/media/media-102.webp" width="1199" height="1312" alt="Discos de cartón para tartas" loading="lazy" decoding="async">
+              <div class="peek-card-body">
+                <p>2 líneas</p>
+                <h3>Discos y bases</h3>
+              </div>
+            </button>
+          </div>
+          <div class="peek-slide" role="group" aria-roledescription="slide" aria-label="4 de 4: Resmas y bobinas" data-marker-name="Ir a Resmas y bobinas">
+            <button type="button" class="peek-card" data-jump-family="resmas-y-bobinas">
+              <img src="assets/media/media-023.webp" width="1536" height="1024" alt="Bobinas de papel kraft y blanco" loading="lazy" decoding="async">
+              <div class="peek-card-body">
+                <p>2 líneas</p>
+                <h3>Resmas y bobinas</h3>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="peek-controls">
+          <button type="button" class="peek-nav-btn" data-peek-dir="prev" aria-label="Familia anterior">‹</button>
+          <nav class="peek-markers" id="peek-markers" aria-label="Ir a una familia"></nav>
+          <button type="button" class="peek-nav-btn" data-peek-dir="next" aria-label="Familia siguiente">›</button>
+          <p class="sr-only" role="status" aria-live="polite" id="peek-status"></p>
         </div>
       </div>
     </section>

@@ -166,13 +166,16 @@
       }
     }
 
-    // 3. Adaptive Frosted Glass Nav (light/dark depending on section beneath)
-    if (glassNav && darkBands.length) {
-      const isOverDark = darkBands.some((band) => {
-        const r = band.getBoundingClientRect();
-        return r.top < 64 && r.bottom > 56;
-      });
-      glassNav.classList.toggle('is-dark', isOverDark);
+    // 3. Adaptive Navbar (transparent over hero sky, paper when scrolled, dark over espresso bands)
+    if (glassNav) {
+      glassNav.classList.toggle('is-at-top', window.scrollY < 40);
+      if (darkBands.length) {
+        const isOverDark = darkBands.some((band) => {
+          const r = band.getBoundingClientRect();
+          return r.top < 64 && r.bottom > 56;
+        });
+        glassNav.classList.toggle('is-dark', isOverDark);
+      }
     }
 
     // 4. Illuminated Progressive Editorial Statement
@@ -1422,7 +1425,114 @@
     obs.observe(video);
   }
 
+  // Peek families carousel (mobile snap row; harmless on desktop where it is a grid)
+  function initPeekCarousel() {
+    const track = $('#peek-track');
+    const markersNav = $('#peek-markers');
+    const statusEl = $('#peek-status');
+    if (!track || !markersNav) return;
+
+    const slides = $$('.peek-slide', track);
+    if (slides.length < 2) return;
+    const total = slides.length;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let settledIndex = 0;
+    let pendingIndex = null;
+    let rafId = null;
+    let settleTimer = null;
+
+    const markerBtns = slides.map((slide, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.markerName = slide.dataset.markerName || `Ir a la familia ${i + 1}`;
+      btn.setAttribute('aria-label', btn.dataset.markerName);
+      if (i === 0) btn.setAttribute('aria-current', 'true');
+      btn.addEventListener('click', () => goToIndex(i));
+      markersNav.append(btn);
+      return btn;
+    });
+
+    function slideLeft(index) {
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      const slideRect = slides[index].getBoundingClientRect();
+      const trackRect = track.getBoundingClientRect();
+      return track.scrollLeft + (slideRect.left - trackRect.left) - pad;
+    }
+
+    function nearestIndex() {
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      const target = track.scrollLeft + pad + 4;
+      let best = 0;
+      let bestDist = Infinity;
+      slides.forEach((slide, i) => {
+        const dist = Math.abs(slideLeft(i) + pad - target);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      return best;
+    }
+
+    function syncMarkers(index) {
+      markerBtns.forEach((btn, i) => {
+        if (i === index) btn.setAttribute('aria-current', 'true');
+        else btn.removeAttribute('aria-current');
+      });
+    }
+
+    function settle() {
+      pendingIndex = null;
+      const index = nearestIndex();
+      syncMarkers(index);
+      if (index !== settledIndex) {
+        settledIndex = index;
+        if (statusEl) {
+          const name = slides[index].querySelector('h3')?.textContent?.trim() || '';
+          statusEl.textContent = `Familia ${index + 1} de ${total}${name ? `: ${name}` : ''}`;
+        }
+      }
+    }
+
+    function scheduleSettle() {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 140);
+    }
+
+    function goToIndex(index) {
+      const wrapped = ((index % total) + total) % total;
+      pendingIndex = wrapped;
+      syncMarkers(wrapped);
+      track.scrollTo({ left: slideLeft(wrapped), behavior: reduceMotion ? 'auto' : 'smooth' });
+      scheduleSettle();
+    }
+
+    $$('[data-peek-dir]', track.closest('.catalog-peek') || document).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const base = pendingIndex ?? nearestIndex();
+        goToIndex(base + (btn.dataset.peekDir === 'next' ? 1 : -1));
+      });
+    });
+
+    // Live marker feedback while scrolling (rAF-throttled geometric fallback,
+    // with native snap events taking over where supported)
+    function onScroll() {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (pendingIndex === null) syncMarkers(nearestIndex());
+      });
+      scheduleSettle();
+    }
+    track.addEventListener('scroll', onScroll, { passive: true });
+    if ('onscrollend' in track) track.addEventListener('scrollend', settle);
+    track.addEventListener('scrollsnapchange', (event) => {
+      const idx = slides.indexOf(event.snapTargetInline);
+      if (idx >= 0) { pendingIndex = null; syncMarkers(idx); }
+    });
+
+    syncMarkers(nearestIndex());
+  }
+
   // Boot
+  initPeekCarousel();
   renderFamilyTabs();
   renderCatalogue();
   renderDiagramGuide();
