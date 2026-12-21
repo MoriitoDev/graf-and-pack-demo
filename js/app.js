@@ -7,7 +7,6 @@
   'use strict';
 
   const catalog = window.GP_CATALOG || { families: [], products: [] };
-  const legalData = window.GP_LEGAL || {};
 
   const ALLOWED_EXTENSIONS = ['pdf', 'ai', 'eps', 'jpg', 'jpeg', 'png', 'webp'];
   const MAX_FILE_BYTES = 8 * 1024 * 1024;
@@ -821,7 +820,7 @@
   });
 
   // ==========================================================================
-  // Modals (Legal & Artes Gráficas)
+  // Modal (Artes Gráficas — Próximamente)
   // ==========================================================================
   const modalBackdrop = $('#modal-backdrop');
   const modalDialog = $('#modal-dialog');
@@ -831,35 +830,6 @@
   const modalFooterEl = $('#modal-footer');
   const modalCloseBtn = $('#modal-close');
   const modalDismissBtn = $('#modal-dismiss');
-
-  function openLegalModal(key) {
-    const entry = legalData[key];
-    if (!entry || !modalBackdrop) return;
-    state.lastFocusedElement = document.activeElement;
-    modalEyebrowEl.textContent = entry.updated || 'Información legal';
-    modalTitleEl.textContent = entry.title;
-    modalBodyEl.innerHTML = entry.html;
-    modalFooterEl.innerHTML = `<button type="button" class="ts-button" id="modal-dismiss-dyn">Cerrar</button>`;
-    $('#modal-dismiss-dyn')?.addEventListener('click', closeModal);
-
-    $$('[data-open-legal]', modalBodyEl).forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        openLegalModal(link.dataset.openLegal);
-      });
-    });
-    $$('[data-close-modal]', modalBodyEl).forEach((link) => {
-      link.addEventListener('click', () => closeModal());
-    });
-
-    modalBodyEl.scrollTop = 0;
-    modalBackdrop.hidden = false;
-    lockScroll(true);
-    requestAnimationFrame(() => {
-      modalBackdrop.classList.add('is-open');
-      modalDialog.focus();
-    });
-  }
 
   function openArtesModal() {
     if (!modalBackdrop) return;
@@ -1226,12 +1196,6 @@
     if (jumpFam) {
       e.preventDefault();
       jumpToFamily(jumpFam.dataset.jumpFamily, jumpFam.dataset.jumpSearch || '');
-      return;
-    }
-    const legalBtn = e.target.closest('[data-open-legal]');
-    if (legalBtn) {
-      e.preventDefault();
-      openLegalModal(legalBtn.dataset.openLegal);
       return;
     }
     if (e.target.closest('[data-open-artes]')) {
