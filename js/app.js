@@ -1216,6 +1216,53 @@
     if (e.target.closest('[data-close-mobile]')) setMobileNavOpen(false);
   });
 
+  // Autoplay Factory Video gently when scrolled into view (muted & respects reduced motion)
+  function initFactoryVideoAutoplay() {
+    const video = $('#factory-video');
+    if (!video) return;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(video);
+  }
+
+  // Subtle 3D Pointer Tilt on Opening Plates (desktop fine pointers only)
+  function initPlateTilt() {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReduced || !isFinePointer) return;
+
+    $$('[data-tilt-plate]').forEach((plate) => {
+      const media = $('.plate-media', plate);
+      if (!media) return;
+
+      plate.addEventListener('pointermove', (e) => {
+        const rect = media.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-y * 4.5).toFixed(2);
+        const ry = (x * 4.5).toFixed(2);
+        media.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+      });
+
+      plate.addEventListener('pointerleave', () => {
+        media.style.transform = '';
+      });
+    });
+  }
+
   // Boot
   renderFamilyTabs();
   renderCatalogue();
@@ -1225,4 +1272,6 @@
   updateOpenStatus();
   initScrollReveals();
   initActiveSectionSpy();
+  initFactoryVideoAutoplay();
+  initPlateTilt();
 })();
