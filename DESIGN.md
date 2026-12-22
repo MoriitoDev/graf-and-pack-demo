@@ -15,7 +15,7 @@ La página abre con una **ilustración transversal de la fábrica** en tonos cá
 ### Superficies y Papel (Fondos con grano SVG)
 | Token | Hex | Uso |
 | :--- | :--- | :--- |
-| `--paper` | `#FBF7F1` | Cielo inferior del hero, `#personalizacion`, `#calidad`, barras móviles y páginas legales. Grano `--paper-grain-svg`. |
+| `--paper` | `#FBF7F1` | Cielo inferior del hero, `#personalizacion`, `#calidad`, barra superior móvil y páginas legales. Grano `--paper-grain-svg`. |
 | `--paper-white` | `#FFFFFF` | `#catalogo`, tarjetas de comparación, pasos de proceso, compromisos y hoja del formulario. Grano `--paper-grain-svg`. |
 | `--paper-kraft` | `#F0E8DB` | `#catalogo-peek`, `#medidas` y banda de `#contacto`. Grano `--paper-grain-svg`. |
 | `--obsidian` | `#1B1613` | `#nosotros`, `#artes-graficas`, `.diagram-blueprint`, `.quality-signature` y barra en modo oscuro. Grano `--paper-grain-dark-svg`. |
@@ -67,10 +67,9 @@ Cargada vía Google Fonts:
 | :--- | :--- |
 | **`>= 1024px`** | Barra superior editorial completa con enlaces centrados, split de catálogo con `.specimen-stage` sticky, ambos paneles de `#personalizacion` visibles y todos los `<details data-mobile-collapse>` abiertos. |
 | **`821px–1023px`** | Ajuste específico de tablet para evitar compresión en `#glass-nav` (`.nav-track a`, `.nav-ext` y `.glass-nav-call` a `44px`). |
-| **`<= 820px`** | Modo móvil/pantalla pequeña: top bar compacta auto-ocultable, bottom tab bar fija, patrones de reducción de scroll, acordeones `<details>` colapsados vía JS, `--space: 1.125rem` y `scroll-padding-top: calc(56px + env(safe-area-inset-top, 0px))`. |
-| **`600px–820px`** | `.mobile-bottom-bar` centrada tipo píldora (`max-width: 520px`). |
-| **`<= 480px`** | `--space: 1rem`, costuras `paper-edge.svg` reducidas a `8px`. |
-| **`<= 360px` / `<= 359px`** | `--space: 0.75rem`, `#catalogo-peek` compacto (`gap: 8px`, `h3: 0.88rem`) y etiquetas de `.mobile-bottom-bar` a `11px` (`letter-spacing: -0.02em`) en `<= 359px`. |
+| **`<= 820px`** | Modo móvil/pantalla pequeña: navbar de una fila (logo + atajos + botón de menú) auto-ocultable, sin barra inferior; el menú abre el panel de navegación; patrones de reducción de scroll, acordeones `<details>` colapsados vía JS, `--space: 1.125rem` y `scroll-padding-top: calc(66px + env(safe-area-inset-top, 0px))`. |
+| **`<= 480px`** | `--space: 1rem`, costuras `paper-edge.svg` reducidas a `8px` y navbar más compacta. |
+| **`<= 360px`** | `--space: 0.75rem` y `#catalogo-peek` compacto (`gap: 8px`, `h3: 0.88rem`). |
 | **`<= 820px` y `max-height: 700px`** | Hero ultra-compacto (panorama `clamp(168px, 28svh, 200px)`, miniatura `56×56px` y `<p>` oculto en `.mobile-zone-card`) para que la tarjeta sea legible en `360×667px`. |
 
 ---
@@ -78,17 +77,15 @@ Cargada vía Google Fonts:
 ## 5. Arquitectura de Navegación
 
 1. **Escritorio (`> 820px`) — `#glass-nav`:** barra editorial en papel mate que cambia a modo oscuro (`is-dark`) al cruzar `#nosotros`, `#artes-graficas` y el footer, con `#scroll-progress` inferior de 4 tonos.
-2. **Móvil (`<= 820px`) — Top bar compacta (`#glass-nav`):**
-   - Fija en `top: 0`, altura **`48px + env(safe-area-inset-top)`**, papel mate opaco con grano SVG (`is-dark` en bandas oscuras).
-   - 3 controles (`>= 44×44px`): logo (`#inicio`), **lupa `#nav-search-btn`** (`.glass-nav-search`, hace scroll a `#catalogo` y enfoca `#catalog-search` con `{ preventScroll: true }`) y llamada (`tel:+34986473448`).
-   - `#scroll-progress` de **`2px`** reactivado en el borde inferior.
-   - **Auto-hide (`.is-hidden`)** al bajar (`scrollY > 120`, `delta > +8px`) y reaparición al subir (`delta < -6px`) o cerca del tope (`scrollY < 40`), unificado en un único `rAF` junto al *active section spy* (clamp `scrollY >= 0`, guardia `:focus-within`/`no-scroll`, respeto a `prefers-reduced-motion`).
-3. **Móvil (`<= 820px`) — `.mobile-bottom-bar`:**
-   - **`56px + env(safe-area-inset-bottom)`**, 4 acciones (`>= 48px` de alto): `Inicio` (`#inicio`), `Catálogo` (`#catalogo`), `Presupuesto` (`#contacto` con **`data-preset-tipo="presupuesto"`**) y `Menú` (`#bottom-menu-btn`).
-   - En `#nosotros`, `#personalizacion`, `#artes-graficas` y `#calidad`, el spy marca `#bottom-menu-btn.is-current`.
-4. **Cajón lateral deslizable (`.mobile-drawer`):**
-   - Incluye `safe-area-inset-top`, **focus trap (`Tab`/`Shift+Tab`)** e **`inert`** sobre el fondo al abrirse.
-   - Contiene 2 CTAs principales, **4 chips `.mobile-drawer-families`** (`data-jump-family` + `data-close-mobile` para saltar directo a cualquier familia), lista de enlaces alineada al orden real de la página y estado en vivo **`#drawer-open-status`** (`data-open-status`) sincronizado con `#open-status`.
+2. **Móvil (`<= 820px`) — Navbar editorial (`#glass-nav`): la barra de escritorio en móvil:**
+   - Fija en `top: 0`, **una sola fila** de **`56px + env(safe-area-inset-top)`** con los mismos elementos que en escritorio y el mismo papel crema con grano SVG, cierre inferior de **papel rasgado** (`paper-edge.svg`, `10px` y `8px` en `<=480px`; `is-dark` en espresso en bandas oscuras). Sin cristal ni borde duro, con `safe-area` lateral.
+   - En la misma fila: logo (`#inicio`, imagen de `30px` — `24px` en `<=480px`; tamaño estable claro/oscuro), píldora **`Presupuesto`** (`.nav-ext`, atajo a `#contacto` con `data-preset-tipo="presupuesto"`), teléfono (`tel:+34986473448`, atajo de llamada `44px` — el número solo se muestra desde `1280px`, igual que en escritorio) y **botón único de menú** (`.glass-nav-menu`, `44px`, `aria-expanded`/`aria-controls`) arriba a la derecha. `.nav-track` se oculta en móvil; todos los controles `>= 44px` con foco visible.
+   - `#scroll-progress` de **`2px`** en el borde superior (oculto en `is-at-top`, como en escritorio).
+   - **Auto-hide (`.is-hidden`)** al bajar (`scrollY > 120`, `delta > +8px`) y reaparición al subir (`delta < -6px`) o cerca del tope (`scrollY < 40`), unificado en un único `rAF` junto al *active section spy* (clamp `scrollY >= 0`, guardia `:focus-within`/`no-scroll`, respeto a `prefers-reduced-motion`). El modo `is-dark` se decide con la altura real de la barra (`offsetHeight`).
+3. **Panel de navegación móvil (`.mobile-drawer`, lo abre el botón de menú):**
+   - Panel lateral derecho en papel mate (grano SVG), `100dvh`, con `safe-area-inset-top`/`bottom`, **focus trap (`Tab`/`Shift+Tab`)** e **`inert`** sobre el fondo al abrirse; se cierra con la ✕, el backdrop, `Escape`, al tocar un enlace o al pasar a escritorio (`>820px`), devolviendo el foco al botón de menú.
+   - Arriba, dos atajos: **Llamar** (`tel:+34986473448`, píldora de tinta) y **Contacto** (`#contacto` con `data-preset-tipo="presupuesto"`). Debajo, la lista de las 8 secciones de la página (`data-nav-link`) estilizada como la barra de escritorio: texto en `ink-soft` con el **trazo de pincelada** kraft bajo el texto —parcial al pasar/foco y completo en la sección actual (tinta + negrita), espejo de `aria-current`— y, al pie, horario y estado en vivo (`#drawer-open-status`, `data-open-status`) sincronizado con `#open-status`.
+   - No existe barra inferior (`.mobile-bottom-bar` eliminado): el footer ya no reserva espacio inferior para ninguna barra fija.
 
 ---
 
@@ -103,7 +100,7 @@ Cargada vía Google Fonts:
 7. **`#nosotros` (Fabricación e historia en Mos):** 3 tarjetas mate con sangrado lateral y contador `data-counter-for="night-metrics"`, vídeo real `#factory-video` (`media-015.mp4`, **ratio `9/16` a `max-height: 320px` sin recorte**), párrafo inicial visible + párrafos 2–6 dentro de **`<details open data-mobile-collapse>`** (colapsado vía JS en `<= 820px`), lema y foto de la nave (`media-111.jpg`).
 8. **`#artes-graficas`:** en móvil, las 4 planchas CMYK se compactan en una tira horizontal de `34px` + copy breve + acceso al modal informativo.
 9. **`#calidad`:** los 8 compromisos (sin badges `01..08`) y la firma de dirección viven dentro de **`<details open data-mobile-collapse>`** (colapsado en `<= 820px`, abierto en escritorio y sin JS).
-10. **`#contacto`:** en móvil se priorizan 3 botones directos (`.contact-quick-actions`: Llamar, WhatsApp, Correo), horario en vivo (`#open-status`, `Europe/Madrid`) y mapa bajo demanda en `<details open data-mobile-collapse>`. En `#quote-form` quedan visibles los campos obligatorios + **`Teléfono (opcional)`**, mientras que `empresa`, `producto`, `medida` y `archivo` (hasta 8 MB) se agrupan en **`<details open data-mobile-collapse id="contacto-extras">`**, que se abre automáticamente desde `prefillQuoteForm()` y los presets de `#personalizacion`. Todos los campos y botones de `#contacto` aplican `scroll-margin-bottom: 72px`.
+10. **`#contacto`:** en móvil se priorizan 3 botones directos (`.contact-quick-actions`: Llamar, WhatsApp, Correo), horario en vivo (`#open-status`, `Europe/Madrid`) y mapa bajo demanda en `<details open data-mobile-collapse>`. En `#quote-form` quedan visibles los campos obligatorios + **`Teléfono (opcional)`**, mientras que `empresa`, `producto`, `medida` y `archivo` (hasta 8 MB) se agrupan en **`<details open data-mobile-collapse id="contacto-extras">`**, que se abre automáticamente desde `prefillQuoteForm()` y los presets de `#personalizacion`.
 11. **Footer editorial (`.site-footer`) + páginas legales:** las 3 columnas (`Catálogo`, `Empresa`, `Contacto`) usan `<details open data-mobile-collapse>` en móvil; páginas independientes `aviso-legal.html`, `privacidad.html` y `cookies.html`.
 
 ---
@@ -111,7 +108,7 @@ Cargada vía Google Fonts:
 ## 7. Accesibilidad, SEO y Rendimiento
 
 - Iconografía unificada con SVGs inline de **Lucide**.
-- **Targets táctiles ≥ 44px** en navegación, búsqueda, tabs, chips, botones y acciones de drawer/modal.
+- **Targets táctiles ≥ 44px** en navegación, búsqueda, tabs, chips, botones y acciones de drawer de producto/modal.
 - **`100dvh` / `88dvh`** y `env(safe-area-inset-bottom)` en `.product-drawer`, `.drawer-footer` y `.modal-dialog` / `.modal-footer`.
 - Respeto estricto a `prefers-reduced-motion: reduce` (incluye desactivar transiciones de auto-hide en `#glass-nav`).
 - `mask` de desvanecimiento en carruseles encapsulado en `@supports (animation-timeline: scroll())`.

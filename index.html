@@ -572,12 +572,6 @@
       <a href="#calidad" data-nav-link="#calidad">Calidad</a>
     </div>
     <a href="#contacto" class="nav-ext" data-preset-tipo="presupuesto">Presupuesto</a>
-    <button type="button" class="glass-nav-search" id="nav-search-btn" aria-label="Buscar en el catálogo" title="Buscar en el catálogo">
-      <!-- Lucide: search -->
-      <svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-      </svg>
-    </button>
     <a href="tel:+34986473448" class="glass-nav-call" aria-label="Llamar al 986 473 448" title="Llamar al 986 473 448">
       <!-- Lucide: phone -->
       <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -585,10 +579,16 @@
       </svg>
       <span class="nav-call-label">986 473 448</span>
     </a>
+    <button type="button" class="glass-nav-menu" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+      <!-- Lucide: menu -->
+      <svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+      </svg>
+    </button>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </nav>
 
-  <!-- Slide-in Mobile Navigation Drawer (Backdrop + Panel) -->
+  <!-- Panel de navegación móvil (lo abre el botón de menú de la barra superior) -->
   <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" hidden>
     <aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación" tabindex="-1">
       <div class="mobile-drawer-head">
@@ -603,96 +603,50 @@
         </button>
       </div>
 
-      <div class="mobile-drawer-body">
-        <div class="mobile-drawer-ctas">
-          <a href="#catalogo" class="ts-button ts-button-primary" data-close-mobile>Ver catálogo (17)</a>
-          <a href="#contacto" class="ts-button" data-close-mobile data-preset-tipo="presupuesto">Pedir presupuesto</a>
-        </div>
+      <div class="mobile-drawer-shortcuts">
+        <a href="tel:+34986473448" class="drawer-shortcut drawer-shortcut-call">
+          <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Llamar</span>
+        </a>
+        <a href="#contacto" class="drawer-shortcut drawer-shortcut-contact" data-close-mobile data-preset-tipo="presupuesto">
+          <svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Contacto</span>
+        </a>
+      </div>
 
-        <div class="mobile-drawer-families" aria-label="Saltar a familia de productos">
-          <button type="button" class="mobile-family-chip" data-jump-family="bolsas-de-papel" data-close-mobile>Bolsas</button>
-          <button type="button" class="mobile-family-chip" data-jump-family="cajas-de-carton" data-close-mobile>Cajas</button>
-          <button type="button" class="mobile-family-chip" data-jump-family="discos-y-bases" data-close-mobile>Discos y bases</button>
-          <button type="button" class="mobile-family-chip" data-jump-family="resmas-y-bobinas" data-close-mobile>Resmas y bobinas</button>
-        </div>
+      <nav class="mobile-drawer-nav" aria-label="Secciones de la página">
+        <a href="#inicio" data-nav-link="#inicio" data-close-mobile>
+          <span>Inicio</span>
+        </a>
+        <a href="#catalogo" data-nav-link="#catalogo" data-close-mobile>
+          <span>Catálogo</span>
+        </a>
+        <a href="#personalizacion" data-nav-link="#personalizacion" data-close-mobile>
+          <span>Personalización</span>
+        </a>
+        <a href="#medidas" data-nav-link="#medidas" data-close-mobile>
+          <span>Medidas</span>
+        </a>
+        <a href="#nosotros" data-nav-link="#nosotros" data-close-mobile>
+          <span>Empresa</span>
+        </a>
+        <a href="#artes-graficas" data-nav-link="#artes-graficas" data-close-mobile>
+          <span>Artes gráficas</span>
+        </a>
+        <a href="#calidad" data-nav-link="#calidad" data-close-mobile>
+          <span>Calidad</span>
+        </a>
+        <a href="#contacto" data-nav-link="#contacto" data-close-mobile>
+          <span>Contacto</span>
+        </a>
+      </nav>
 
-        <nav class="mobile-drawer-nav" aria-label="Secciones de la página">
-          <a href="#inicio" data-nav-link="#inicio" data-close-mobile>
-            <span>Inicio</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#catalogo" data-nav-link="#catalogo" data-close-mobile>
-            <span>Catálogo de productos</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#personalizacion" data-nav-link="#personalizacion" data-close-mobile>
-            <span>Personalización</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#medidas" data-nav-link="#medidas" data-close-mobile>
-            <span>Guía de medidas</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#nosotros" data-nav-link="#nosotros" data-close-mobile>
-            <span>Fabricación y empresa</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#artes-graficas" data-nav-link="#artes-graficas" data-close-mobile>
-            <span>Artes gráficas</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#calidad" data-nav-link="#calidad" data-close-mobile>
-            <span>Política de calidad</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="#contacto" data-nav-link="#contacto" data-close-mobile>
-            <span>Contacto y ubicación</span>
-            <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-        </nav>
-
-        <div class="mobile-drawer-contact">
-          <p class="mobile-contact-title">Atención directa en Mos</p>
-          <p class="mobile-contact-hours">Lunes a viernes, de 7:00 a 15:00</p>
-          <p class="open-status mobile-drawer-status" id="drawer-open-status" data-open-status></p>
-          <div class="mobile-contact-grid">
-            <a href="tel:+34986473448" class="mobile-action-btn">
-              <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>Llamar</span>
-            </a>
-            <a href="https://wa.me/34605203465" target="_blank" rel="noopener" class="mobile-action-btn">
-              <svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-              <span>WhatsApp</span>
-            </a>
-            <a href="mailto:pedidos@grafypack.com" class="mobile-action-btn">
-              <svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span>Correo</span>
-            </a>
-          </div>
-        </div>
+      <div class="mobile-drawer-foot">
+        <p class="mobile-drawer-hours">Lunes a viernes, de 7:00 a 15:00</p>
+        <p class="open-status mobile-drawer-status" id="drawer-open-status" data-open-status></p>
       </div>
     </aside>
   </div>
-
-  <!-- Thumb-zone Mobile Bottom Navigation Bar -->
-  <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="Acceso rápido móvil">
-    <a href="#inicio" data-nav-link="#inicio">
-      <svg class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-      <span>Inicio</span>
-    </a>
-    <a href="#catalogo" data-nav-link="#catalogo">
-      <svg class="lucide lucide-layout-grid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-      <span>Catálogo</span>
-    </a>
-    <a href="#contacto" data-nav-link="#contacto" data-preset-tipo="presupuesto" class="bottom-cta">
-      <svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      <span>Presupuesto</span>
-    </a>
-    <button type="button" id="bottom-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">
-      <svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-      <span>Menú</span>
-    </button>
-  </nav>
 
   <main id="contenido">
     <!-- SECTION 1 (Opening): Sticky Scroll-Choreographed Illustrated Factory Hero -->
@@ -1421,15 +1375,15 @@
           <a class="hero-phone-link" href="tel:+34986473448">986 473 448</a>
 
           <div class="contact-quick-actions" aria-label="Canales de contacto directo">
-            <a href="tel:+34986473448" class="mobile-action-btn">
+            <a href="tel:+34986473448">
               <svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span>Llamar</span>
             </a>
-            <a href="https://wa.me/34605203465" target="_blank" rel="noopener" class="mobile-action-btn">
+            <a href="https://wa.me/34605203465" target="_blank" rel="noopener">
               <svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
               <span>WhatsApp</span>
             </a>
-            <a href="mailto:pedidos@grafypack.com" class="mobile-action-btn">
+            <a href="mailto:pedidos@grafypack.com">
               <svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               <span>Correo</span>
             </a>

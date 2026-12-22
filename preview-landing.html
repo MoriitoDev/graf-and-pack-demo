@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vista previa local — Grafypack (Estilo editorial con ilustración)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/media/media-000.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #211914;
+      --ink-soft: #57483D;
+      --cyan: #8F6238;
+      --cyan-deep: #7A5636;
+      --cyan-vivid: #B07F4B;
+      --cyan-glow: #E3A857;
+      --paper: #FBF7F1;
+      --paper-warm: #F0E8DB;
+      --obsidian: #1B1613;
+      --font-display: 'Geist', system-ui, sans-serif;
+      --font-body: 'Figtree', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* Signature 4px CMYK Print Rule at Top Edge */
+    .cmyk-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 120;
+      /* Degradado CMYK original, conservado como guiño a imprenta:
+      background: linear-gradient(90deg, #009FE3 0% 25%, #E4097F 25% 50%, #F7DF00 50% 75%, #191816 75% 100%);
+      */
+      background: linear-gradient(90deg, #C79A6B 0% 25%, #8F6238 25% 50%, #2F5D46 50% 75%, #211914 75% 100%);
+    }
+
+    /* ============ Adaptive Floating Glass Pill Navigation ============ */
+    .glass-nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(251, 247, 241, 0.72);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px -14px rgba(33, 25, 20, 0.24);
+      max-width: calc(100% - 24px);
+      white-space: nowrap;
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .glass-nav.is-dark {
+      background: rgba(27, 22, 19, 0.76);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(33, 25, 20, 0.08);
+      transition: transform 0.2s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .nav-logo-badge:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-logo-badge img {
+      height: 22px;
+      width: auto;
+    }
+
+    .nav-track {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 11px;
+      background: rgba(33, 25, 20, 0.065);
+      transition: background-color 0.35s var(--ease);
+    }
+
+    .glass-nav.is-dark .nav-track {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .nav-track a {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: rgba(33, 25, 20, 0.66);
+      text-decoration: none;
+      transition: background-color 0.22s var(--ease), color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .nav-track a:hover {
+      color: var(--ink);
+    }
+
+    .nav-track a.is-active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(33, 25, 20, 0.1), 0 1px 1px rgba(33, 25, 20, 0.04);
+    }
+
+    .glass-nav.is-dark .nav-track a {
+      color: rgba(255, 255, 255, 0.66);
+    }
+
+    .glass-nav.is-dark .nav-track a:hover {
+      color: #FFFFFF;
+    }
+
+    .glass-nav.is-dark .nav-track a.is-active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    .nav-ext {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #FFFFFF;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.22s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .nav-ext:hover {
+      background: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* ============ Sticky Scroll-Choreographed Hero ============ */
+    .hero-scroll-runway {
+      position: relative;
+      height: 175svh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, #E0CEB6 0%, transparent 72%),
+        linear-gradient(180deg, #E6D9C7 0%, #EFE6D8 34%, #F6F0E6 68%, var(--paper) 100%);
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* Subtle dynamic veil modulated by scroll JS */
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(251, 247, 241, 0.78) 0%, rgba(239, 230, 216, 0.34) 55%, rgba(251, 247, 241, 0.94) 100%);
+      opacity: var(--hero-progress, 0);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Bottom dissolve into warm paper */
+    .hero-sticky::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      background: linear-gradient(to bottom, transparent, var(--paper));
+      opacity: calc(var(--hero-progress, 0) * 1.35);
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    /* Dual Cross-Fading Sky Headlines */
+    .hero-head-stack {
+      position: absolute;
+      top: clamp(78px, 11vh, 116px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100% - 32px, 860px);
+      text-align: center;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .hero-head-a,
+    .hero-head-b {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      transition: none;
+    }
+
+    .hero-head-a {
+      opacity: calc(1 - clamp(0, var(--hero-progress, 0) * 2.1, 1));
+      transform: translateY(calc(var(--hero-progress, 0) * -28px));
+      pointer-events: auto;
+    }
+
+    .hero-head-b {
+      opacity: clamp(0, (var(--hero-progress, 0) - 0.36) * 2.2, 1);
+      transform: translateY(calc((1 - clamp(0, (var(--hero-progress, 0) - 0.36) * 2.2, 1)) * 20px));
+      pointer-events: none;
+    }
+
+    .hero-head-b.is-active {
+      pointer-events: auto;
+    }
+
+    .hero-head-stack h1,
+    .hero-head-stack h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.4vw, 3.85rem);
+      font-weight: 600;
+      letter-spacing: -0.036em;
+      line-height: 1.04;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-head-stack .cyan-clause {
+      color: var(--cyan-deep);
+    }
+
+    .hero-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(33, 25, 20, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 10px 26px -10px rgba(33, 25, 20, 0.48);
+    }
+
+    .hero-hint-pill .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-glow);
+    }
+
+    @keyframes dotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(227, 168, 87, 0.85); }
+      70% { box-shadow: 0 0 0 8px rgba(227, 168, 87, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(227, 168, 87, 0); }
+    }
+
+    .hero-scroll-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 14px 30px -12px rgba(33, 25, 20, 0.55);
+      transition: background-color 0.22s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .hero-scroll-cta:hover {
+      background: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Factory Artwork Stage — seamless sky mask + subtle zoom on scroll */
+    .artwork-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2720 / 1536;
+      z-index: 10;
+      transform-origin: center bottom;
+      transform: scale(calc(1 + var(--hero-progress, 0) * 0.045));
+    }
+
+    .artwork-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 54% 0;
+      background: linear-gradient(180deg, #EFE6D8 0%, rgba(239, 230, 216, 0.45) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .artwork-wrap img.hero-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0, 0, 0, 0.35) 30%, #000 46%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0, 0, 0, 0.35) 30%, #000 46%, #000 100%);
+    }
+
+    /* ============ Unobtrusive Zone Hotspots + Dark Frosted Glass Tooltips ============ */
+    .zone-spot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 35;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* Precision boxes mapped cleanly over landing_img.webp */
+    .zone-spot[data-zone="impresion"] { left: 17.5%; top: 71%; width: 19%; height: 34%; }
+    .zone-spot[data-zone="maquina"]   { left: 38.5%; top: 73%; width: 18%; height: 32%; }
+    .zone-spot[data-zone="embalaje"]  { left: 63.5%; top: 69%; width: 22%; height: 38%; }
+    .zone-spot[data-zone="envio"]     { left: 88%;   top: 76%; width: 17%; height: 28%; }
+
+    .zone-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .zone-spot:hover .zone-frame,
+    .zone-spot:focus-visible .zone-frame,
+    .zone-spot.is-open .zone-frame {
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Minimal indicator dot: plain carton dot, no pulse */
+    .zone-dot {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(33, 25, 20, 0.35);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .zone-spot:hover .zone-dot,
+    .zone-spot:focus-visible .zone-dot,
+    .zone-spot.is-open .zone-dot {
+      transform: scale(1.15);
+      background: var(--cyan-deep);
+    }
+
+    /* Dark Frosted-Glass Floating Tooltip (pre-stealth inspired, Grafypack content!) */
+    .zone-tooltip {
+      position: absolute;
+      bottom: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      width: 264px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(27, 22, 19, 0.90);
+      backdrop-filter: saturate(150%) blur(14px);
+      -webkit-backdrop-filter: saturate(150%) blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.6);
+      color: #F4EDE4;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    }
+
+    .zone-spot[data-zone="impresion"] .zone-tooltip { left: 0; transform: translateX(0) translateY(6px); }
+    .zone-spot[data-zone="envio"] .zone-tooltip { left: auto; right: 0; transform: translateX(0) translateY(6px); }
+
+    .zone-spot:hover .zone-tooltip,
+    .zone-spot:focus-visible .zone-tooltip,
+    .zone-spot.is-open .zone-tooltip {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .zone-spot[data-zone="impresion"]:hover .zone-tooltip,
+    .zone-spot[data-zone="impresion"]:focus-visible .zone-tooltip,
+    .zone-spot[data-zone="impresion"].is-open .zone-tooltip,
+    .zone-spot[data-zone="envio"]:hover .zone-tooltip,
+    .zone-spot[data-zone="envio"]:focus-visible .zone-tooltip,
+    .zone-spot[data-zone="envio"].is-open .zone-tooltip {
+      transform: translateX(0) translateY(0);
+    }
+
+    .zone-tooltip img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tip-metric {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--cyan-glow);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .zone-tooltip h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .zone-tooltip p {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.42;
+      color: rgba(244, 237, 228, 0.78);
+    }
+
+    /* ============ Section 2: Illuminated Reading Statement ============ */
+    .statement-section {
+      background: var(--paper);
+      padding: clamp(5rem, 11vw, 9rem) clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .statement-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .statement-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.1vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    .statement-line {
+      display: block;
+      color: rgba(33, 25, 20, 0.22);
+      transition: color 0.55s var(--ease);
+    }
+
+    .statement-line.is-lit {
+      color: var(--ink);
+    }
+
+    .statement-line.is-lit .hl {
+      color: var(--cyan);
+    }
+
+    /* ============ Section 3: Atmospheric Daylight Catalogue Peek ============ */
+    .catalog-peek {
+      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 55%, #FFFFFF 100%);
+      padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem) clamp(4.5rem, 8vw, 6.5rem);
+    }
+
+    .peek-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .peek-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 32px;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .peek-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: -0.032em;
+    }
+
+    .peek-head a {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .peek-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .peek-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(33, 25, 20, 0.08);
+      box-shadow: 0 18px 36px -26px rgba(33, 25, 20, 0.25);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .peek-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 48px -24px rgba(33, 25, 20, 0.35);
+    }
+
+    .peek-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .peek-card-body {
+      padding: 16px;
+    }
+
+    .peek-card-body p {
+      margin: 0 0 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+    }
+
+    .peek-card-body h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    /* ============ Section 4: Dark Dot-Matrix Pressroom Band ============ */
+    .night-pressroom {
+      position: relative;
+      background-color: var(--obsidian);
+      background-image: radial-gradient(rgba(227, 168, 87, 0.17) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: #F4EDE4;
+      padding: clamp(4.5rem, 9vw, 7.5rem) clamp(1.5rem, 5vw, 4rem);
+      overflow: hidden;
+    }
+
+    .night-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .night-head {
+      max-width: 680px;
+      margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+    }
+
+    .night-head h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.5vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: -0.032em;
+      color: #FFFFFF;
+    }
+
+    .night-head p {
+      margin: 0;
+      font-size: 1.04rem;
+      color: rgba(244, 237, 228, 0.76);
+      line-height: 1.6;
+    }
+
+    .night-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .glass-stat-card {
+      position: relative;
+      padding: 26px 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-stat-card .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: var(--cyan-glow);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .glass-stat-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .glass-stat-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(244, 237, 228, 0.70);
+      line-height: 1.5;
+    }
+
+    /* Ultra-minimal Single-Row Footer */
+    .preview-footer {
+      background: #120E0C;
+      color: rgba(244, 237, 228, 0.74);
+      padding: 26px clamp(1.5rem, 5vw, 4rem);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 0.84rem;
+    }
+
+    .preview-footer a {
+      color: rgba(244, 237, 228, 0.92);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .preview-footer a:hover {
+      color: var(--cyan-glow);
+    }
+
+    @media (max-width: 900px) {
+      .peek-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .night-metrics { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .glass-nav { gap: 4px; padding: 4px; }
+      .nav-logo-badge { padding: 0 7px; height: 30px; }
+      .nav-logo-badge img { height: 18px; }
+      .nav-track a { padding: 5px 8px; font-size: 0.78rem; }
+      .nav-ext { padding: 6px 9px; font-size: 0.78rem; }
+      .hero-hint-pill { font-size: 0.76rem; padding: 7px 12px; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-track a.hide-sm { display: none; }
+      .hero-scroll-runway { height: auto; }
+      .hero-sticky { position: relative; height: auto; padding-top: 88px; }
+      .hero-head-stack { position: static; transform: none; margin: 0 auto 14px; }
+      .hero-head-a { position: static; opacity: 1 !important; transform: none !important; }
+      .hero-head-b, .hero-veil { display: none; }
+      .artwork-wrap { transform: none !important; }
+      .zone-dot { width: 12px; height: 12px; top: 10px; right: 10px; }
+      .zone-tooltip { width: 220px; }
+      .peek-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-hint-pill .pulse-dot { animation: none !important; }
+      .statement-line { color: var(--ink) !important; }
+      .artwork-wrap { transform: none !important; }
+    }
+
+    .info-svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--cyan-glow);
+      align-self: center; 
+    }
+  </style>
+</head>
+<body>
+  <div class="cmyk-top" aria-hidden="true"></div>
+
+  <!-- Adaptive Floating Frosted Glass Pill Navigation -->
+  <nav class="glass-nav" id="glass-nav" aria-label="Navegación principal">
+    <a href="#hero" class="nav-logo-badge" aria-label="Grafypack · Inicio">
+      <img src="assets/media/media-000.svg" width="258" height="113" alt="Grafypack">
+    </a>
+    <div class="nav-track">
+      <a href="#hero" class="is-active">Fábrica</a>
+      <a href="#catalogo-peek" class="hide-sm">Catálogo</a>
+      <a href="#mos" class="hide-sm">Desde 2002</a>
+    </div>
+    <a href="index.html#contacto" class="nav-ext">Presupuesto</a>
+  </nav>
+
+  <!-- SECTION 1: Sticky Scroll-Choreographed Illustrated Factory Hero -->
+  <section id="hero" class="hero-scroll-runway" aria-label="Portada ilustrada de la fábrica Grafypack">
+    <div class="hero-sticky" id="hero-sticky">
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <!-- Dual Cross-Fading Sky Headlines -->
+      <div class="hero-head-stack">
+        <div class="hero-head-a">
+          <h1>Bolsas de papel y cajas <span class="cyan-clause">hechas para tu negocio</span></h1>
+          <div class="hero-hint-pill">
+            <span class="" aria-hidden="true"><svg class="info-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+            <span>Pasa el ratón por la fábrica · Haz scroll para explorar</span>
+          </div>
+        </div>
+
+        <div class="hero-head-b" id="hero-head-b">
+          <h2>Desde 2002 fabricando en <span class="cyan-clause">Mos, Pontevedra</span></h2>
+          <a href="#catalogo-peek" class="hero-scroll-cta">Explorar las 17 líneas →</a>
+        </div>
+      </div>
+
+      <!-- Optimized WebP (431 KB, 2720×1536) + Unobtrusive Zone Hotspots -->
+      <div class="artwork-wrap">
+        <img
+          class="hero-art"
+          src="assets/media/landing_img.webp"
+          width="2720"
+          height="1536"
+          alt="Ilustración transversal de la fábrica de Grafypack en Mos: bobinas e impresión CMYK, máquina de bolsas kraft, almacén de cajas de pizza y pastelería, y muelle de carga con furgoneta"
+          fetchpriority="high">
+
+        <!-- Zone 1: Bobinas e impresión -->
+        <div class="zone-spot" data-zone="impresion" tabindex="0" role="button" aria-label="Bobinas e impresión personalizada">
+          <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+          <div class="zone-tooltip">
+            <img src="assets/media/media-023.webp" alt="Bobinas de papel kraft y blanco">
+            <div class="tip-metric">1–3 tintas</div>
+            <h3>Bobinas e impresión</h3>
+            <p>Personalizamos bolsas, resmas y bobinas con tu logotipo o diseño desde nuestro taller en Mos.</p>
+          </div>
+        </div>
+
+        <!-- Zone 2: Máquina de bolsas -->
+        <div class="zone-spot" data-zone="maquina" tabindex="0" role="button" aria-label="Fabricación de bolsas de papel">
+          <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+          <div class="zone-tooltip">
+            <img src="assets/media/media-025.jpg" alt="Bolsas de papel kraft marrón">
+            <div class="tip-metric">8 líneas</div>
+            <h3>Fabricación de bolsas</h3>
+            <p>Kraft marrón, blancas, con dibujo, con ventana, antigrasa y antihumedad en más de 160 medidas.</p>
+          </div>
+        </div>
+
+        <!-- Zone 3: Cajas y discos -->
+        <div class="zone-spot" data-zone="embalaje" tabindex="0" role="button" aria-label="Cajas de cartón, discos y bases">
+          <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+          <div class="zone-tooltip">
+            <img src="assets/media/media-020.webp" alt="Cajas para pizza blancas">
+            <div class="tip-metric">29+ formatos</div>
+            <h3>Cajas, discos y bases</h3>
+            <p>Para pizza, empanada, roscón, bica, trenza, tartas y pastelería artesanal.</p>
+          </div>
+        </div>
+
+        <!-- Zone 4: Envío desde Mos -->
+        <div class="zone-spot" data-zone="envio" tabindex="0" role="button" aria-label="Envío y atención en Mos">
+          <div class="zone-frame"><span class="zone-dot" aria-hidden="true"></span></div>
+          <div class="zone-tooltip">
+            <img src="assets/media/media-111.jpg" alt="Instalaciones de Grafypack en Mos">
+            <div class="tip-metric">L–V · 7–15h</div>
+            <h3>Nuestra nave en Mos</h3>
+            <p>Camiño Serra da Auga, 26 · 36416 Mos (Pontevedra). Atención directa en el 986 473 448.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Progressive Illuminated Editorial Statement -->
+  <section class="statement-section" aria-label="Nuestra filosofía">
+    <div class="statement-inner">
+      <p class="statement-text" id="statement-text">
+        <span class="statement-line is-lit">Cada barra de pan, cada pizza recién salida</span>
+        <span class="statement-line">y cada tarta artesanal merece un <span class="hl">envase bien hecho.</span></span>
+        <span class="statement-line">Llevamos más de veinte años fabricando papel y cartón desde Mos.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Daylight Catalogue Peek -->
+  <section id="catalogo-peek" class="catalog-peek" aria-labelledby="peek-title">
+    <div class="peek-wrap">
+      <div class="peek-head">
+        <h2 id="peek-title">Cuatro familias listas para tu negocio</h2>
+        <a href="index.html#catalogo">Abrir catálogo completo (17 líneas) →</a>
+      </div>
+
+      <div class="peek-grid">
+        <a href="index.html#catalogo" class="peek-card">
+          <img src="assets/media/media-019.jpg" alt="Bolsas de papel kraft y blanco" loading="lazy">
+          <div class="peek-card-body">
+            <p>8 líneas</p>
+            <h3>Bolsas de papel</h3>
+          </div>
+        </a>
+        <a href="index.html#catalogo" class="peek-card">
+          <img src="assets/media/media-020.webp" alt="Cajas para pizza" loading="lazy">
+          <div class="peek-card-body">
+            <p>5 líneas</p>
+            <h3>Cajas de cartón</h3>
+          </div>
+        </a>
+        <a href="index.html#catalogo" class="peek-card">
+          <img src="assets/media/media-102.webp" alt="Discos de cartón para tartas" loading="lazy">
+          <div class="peek-card-body">
+            <p>2 líneas</p>
+            <h3>Discos y bases</h3>
+          </div>
+        </a>
+        <a href="index.html#catalogo" class="peek-card">
+          <img src="assets/media/media-023.webp" alt="Bobinas de papel kraft y blanco" loading="lazy">
+          <div class="peek-card-body">
+            <p>2 líneas</p>
+            <h3>Resmas y bobinas</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Dark Dot-Matrix Pressroom Band -->
+  <section id="mos" class="night-pressroom" aria-labelledby="mos-title">
+    <div class="night-wrap">
+      <div class="night-head">
+        <h2 id="mos-title">Grafypack. La experiencia de ayer, el compromiso de hoy.</h2>
+        <p>Detrás de cada pedido están Guillermo Paz Prieto y Gonzalo Cariño Vázquez, asesorando con trato cercano desde nuestras instalaciones en Mos (Pontevedra).</p>
+      </div>
+
+      <div class="night-metrics">
+        <article class="glass-stat-card">
+          <div class="stat-num">2002</div>
+          <h3>Más de dos décadas</h3>
+          <p>Acompañando a panaderías, pastelerías, pizzerías y comercios de alimentación.</p>
+        </article>
+        <article class="glass-stat-card">
+          <div class="stat-num">232</div>
+          <h3>Medidas y opciones</h3>
+          <p>Entre referencias habitualmente en stock y formatos fabricados bajo pedido.</p>
+        </article>
+        <article class="glass-stat-card">
+          <div class="stat-num">CMYK</div>
+          <h3>Impresión propia</h3>
+          <p>Personalización con tu logotipo o diseño para que tu marca viaje en cada bolsa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="preview-footer">
+    <span><strong>Vista previa local (NO subida a GitHub)</strong> · Grafypack · Mos, Pontevedra</span>
+    <a href="index.html">Volver a la web actual</a>
+    <span>986 473 448 · Lunes a viernes, 7:00 a 15:00</span>
+  </footer>
+
+  <script>
+    (function () {
+      const runway = document.getElementById('hero');
+      const sticky = document.getElementById('hero-sticky');
+      const headB = document.getElementById('hero-head-b');
+      const nav = document.getElementById('glass-nav');
+      const night = document.getElementById('mos');
+      const lines = Array.from(document.querySelectorAll('.statement-line'));
+      const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+      function onScroll() {
+        // 1. Sticky Hero Scroll Progress (0 -> 1)
+        if (!prefersReduced && runway && sticky && window.innerWidth > 720) {
+          const rect = runway.getBoundingClientRect();
+          const travel = Math.max(1, runway.offsetHeight - window.innerHeight);
+          const prog = Math.min(1, Math.max(0, -rect.top / travel));
+          sticky.style.setProperty('--hero-progress', prog.toFixed(3));
+          headB?.classList.toggle('is-active', prog > 0.45);
+        }
+
+        // 2. Adaptive Glass Pill Nav (turns dark over the obsidian pressroom band)
+        if (nav && night) {
+          const nRect = night.getBoundingClientRect();
+          nav.classList.toggle('is-dark', nRect.top < 72 && nRect.bottom > 60);
+        }
+
+        // 3. Illuminated Progressive Statement Lines
+        if (!prefersReduced && lines.length) {
+          const mid = window.innerHeight * 0.68;
+          lines.forEach((line, idx) => {
+            const r = line.getBoundingClientRect();
+            const lit = idx === 0 || r.top < mid;
+            line.classList.toggle('is-lit', lit);
+          });
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      // Tap support for mobile hotspot tooltips
+      document.querySelectorAll('.zone-spot').forEach((spot) => {
+        spot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = spot.classList.contains('is-open');
+          document.querySelectorAll('.zone-spot').forEach((s) => s.classList.remove('is-open'));
+          if (!wasOpen) spot.classList.add('is-open');
+        });
+      });
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.zone-spot').forEach((s) => s.classList.remove('is-open'));
+      });
+    })();
+  </script>
+</body>
+</html>

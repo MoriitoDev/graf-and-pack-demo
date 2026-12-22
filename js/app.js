@@ -164,31 +164,37 @@
       if (sec.offsetTop <= marker) currentId = `#${sec.id}`;
     }
 
-    const menuBtn = $('#bottom-menu-btn');
-    const inDrawerSection = ['#nosotros', '#personalizacion', '#artes-graficas', '#calidad'].includes(currentId);
-    if (menuBtn) {
-      menuBtn.classList.toggle('is-current', inDrawerSection);
-    }
-
     $$('[data-nav-link]').forEach((link) => {
       const href = link.dataset.navLink;
-      const isBottom = Boolean(link.closest('.mobile-bottom-bar'));
       const isGlass = Boolean(link.closest('.glass-nav'));
+      const isDrawer = Boolean(link.closest('.mobile-drawer'));
       let active = href === currentId;
 
-      if (isGlass) {
+      if (isGlass || isDrawer) {
         if (href === '#catalogo' && currentId === '#catalogo-peek') active = true;
         if (href === '#nosotros' && ['#personalizacion', '#artes-graficas'].includes(currentId)) active = true;
         if (href === '#calidad' && currentId === '#contacto') active = false;
-      }
-      if (isBottom) {
-        if (href === '#catalogo' && ['#catalogo-peek', '#medidas'].includes(currentId)) active = true;
-        if (href === '#inicio' && ['#catalogo-peek', '#nosotros', '#personalizacion', '#artes-graficas', '#calidad'].includes(currentId)) active = false;
       }
 
       link.classList.toggle('is-current', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
+
+      // En móvil la fila central es desplazable: centra el enlace
+      // activo solo cuando queda fuera del área visible de la fila
+      if (active && isGlass && mobileMql.matches) {
+        const track = link.closest('.nav-track');
+        if (track) {
+          const trackRect = track.getBoundingClientRect();
+          const linkRect = link.getBoundingClientRect();
+          if (linkRect.left < trackRect.left || linkRect.right > trackRect.right) {
+            track.scrollTo({
+              left: track.scrollLeft + linkRect.left - trackRect.left - (track.clientWidth - linkRect.width) / 2,
+              behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+          }
+        }
+      }
     });
   }
 
@@ -220,9 +226,12 @@
     if (glassNav) {
       glassNav.classList.toggle('is-at-top', y < 40);
       if (darkBands.length) {
+        // Umbral según la altura real de la barra (62px escritorio,
+        // ~56px en la navbar móvil de una sola fila)
+        const navH = glassNav.offsetHeight || 64;
         const isOverDark = darkBands.some((band) => {
           const r = band.getBoundingClientRect();
-          return r.top < 64 && r.bottom > 56;
+          return r.top < navH + 4 && r.bottom > navH - 8;
         });
         glassNav.classList.toggle('is-dark', isOverDark);
       }
@@ -443,7 +452,6 @@
   function updateOpenStatus() {
     const targets = Array.from(new Set([
       $('#open-status'),
-      $('#drawer-open-status'),
       ...$$('[data-open-status]'),
     ].filter(Boolean)));
     if (!targets.length) return;
@@ -1230,7 +1238,65 @@
     if (e.target === modalBackdrop) closeModal();
   });
 
-  // Keyboard shortcuts (Escape + Drawer gallery arrows + Mobile drawer focus trap)
+  // Panel de navegación móvil (botón único de menú en la barra superior)
+  const mobileMenuBtn = $('#mobile-menu-btn');
+  const mobileDrawerBackdrop = $('#mobile-drawer-backdrop');
+  const mobileDrawer = $('#mobile-drawer');
+  const mobileDrawerClose = $('#mobile-drawer-close');
+  const backgroundRegions = [$('main'), glassNav, $('.site-footer')].filter(Boolean);
+
+  function setBackgroundInert(isInert) {
+    backgroundRegions.forEach((el) => {
+      if ('inert' in el) el.inert = isInert;
+    });
+  }
+
+  function setMobileNavOpen(isOpen, { restoreFocus = true } = {}) {
+    if (!mobileDrawerBackdrop || !mobileDrawer) return;
+    if (isOpen) {
+      state.lastFocusedElement = document.activeElement;
+      mobileDrawerBackdrop.hidden = false;
+      lockScroll(true);
+      setBackgroundInert(true);
+      glassNav?.classList.remove('is-hidden');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+      mobileMenuBtn?.setAttribute('aria-label', 'Cerrar menú');
+      requestAnimationFrame(() => {
+        mobileDrawerBackdrop.classList.add('is-open');
+        mobileDrawer.focus();
+      });
+    } else {
+      if (mobileDrawerBackdrop.hidden) return;
+      mobileDrawerBackdrop.classList.remove('is-open');
+      lockScroll(false);
+      setBackgroundInert(false);
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn?.setAttribute('aria-label', 'Abrir menú');
+      const focusTarget = restoreFocus ? (mobileMenuBtn || state.lastFocusedElement) : null;
+      setTimeout(() => {
+        mobileDrawerBackdrop.hidden = true;
+        if (focusTarget?.focus) focusTarget.focus();
+      }, 240);
+    }
+  }
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    setMobileNavOpen(mobileDrawerBackdrop?.hidden !== false);
+  });
+  mobileDrawerClose?.addEventListener('click', () => setMobileNavOpen(false));
+  mobileDrawerBackdrop?.addEventListener('click', (e) => {
+    if (e.target === mobileDrawerBackdrop) setMobileNavOpen(false);
+  });
+  mobileDrawer?.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close-mobile]')) setMobileNavOpen(false, { restoreFocus: false });
+  });
+  if (mobileMql.addEventListener) {
+    mobileMql.addEventListener('change', (e) => {
+      if (!e.matches) setMobileNavOpen(false, { restoreFocus: false });
+    });
+  }
+
+  // Keyboard shortcuts (Escape + focus trap del panel + flechas de la ficha)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Tab' && mobileDrawerBackdrop && !mobileDrawerBackdrop.hidden && mobileDrawer) {
       const focusable = $$(
@@ -1269,62 +1335,6 @@
         switchGalleryImage(state.activeGalleryIndex + (e.key === 'ArrowRight' ? 1 : -1));
       }
     }
-  });
-
-  // Slide-in Mobile Drawer, Top Quick Search & Bottom Bar
-  const bottomMenuBtn = $('#bottom-menu-btn');
-  const navSearchBtn = $('#nav-search-btn');
-  const mobileDrawerBackdrop = $('#mobile-drawer-backdrop');
-  const mobileDrawer = $('#mobile-drawer');
-  const mobileDrawerClose = $('#mobile-drawer-close');
-  const backgroundRegions = [$('main'), glassNav, $('.site-footer'), $('#mobile-bottom-bar')].filter(Boolean);
-
-  function setBackgroundInert(isInert) {
-    backgroundRegions.forEach((el) => {
-      if ('inert' in el) el.inert = isInert;
-    });
-  }
-
-  function setMobileNavOpen(isOpen, { restoreFocus = true } = {}) {
-    if (!mobileDrawerBackdrop || !mobileDrawer) return;
-    if (isOpen) {
-      state.lastFocusedElement = document.activeElement;
-      mobileDrawerBackdrop.hidden = false;
-      lockScroll(true);
-      setBackgroundInert(true);
-      glassNav?.classList.remove('is-hidden');
-      bottomMenuBtn?.setAttribute('aria-expanded', 'true');
-      requestAnimationFrame(() => {
-        mobileDrawerBackdrop.classList.add('is-open');
-        mobileDrawer.focus();
-      });
-    } else {
-      if (mobileDrawerBackdrop.hidden) return;
-      mobileDrawerBackdrop.classList.remove('is-open');
-      lockScroll(false);
-      setBackgroundInert(false);
-      bottomMenuBtn?.setAttribute('aria-expanded', 'false');
-      const focusTarget = restoreFocus ? state.lastFocusedElement : null;
-      setTimeout(() => {
-        mobileDrawerBackdrop.hidden = true;
-        if (focusTarget?.focus) focusTarget.focus();
-      }, 240);
-    }
-  }
-
-  bottomMenuBtn?.addEventListener('click', () => {
-    setMobileNavOpen(mobileDrawerBackdrop?.hidden !== false);
-  });
-  navSearchBtn?.addEventListener('click', () => {
-    glassNav?.classList.remove('is-hidden');
-    $('#catalogo')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    setTimeout(() => {
-      if (searchInput) searchInput.focus({ preventScroll: true });
-    }, prefersReducedMotion ? 0 : 320);
-  });
-  mobileDrawerClose?.addEventListener('click', () => setMobileNavOpen(false));
-  mobileDrawerBackdrop?.addEventListener('click', (e) => {
-    if (e.target === mobileDrawerBackdrop) setMobileNavOpen(false);
   });
 
   // Active Section Spy (driven by the unified rAF scroll handler above)
@@ -1680,33 +1690,26 @@
 
   // Delegated click handler
   document.addEventListener('click', (e) => {
-    const closeMobileEl = e.target.closest('[data-close-mobile]');
-    const isDrawerNavLink = Boolean(closeMobileEl && (closeMobileEl.matches('a[href^="#"], [data-jump-family], [data-preset-tipo]')));
-
     const openProd = e.target.closest('[data-open-product]');
     if (openProd) {
       e.preventDefault();
-      if (closeMobileEl) setMobileNavOpen(false, { restoreFocus: false });
       openProductDrawer(openProd.dataset.openProduct);
       return;
     }
     const quoteProd = e.target.closest('[data-quote-product]');
     if (quoteProd) {
       e.preventDefault();
-      if (closeMobileEl) setMobileNavOpen(false, { restoreFocus: false });
       prefillQuoteForm({ tipo: 'presupuesto', productId: quoteProd.dataset.quoteProduct });
       return;
     }
     const jumpFam = e.target.closest('[data-jump-family]');
     if (jumpFam) {
       e.preventDefault();
-      if (closeMobileEl) setMobileNavOpen(false, { restoreFocus: false });
       jumpToFamily(jumpFam.dataset.jumpFamily, jumpFam.dataset.jumpSearch || '');
       return;
     }
     if (e.target.closest('[data-open-artes]')) {
       e.preventDefault();
-      if (closeMobileEl) setMobileNavOpen(false, { restoreFocus: false });
       openArtesModal();
       return;
     }
@@ -1723,7 +1726,6 @@
       }
       showFormView();
     }
-    if (closeMobileEl) setMobileNavOpen(false, { restoreFocus: !isDrawerNavLink });
   });
 
   // Autoplay Factory Video gently when scrolled into view (muted & respects reduced motion)
